@@ -13,7 +13,6 @@ toc: true
 toc_label: "Table of Contents"
 toc_icon: "cog"
 toc_sticky: true
-years_conf: [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019]
 ---
   
 You can also find my articles at my [ResearchGate](https://www.researchgate.net/profile/Keidai_Iiyama) and [Google Scholar](https://scholar.google.com/citations?user=84_oy1EAAAAJ&hl=ja).
@@ -157,12 +156,8 @@ You can also find my articles at my [ResearchGate](https://www.researchgate.net/
 </ul>
 
 ## Conference Proceedings
-{% for year in page.years_conf %}
-
-**{{ year }}**
 <ul class="publications-list-conf" style="list-style: none; padding: 0; margin: 0;">
     {% for pub in site.data.pubs_conference %}
-      {% if pub.year_num == year %}
         <li class="publication-item-conf" style="padding: 0px; margin-bottom: -3px">
           <p>
             {{ pub.id }} 
@@ -211,13 +206,11 @@ You can also find my articles at my [ResearchGate](https://www.researchgate.net/
             {% endif %}
           </p>
         </li>
-        {% endif %}
     {% endfor %}
 </ul>
-{% endfor %}
 
 ## Tutorials
-<strong>Iiyama, K.</strong>, “Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits”, *ION GNSS+ 2026 Pre-conference Tutorials*, September 2026 [[Slides](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)]
+[T1] <strong>Iiyama, K.</strong>, “Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits”, *ION GNSS+ 2026 Pre-conference Tutorials*, September 2026 [[Slides](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)]
 
 <!--- Javascript --->
 <script>

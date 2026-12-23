@@ -32,7 +32,7 @@ feature_row_lunar_pnt:
     title: "Almanac and Ephemeris Design for Lunar Satellites"
     excerpt: "We design compact and precise ephemeris and almanac representations for lunar navigation satellites" 
     url: /research/ephemeris/
-  - image_path: lunar_time/thumbnail.svg
+  - image_path: lunar_time/header.svg
     alt: "Lunar time scales"
     title: "Lunar Time Scales"
     excerpt: "Relating lunar, terrestrial, and barycentric time, and designing the message that ties lunar time to UTC"
