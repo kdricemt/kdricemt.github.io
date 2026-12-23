@@ -52,15 +52,35 @@ Lunar navigation is an international effort. These papers from different countri
 | Plasmasphere | [Prol and Hoque (2021)](https://doi.org/10.3390/rs13081559): modeling the upper ionosphere and plasmasphere from satellite data | Germany (DLR) |
 | Constellation design | [Pereira, Reed, and Selva (2022)](https://doi.org/10.33012/navi.504): trading geometry against cost and fuel | United States (Cornell, Texas A&M) |
 | Constellation design | [Kang et al. (2025)](https://doi.org/10.33012/2025.19987): a constellation for the whole Moon | South Korea (Seoul National University) |
-| LunaNet signals and services | [Giordano et al. (2023)](https://doi.org/10.33012/2023.19345): an overview by the agencies that define them | Europe and United States (ESA, NASA) |
+| LunaNet navigation signal | [Dafesh et al. (2026)](https://ntrs.nasa.gov/citations/20260003089): design and performance of the Augmented Forward Signal | United States (The Aerospace Corporation, for NASA) |
 | LunaNet user navigation | [Hartigan and Lightsey (2025)](https://doi.org/10.33012/navi.714): range and range-rate errors in the lunar environment | United States (Georgia Tech) |
 | Landing with lunar navigation signals | [Hartigan et al. (2025)](https://doi.org/10.33012/2025.20260): a navigation filter for powered descent with LCRNS | United States (Georgia Tech and partners) |
 | Japan's LNSS | [Murata et al. (2022)](https://doi.org/10.33012/2022.18220): the system and its positioning accuracy | Japan (JAXA) |
-| Navigation at the South Pole | [Murata et al. (2023)](https://doi.org/10.33012/2023.19267): user positioning with LNSS | Japan (JAXA) |
 | Orbits and clocks from GNSS sidelobes | [Iiyama (Ph.D. dissertation)](https://purl.stanford.edu/wx922dp2089): the basis of this primer | United States (Stanford) |
 {: style="display: table; width: 100%; white-space: normal;"}
 
-This is a small selection, not a complete survey. The references in these papers lead to many more.
+### Slides From the 2026 Cislunar PNT Workshop
+Journal papers take time, so slides often show the latest status. These are from the [workshop held in Vienna in February 2026](https://ioag.org/meetings/cislunar2026/), where all presentations are available:
+
+| Topic | Slides | From |
+|---|---|---|
+| LunaNet | [Interoperability update](https://ioag.org/Cislunar2026/Tuesday/02%20Lunar/1040%20ICG%202026%20Workshop-Day1%201030-1045-LunaNet%20Interoperability%20Updates%20v1.pdf): the navigation services and the plan for the standards | NASA, with ESA and JAXA |
+| LCRNS | [Services of NASA's LCRNS](https://ioag.org/Cislunar2026/Tuesday/02%20Lunar/1055%20Jason%20Soloff%202026-02-10%20-%20IM%20LDN%20PNT%20for%20UNOOSA%20%28Reduced%20Size%29.pdf): how the service will grow in stages | Intuitive Machines |
+| LCNS | [Moonlight development status](https://ioag.org/Cislunar2026/Tuesday/02%20Lunar/1110%20Moonlight%20Programme%20Development%20Status_ESA%20TPZ_final.pdf): the system and its services | ESA, Telespazio |
+| LNSS | [LNSS and the interoperability demonstration](https://ioag.org/Cislunar2026/Tuesday/02%20Lunar/1125%20LNSS_LANS_demo_Cislunar_PNT_Workshop.pdf): using satellites from several providers together | JAXA |
+| LNSS | [From technical development to policy](https://ioag.org/Cislunar2026/Thursday/06a%20Lunar%20PNT%20UserTest%20Equipment%20%26%20Technology%20%E2%80%93%20Part%201/1420%2020260212_CisLunar_PNT_WS_AE_Tech.pdf): progress on the demonstration satellite and receivers | ArkEdge Space |
+| System design | [Navigation with inter-satellite links](https://ioag.org/Cislunar2026/Thursday/06a%20Lunar%20PNT%20UserTest%20Equipment%20%26%20Technology%20%E2%80%93%20Part%201/1605%20CPNT_2026_Ghosh.pdf): satellites that share measurements and time | Johns Hopkins APL |
+| Signals | [Compatible and interoperable signals](https://ioag.org/Cislunar2026/Thursday/05%20Lunar%20PNT%20Spectrum/0915c%20Preliminary%20Design%20of%20Compatible%20and%20Interoperable%20Lunar%20Navigation%20Signals20260206%EF%BC%88%E5%85%AC%E5%BC%80%EF%BC%89.pdf): a preliminary signal design from China | China Academy of Space Technology |
+| Reference frames | [Reference frames within LunaNet](https://ioag.org/Cislunar2026/Wednesday/04a%20Lunar%20Reference%20Frame/0930%20ICG%202026%20Workshop-%20Day2%200930-0950-Reference%20Frames%20v1.pdf): what the standard needs to define | NASA, with ESA and JAXA |
+| Reference frames | [The International Lunar Reference Frame](https://ioag.org/Cislunar2026/Wednesday/04a%20Lunar%20Reference%20Frame/1140%20Sosnica_Moon_IAG.pdf): a proposed definition and its accuracy | International Association of Geodesy |
+| Reference frames | [Lessons from the KPLO mission](https://ioag.org/Cislunar2026/Wednesday/04a%20Lunar%20Reference%20Frame/1010%20KPLO%20Reference%20Frame_mjjeon_260211.pdf): using lunar frames on Korea's first lunar orbiter | KARI |
+| Time | [Lunar reference time](https://ioag.org/Cislunar2026/Wednesday/04b%20Sub-session%20Lunar%20Time/1400%20ICG%20IOAG%20workshop%20Lunar%202026%20Tavella.pdf): the path to an international resolution | BIPM |
+| Time | Views on how to define lunar time from [NASA](https://ioag.org/Cislunar2026/Wednesday/04b%20Sub-session%20Lunar%20Time/1430a%20ICG%202026%20Workshop-%20Day2%201430-1445-Lunar%20Time%20Scale-NASA%20Perspective%2011Feb2026.pdf), [ESA](https://ioag.org/Cislunar2026/Wednesday/04b%20Sub-session%20Lunar%20Time/1430b%20Lunar%20Reference%20Time%20ESA%E2%80%99s%20Views.pdf), and [JAXA](https://ioag.org/Cislunar2026/Wednesday/04b%20Sub-session%20Lunar%20Time/1430c%20LNSS%20perspective%20on%20lunar%20time_Cislunar_PNT_Workshop.pdf) | NASA, ESA, JAXA |
+| Orbit determination | [Using weak GNSS signals](https://ioag.org/Cislunar2026/Friday/06b%20Lunar%20PNT%20UserTest%20Equipment%20%26%20Technology%20%E2%80%93%20Part%202/0900%20China-Biao%20Jin-13%20February-GNSS%20Weak%20Signal-based%20Orbit%20Determination%20Practice.pdf): results from high Earth orbits and plans for the Moon | Space Star Technology (China) |
+| Integrity | [Integrity monitoring for LCNS users](https://ioag.org/Cislunar2026/Thursday/06a%20Lunar%20PNT%20UserTest%20Equipment%20%26%20Technology%20%E2%80%93%20Part%201/1625%20CLPNT_Integrity_monitoring_strategies_for_LCNS_users.pdf): comparing strategies for landers and rovers | Royal NLR, ESA |
+{: style="display: table; width: 100%; white-space: normal;"}
+
+This is a small selection, not a complete survey. The references in these papers and slides lead to many more.
 
 ## How to Contribute
 Lunar PNT is a young field, and many of its basic questions are still open. You do not need to work at a space agency to help answer them.
@@ -94,6 +114,7 @@ Lunar PNT is a young field, and many of its basic questions are still open. You 
 - [LunaNet Interoperability Specification](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/): how lunar systems communicate and broadcast navigation signals
 - [ICG working groups](https://www.unoosa.org/oosa/en/ourwork/icg/working-groups.html): the United Nations committee where navigation system providers coordinate, including on lunar PNT
 - [IAU resolutions](https://www.iau.org/Iau/Iau/Publications/List-of-Resolutions.aspx): the formal definitions of reference systems and time scales, including the lunar ones adopted in 2024
+- [CGPM Resolution 6 (2026)](https://www.bipm.org/en/cgpm-2026/resolution-6): the international position on lunar time. It leaves open whether the final time scale will be scaled to match clocks on the surface
 
 ### Data, Software, and References
 - [Navipedia](https://gssc.esa.int/navipedia/index.php/Main_Page): ESA's encyclopedia of satellite navigation
