@@ -76,7 +76,7 @@ social:
 analytics:
   provider               : "google-analytics-4" # false (default), "google-analytics-4", "custom"
   google:
-    measurement_id       : # Google Analytics 4 ID, such as "G-XXXXXXXXXX". Nothing is loaded while this is empty.
+    measurement_id       : "G-7NJH8DD6SM" # Google Analytics 4 ID
 
 
 # Site Author
