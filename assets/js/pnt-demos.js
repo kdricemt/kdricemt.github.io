@@ -651,6 +651,7 @@
       });
       g.beginPath(); g.moveTo(X(cursor), T); g.lineTo(X(cursor), H - B); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
       g.restore();
+      return { g: g, X: X, Y: Y };
     }
     return { node: cv, draw: draw };
   }
@@ -1112,6 +1113,303 @@
     });
   }
 
+  /* ---------- How GPS works on Earth ---------- */
+  /* Figure told in steps. o: names, dur [s], text, draw(step, t) */
+  function stepper(root, o) {
+    var state = { step: 0, t: REDUCED ? 99 : 0, playing: !REDUCED }, bar = el('div', 'pnt-demo__bar'), caption = el('p', 'pnt-demo__caption'), last = o.names.length - 1;
+    caption.setAttribute('aria-live', 'polite');
+    var play = button('', function () {
+      state.playing = !state.playing;
+      if (state.playing && state.t >= o.dur[state.step]) { state.step = state.step === last ? 0 : state.step + 1; state.t = 0; }
+      state.single = false; S.sync(); S.draw();
+    });
+    bar.appendChild(play);
+    var tabs = o.names.map(function (n, k) { var b = button(n, function () { S.go(k); }); bar.appendChild(b); return b; });
+    var S = {
+      state: state, nodes: [bar, caption],
+      go: function (k) { state.step = k; state.t = REDUCED ? 99 : 0; state.single = true; state.playing = !REDUCED; S.sync(); S.draw(); },
+      pause: function () { state.playing = false; S.sync(); },
+      sync: function () {
+        play.textContent = state.playing ? 'Pause' : 'Play';
+        tabs.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === state.step)); });
+        if (caption.textContent !== o.text[state.step]) caption.textContent = o.text[state.step];
+      },
+      draw: function () { o.draw(state.step, Math.min(state.t, o.dur[state.step])); },
+      start: function () {
+        S.sync(); S.draw();
+        window.addEventListener('resize', S.draw);
+        runner(root, state, function (dt) {
+          state.t += dt;
+          if (state.t > o.dur[state.step]) {
+            if (state.single || state.step === last) { state.t = o.dur[state.step]; state.playing = false; } else { state.step++; state.t = 0; }
+            S.sync();
+          }
+          S.draw();
+        });
+      }
+    };
+    return S;
+  }
+  function gaussian(seed) {
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    return function () { return Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd()); };
+  }
+
+  /* Step 1: monitoring stations, estimation, prediction, upload. Unit: Earth radii. */
+  function gpsGroundDemo(root, _, maps) {
+    var D = Math.PI / 180, R = 4.17, INC = 55 * D;
+    function site(lat, lon) { return [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)]; }
+    /* Approximate locations of the 16 sites on the map at gps.gov. The first is the master control station. */
+    var SITES = [[38.8, -104.5], [28.5, -80.6], [-7.9, -14.4], [-7.3, 72.4], [8.7, 167.7], [21.6, -158.2], [64.8, -147.7], [-0.2, -78.5], [38.9, -77.1], [-34.9, -56.2], [51.5, -1.3], [-25.7, 28.2], [26.2, 50.6], [37.1, 127], [-34.7, 138.6], [-41.3, 174.8]].map(function (s) { return site(s[0], s[1]); });
+    var DUR = [6, 7, 7, 8], cam = { az: -2.05, el: 0.4 };
+    var U0 = Math.asin(Math.sin(12 * D) / Math.sin(INC)), NODE = -62 * D - Math.atan2(Math.cos(INC) * Math.sin(U0), Math.cos(U0));
+    function orbit(node, u, r) {
+      var a = Math.cos(u), b = Math.sin(u), q = b * Math.cos(INC);
+      return [r * (a * Math.cos(node) - q * Math.sin(node)), r * (a * Math.sin(node) + q * Math.cos(node)), r * b * Math.sin(INC)];
+    }
+    function ring(node, r) { var p = []; for (var i = 0; i <= 120; i++) p.push(orbit(node, i * Math.PI / 60, r)); return p; }
+    function pulses(a, b, t, color) { for (var k = 0; k < 3; k++) { var f = (0.45 * t + k / 3) % 1; V.dot(mix(a, b, f), 3, color); } }
+    var V = view3d('pnt-demo__canvas--wide', 'The Earth with the GPS monitoring stations, and GPS satellites in orbit.', cam, function () { S.draw(); });
+    var S = stepper(root, {
+      names: ['1. Measure', '2. Estimate', '3. Predict', '4. Upload and broadcast'], dur: DUR,
+      text: [
+        'All monitoring stations that can see the satellite track its signal and measure the distance to it. The network covers the whole Earth, so every satellite is always watched.',
+        'The stations send their measurements to the master control station. Its Kalman filter corrects the estimated orbit (yellow) until it matches the true one (blue). The error is strongly exaggerated.',
+        'The filter result is extended into the future. The prediction becomes less certain with time, as the wider band shows.',
+        'A ground antenna uploads the predicted orbit and clock. The satellite then broadcasts them to all users on Earth.'
+      ],
+      draw: function (s, t) {
+        var u = U0 + 0.008 * (t + DUR.slice(0, s).reduce(function (a, b) { return a + b; }, 0)), sat = orbit(NODE, u, R), k, i;
+        V.begin([sat[0] * 0.3, sat[1] * 0.3, sat[2] * 0.3 + 0.2], 3.5 + (s === 2 ? 1.4 * smooth(t) : 0), 2.5 + (s === 2 ? 1.7 * smooth(t) : 0));
+        V.globe('earth', [0, 0, 0], 1, maps.earth);
+        for (k = 0; k < 6; k++) {
+          V.line(ring(NODE + k * Math.PI / 3, R), WHITE, 1, 0.13);
+          for (i = 0; i < 4; i++) if (k || i) V.dot(orbit(NODE + k * Math.PI / 3, u + i * Math.PI / 2 + k * Math.PI / 12, R), 3.5, IDLE);
+        }
+        V.line(ring(NODE, R), BLUE, 2, 0.9);
+        var seen = SITES.filter(function (p) { var d = sub(sat, p); return dot(d, p) / norm(d) > Math.sin(5 * D); });
+        if (s === 0) seen.forEach(function (p, n) { V.link(sat, p, AQUA, 1.5, 0.75 * smooth(t / 0.8 - 0.2 * n)); if (t > 1.5) pulses(sat, p, t + 0.4 * n, AQUA); });
+        if (s === 1) {
+          SITES.slice(1).forEach(function (p, n) {
+            var arc = [];
+            for (var q = 0; q <= 30; q++) { var m = unit(mix(p, SITES[0], q / 30)), h = 1.01 + 0.25 * Math.sin(Math.PI * q / 30) * norm(sub(p, SITES[0])) / 2; arc.push([m[0] * h, m[1] * h, m[2] * h]); }
+            V.line(arc, AQUA, 1.2, 0.6);
+            V.dot(arc[Math.floor(30 * ((0.4 * t + 0.13 * n) % 1))], 3, AQUA);
+          });
+          var e = Math.exp(-0.75 * Math.max(0, t - 1)) * (t < DUR[1] ? 1 : 0), re = R * (1 + 0.1 * e);
+          V.line(ring(NODE + 0.1 * e, re), YELLOW, 2, 0.95, [6, 5]);
+          V.dot(orbit(NODE + 0.1 * e, u + 0.16 * e, re), 7, YELLOW, 0.95, INK);
+        }
+        if (s === 2) {
+          var f = 1.1 * smooth(t / 5), mid = [], lo = [], hi = [];
+          for (i = 0; i <= 60; i++) { var a = f * i / 60, w = 0.4 * Math.pow(a, 1.5); mid.push(orbit(NODE, u + a, R)); lo.push(orbit(NODE, u + a, R - w)); hi.push(orbit(NODE, u + a, R + w)); }
+          V.line(mid, YELLOW, 2.5, 1, [6, 5]); V.line(lo, YELLOW, 1.5, 0.7); V.line(hi, YELLOW, 1.5, 0.7);
+          if (f > 0.2) { V.dot(mid[60], 7, YELLOW, 0.95, INK); V.text('Prediction', mid[60], -14); }
+        }
+        if (s === 3) {
+          V.link(SITES[1], sat, YELLOW, 2, 0.9); if (t < 4 || !S.state.playing) pulses(SITES[1], sat, t, YELLOW);
+          if (t > 3) [[45, -100], [35, -5], [10, -45], [-15, -65], [-30, -50], [15, -100]].forEach(function (p, n) {
+            var g = site(p[0], p[1]); V.link(sat, g, BLUE, 1.2, 0.6 * smooth(t - 3)); pulses(sat, g, t + 0.2 * n, BLUE);
+          });
+        }
+        SITES.forEach(function (p, n) { V.dot([p[0] * 1.01, p[1] * 1.01, p[2] * 1.01], n ? 3.5 : 6, n ? AQUA : ORANGE, 1, INK); });
+        V.dot(sat, 8, WHITE, 1, INK); V.text('GPS satellite', sat, 24, true);
+      }
+    });
+    function key(color, text) { var s = el('span'), d = el('span', 'pnt-demo__dot'); d.style.background = color; s.appendChild(d); s.appendChild(document.createTextNode(text)); return s; }
+    var keys = el('div', 'pnt-demo__legend'); keys.appendChild(key(ORANGE, 'Master control station')); keys.appendChild(key(AQUA, 'Monitoring stations'));
+    show(root, S.nodes.concat([keys, V.cv]));
+    S.start();
+  }
+
+  /* C/A code of satellite 1 (IS-GPS-200), as +1 and -1 */
+  function goldCode() {
+    var a = [], b = [], out = [], i;
+    for (i = 0; i < 10; i++) { a.push(1); b.push(1); }
+    for (i = 0; i < 1023; i++) {
+      out.push(a[9] ^ b[1] ^ b[5] ? 1 : -1);
+      a.unshift(a[2] ^ a[9]); a.pop();
+      b.unshift(b[1] ^ b[2] ^ b[5] ^ b[7] ^ b[8] ^ b[9]); b.pop();
+    }
+    return out;
+  }
+
+  /* Step 2: message, code, and carrier. Not to scale: 3 carrier waves per chip and 8 chips per bit. */
+  function gpsSignalDemo(root) {
+    var code = goldCode(), BITS = [1, -1, -1, 1, -1, 1, 1, -1, 1, 1, -1, -1], cv = el('canvas', 'pnt-demo__chart pnt-demo__chart--tall'), state = { t: 0, playing: !REDUCED };
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Four waves: the navigation message, the ranging code, their product, and the transmitted carrier, which flips where the product changes sign.');
+    function bit(x) { return BITS[Math.floor(x / 8) % 12]; }
+    function chip(x) { return code[Math.floor(x) % 96]; }
+    var ROWS = [
+      ['Navigation message', YELLOW, bit, 0], ['Ranging code', AQUA, chip, 0], ['Message \u00d7 code', ORANGE, function (x) { return bit(x) * chip(x); }, 0],
+      ['Transmitted signal: carrier \u00d7 message \u00d7 code', BLUE, function (x) { return bit(x) * chip(x) * Math.sin(6 * Math.PI * x); }, 1]
+    ];
+    var play = button('', function () { state.playing = !state.playing; draw(); }), bar = el('div', 'pnt-demo__bar');
+    function draw() {
+      play.textContent = state.playing ? 'Pause' : 'Play';
+      var g = fit(cv), W = cv.clientWidth, H = cv.clientHeight, span = Math.max(8, Math.min(17, W / 42)), h = H / 4, n = Math.ceil(W * 2), i;
+      g.clearRect(0, 0, W, H); g.font = 'bold 12px Helvetica, Arial, sans-serif'; g.textAlign = 'left'; g.lineJoin = 'round';
+      ROWS.forEach(function (r, k) {
+        var y = h * k + h * 0.62, a = h * 0.24;
+        g.strokeStyle = GRID; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+        g.beginPath();
+        for (i = 0; i <= n; i++) g[i ? 'lineTo' : 'moveTo'](W * i / n, y - a * r[2](state.t + span * i / n));
+        g.strokeStyle = r[1]; g.lineWidth = 2; g.stroke();
+        g.fillStyle = INK; g.fillText(r[0], 0, h * k + 14);
+      });
+    }
+    bar.appendChild(play);
+    show(root, [bar, cv]); draw();
+    window.addEventListener('resize', draw);
+    runner(root, state, function (dt) { state.t = (state.t + 1.6 * dt) % 96; draw(); });
+  }
+
+  /* Step 3: correlation with the real code, tracking, and the pseudorange */
+  function gpsTrackingDemo(root) {
+    var code = goldCode(), N = 2046, DELAY = 361.5, NOISE = 8, rnd = gaussian(5), rx = [], one = [], corr = [], lag = [], shift = 0, i, k, C = 299792.458;
+    function wrap(n) { return ((n % N) + N) % N; }
+    /* Two samples per chip. Noise 8 times stronger than the signal is typical outdoors; the correlation adds up 4 ms. */
+    for (i = 0; i < N; i++) { var c0 = code[wrap(i - 2 * DELAY) >> 1]; one.push(c0 + NOISE * rnd()); rx.push(c0 + NOISE / 2 * rnd()); }
+    for (k = 0; k <= N; k++) { var sum = 0; for (i = 0; i < N; i++) sum += rx[i] * code[wrap(i - k) >> 1]; lag.push(k / 2); corr.push(sum / N); }
+
+    var waves = el('canvas', 'pnt-demo__chart'), read = el('div', 'pnt-demo__read'); waves.setAttribute('role', 'img');
+    waves.setAttribute('aria-label', 'The received signal looks like noise. Below it is the code copy made by the receiver.');
+    var SO = { x: [0, 1023], y: [-0.4, 1.2], left: 40, xticks: [0, 200, 400, 600, 800, 1000], yticks: [[0, '0'], [0.5, '0.5'], [1, '1']], xlabel: 'Shift of the copy [chips]', series: [{ x: [], y: [], color: BLUE }] };
+    var search = lineChart(SO, 'Correlation against code shift, with one sharp peak.', scrub);
+    var peak = lineChart({ x: [-1.5, 1.5], y: [0, 1.15], left: 40, xticks: [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], yticks: [[0, '0'], [0.5, '0.5'], [1, '1']], xlabel: 'Shift from the true code [chips]', series: [{ x: [-1.5, -1, 0, 1, 1.5], y: [0, 0, 1, 0, 0], color: '#a9b0bb' }] }, 'Correlation peak with the early, prompt, and late copies.', function () {});
+    var loopRead = el('div', 'pnt-demo__read');
+    function scrub(x) { S.state.step = 0; S.state.manual = Math.round(2 * x) / 2; S.pause(); S.draw(); }
+
+    function drawWaves() {
+      var g = fit(waves), W = waves.clientWidth, H = waves.clientHeight, span = 40, y1 = H * 0.4, y2 = H * 0.86;
+      g.clearRect(0, 0, W, H); g.lineWidth = 1.5; g.lineJoin = 'round';
+      function wave(f, y, color) { g.beginPath(); for (var i = 0; i <= 2 * span; i++) { var x = W * i / (2 * span), v = y - f(i); g[i ? 'lineTo' : 'moveTo'](x, v); g.lineTo(x + W / (2 * span), v); } g.strokeStyle = color; g.stroke(); }
+      wave(function (i) { return Math.max(-24, Math.min(24, one[i])) * H * 0.011; }, y1, '#a9b0bb');
+      wave(function (i) { return code[wrap(i - 2 * DELAY) >> 1] * H * 0.011; }, y1, ORANGE);
+      wave(function (i) { return code[wrap(i - Math.round(2 * shift)) >> 1] * H * 0.07; }, y2, Math.abs(shift - DELAY) < 0.3 ? AQUA : BLUE);
+      g.font = 'bold 12px Helvetica, Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = INK;
+      g.fillText('Received: noise (gray) hides the code (orange)', 0, 12); g.fillText('Copy made by the receiver', 0, H * 0.7);
+    }
+
+    /* Example for the last step: a satellite 22,512.345 km away, received at 100 s */
+    var DIST = 22512.345, T_RX = 100, sent = T_RX - DIST / C, rest = sent - 96, bits = Math.floor(rest / 0.02 + 1e-9), codes = Math.floor((rest - bits * 0.02) / 0.001 + 1e-9), tau = rest - bits * 0.02 - codes * 0.001;
+    var table = el('div', 'pnt-demo__sum'), rows = [
+      ['Time stamp in the message', '96.000 000 0 s'], [bits + ' whole bits \u00d7 20 ms', '+ ' + sec(bits * 0.02)], [codes + ' whole codes \u00d7 1 ms', '+ ' + sec(codes * 0.001)],
+      ['Code shift (' + (tau * 1.023e6).toFixed(1) + ' chips)', '+ ' + sec(tau)], ['Time sent', '= ' + sec(sent)], ['Time received (receiver clock)', ''], ['Pseudorange = c \u00d7 difference', ''], ['True distance', km(DIST)]
+    ].map(function (r, n) { var a = el('span', n === 4 || n === 6 ? 'pnt-demo__title' : '', r[0]), b = el('span', n === 4 || n === 6 ? 'pnt-demo__title' : '', r[1]); table.appendChild(a); table.appendChild(b); return [a, b]; });
+    function sec(v) { var s = v.toFixed(7), d = s.indexOf('.'); return s.slice(0, d + 4) + ' ' + s.slice(d + 4, d + 7) + ' ' + s.slice(d + 7) + ' s'; }
+    function km(v) { return v.toFixed(3).replace(/\B(?=(\d{3})+\.)/, ',') + ' km'; }
+    var err = el('input', 'pnt-demo__slider'), errBar = el('div', 'pnt-demo__bar'), errText = el('span', 'pnt-demo__clock');
+    err.type = 'range'; err.min = -100; err.max = 100; err.step = 1; err.value = 0; err.setAttribute('aria-label', 'Receiver clock error in microseconds');
+    err.addEventListener('input', function () { S.state.step = 2; S.state.t = 99; S.pause(); S.draw(); });
+    errBar.appendChild(el('span', 'pnt-demo__label', 'Receiver clock error:')); errBar.appendChild(err); errBar.appendChild(errText);
+
+    var boxes = [
+      [read, waves, panel('Correlation (1 = perfect match)', [search.node])],
+      [panel('Correlation (1 = perfect match)', [peak.node]), loopRead],
+      [table, errBar]
+    ].map(function (n) { var b = el('div'); n.forEach(function (x) { b.appendChild(x); }); return b; });
+    var S = stepper(root, {
+      names: ['1. Search', '2. Track', '3. Pseudorange'], dur: [9, 12, 7],
+      text: [
+        'The receiver shifts its copy of the code and compares it with the received signal. The result is close to zero, except where the two line up. Drag across the chart to try it yourself.',
+        'The satellite keeps moving, so the peak moves too. The receiver compares an early and a late copy. When they are equal, the middle copy sits exactly on the peak.',
+        'The receiver adds up the parts of the transmit time, and subtracts it from its own clock. Move the slider: a clock error changes the pseudorange, although the satellite has not moved.'
+      ],
+      draw: function (s, t) {
+        boxes.forEach(function (b, n) { b.style.display = n === s ? '' : 'none'; });
+        if (s === 0) {
+          if (S.state.playing) S.state.manual = undefined;
+          /* The sweep covers all shifts, then returns to the peak */
+          var end = t > 7, x = S.state.manual !== undefined ? S.state.manual : end ? DELAY : Math.round(2 * 1023 * t / 7) / 2, n = end || S.state.manual !== undefined ? N : 2 * x;
+          shift = x; SO.series[0].x = lag.slice(0, n + 1); SO.series[0].y = corr.slice(0, n + 1);
+          drawWaves();
+          var h = search.draw(NaN), yv = corr[Math.round(2 * x)];
+          h.g.fillStyle = Math.abs(x - DELAY) < 0.3 ? AQUA : INK; h.g.beginPath(); h.g.arc(h.X(x), h.Y(yv), 5, 0, 2 * Math.PI); h.g.fill();
+          read.textContent = 'Shift: ' + x.toFixed(1) + ' chips. Correlation: ' + corr[Math.round(2 * x)].toFixed(2) + (Math.abs(x - DELAY) < 0.3 ? '. The codes line up.' : '');
+        } else if (s === 1) {
+          var cyc = Math.floor(t / 4), e = (cyc % 2 ? -0.42 : 0.42) * Math.exp(-1.3 * Math.max(0, t - 4 * cyc - 0.8)) * smooth((t - 4 * cyc) / 0.6), v = function (d) { return Math.max(0, 1 - Math.abs(d)); }, p = peak.draw(NaN);
+          if (REDUCED) e = 0;
+          [[-0.5, ORANGE, 'Early'], [0, AQUA, 'Prompt'], [0.5, BLUE, 'Late']].forEach(function (c) {
+            var X = p.X(e + c[0]), Y = p.Y(v(e + c[0]));
+            p.g.strokeStyle = c[1]; p.g.lineWidth = 2; p.g.beginPath(); p.g.moveTo(X, p.Y(0)); p.g.lineTo(X, Y); p.g.stroke();
+            p.g.beginPath(); p.g.arc(X, Y, 6, 0, 2 * Math.PI); p.g.fillStyle = c[1]; p.g.fill();
+            p.g.fillStyle = INK; p.g.font = 'bold 12px Helvetica, Arial, sans-serif'; p.g.textAlign = 'center'; p.g.fillText(c[2], X, Y - 11);
+          });
+          loopRead.textContent = 'Early ' + v(e - 0.5).toFixed(2) + ', late ' + v(e + 0.5).toFixed(2) + ': ' + (Math.abs(e) < 0.03 ? 'equal, so the copy is aligned.' : e > 0 ? 'early is larger, so the copy must move earlier.' : 'late is larger, so the copy must move later.');
+        } else {
+          var us = +err.value, got = T_RX + us * 1e-6;
+          errText.textContent = (us > 0 ? '+' : '') + us + ' \u00b5s';
+          rows[5][1].textContent = sec(got); rows[6][1].textContent = km(C * (got - sent));
+          rows.forEach(function (r, n) { var o = smooth(1.5 * (t - 0.7 * n)); r[0].style.opacity = r[1].style.opacity = o; });
+        }
+      }
+    });
+    show(root, S.nodes.concat(boxes));
+    S.start();
+  }
+
+  /* Step 4: receiver autonomous integrity monitoring. Least squares with a growing error on satellite 2; noise 1 m. */
+  function gpsFaultDemo(root) {
+    var D = Math.PI / 180, SKY = [[30, 20], [150, 35], [270, 30], [60, 75], [210, 60], [330, 45], [100, 15]], BAD = 1, LIMIT = { 1: 10.83, 3: 16.27 }; /* chi-square, 0.1% false alarms */
+    var G = SKY.map(function (s) { var a = s[0] * D, e = s[1] * D; return [-Math.cos(e) * Math.sin(a), -Math.cos(e) * Math.cos(a), -Math.sin(e), 1]; });
+    var rnd = gaussian(3), noise = SKY.map(rnd), count = 7, state = { t: 0, playing: !REDUCED };
+    function inverse(A) {
+      var n = A.length, M = A.map(function (r, i) { return r.concat(r.map(function (_, j) { return i === j ? 1 : 0; })); }), i, j, k;
+      for (i = 0; i < n; i++) {
+        for (k = i, j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[k][i])) k = j;
+        var tmp = M[i]; M[i] = M[k]; M[k] = tmp; var p = M[i][i];
+        for (j = 0; j < 2 * n; j++) M[i][j] /= p;
+        for (k = 0; k < n; k++) if (k !== i) { var f = M[k][i]; for (j = 0; j < 2 * n; j++) M[k][j] -= f * M[i][j]; }
+      }
+      return M.map(function (r) { return r.slice(n); });
+    }
+    function solve(ids, bias) {
+      var y = ids.map(function (i) { return noise[i] + (i === BAD ? bias : 0); }), H = ids.map(function (i) { return G[i]; }), A = [0, 1, 2, 3].map(function (a) { return [0, 1, 2, 3].map(function (b) { return H.reduce(function (s, h) { return s + h[a] * h[b]; }, 0); }); });
+      var Q = inverse(A), hy = [0, 1, 2, 3].map(function (a) { return H.reduce(function (s, h, i) { return s + h[a] * y[i]; }, 0); }), x = Q.map(function (q) { return q.reduce(function (s, v, i) { return s + v * hy[i]; }, 0); });
+      var res = H.map(function (h, i) { return y[i] - h.reduce(function (s, v, j) { return s + v * x[j]; }, 0); });
+      var lev = H.map(function (h) { return 1 - h.reduce(function (s, v, a) { return s + v * Q[a].reduce(function (z, q, b) { return z + q * h[b]; }, 0); }, 0); });
+      return { x: x, res: res, sse: res.reduce(function (s, v) { return s + v * v; }, 0), w: res.map(function (v, i) { return Math.abs(v) / Math.sqrt(Math.max(1e-9, lev[i])); }) };
+    }
+    var pick = el('div', 'pnt-demo__bar'), read = el('p', 'pnt-demo__caption'), bars = el('canvas', 'pnt-demo__chart'), map = el('canvas', 'pnt-demo__chart');
+    bars.setAttribute('role', 'img'); map.setAttribute('role', 'img');
+    pick.appendChild(el('span', 'pnt-demo__label', 'Satellites in view:'));
+    var counts = [4, 5, 7].map(function (n) { var b = button(String(n), function () { count = n; P.draw(); }); pick.appendChild(b); return b; });
+    var P = player(root, state, 50, 7, 0.5, function (t) { return 'Error ' + t.toFixed(0) + ' m'; }, function (t) {
+      var ids = SKY.map(function (_, i) { return i; }).slice(0, count), a = solve(ids, t), dof = count - 4, found = dof > 0 && a.sse > LIMIT[dof], worst = a.w.indexOf(Math.max.apply(null, a.w));
+      var fixed = found && dof > 1 ? solve(ids.filter(function (i) { return i !== worst; }), t) : null, off = Math.hypot(a.x[0], a.x[1]);
+      counts.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.textContent === count)); });
+      read.textContent = !dof ? 'With four satellites, there is always a solution that fits perfectly. All residuals are zero, so the receiver cannot notice the error. Its position is off by ' + off.toFixed(0) + ' m.'
+        : !found ? 'The residuals are still within normal noise, so no fault is reported. The position is off by ' + off.toFixed(0) + ' m.'
+        : fixed ? 'Fault detected. Satellite ' + (worst + 1) + ' fits worst, so the receiver leaves it out. The position error drops from ' + off.toFixed(0) + ' m to ' + Math.hypot(fixed.x[0], fixed.x[1]).toFixed(0) + ' m.'
+        : 'Fault detected: the measurements do not agree. But with only five satellites, the receiver cannot tell which one is wrong. It can only warn the user.';
+      /* residuals */
+      var g = fit(bars), W = bars.clientWidth, H = bars.clientHeight, LFT = 40, slot = (W - LFT - 8) / 7, top = 40, base = H - 38;
+      function Y(v) { return base - Math.min(top, v) / top * (base - 20); }
+      g.clearRect(0, 0, W, H); g.font = '12px Helvetica, Arial, sans-serif'; g.lineWidth = 1; g.strokeStyle = GRID;
+      [0, 10, 20, 30, 40].forEach(function (v) { g.beginPath(); g.moveTo(LFT, Y(v)); g.lineTo(W - 8, Y(v)); g.stroke(); g.fillStyle = MUTED; g.textAlign = 'right'; g.fillText(String(v), LFT - 6, Y(v) + 4); });
+      g.textAlign = 'center'; g.fillText('Satellite', LFT + 3.5 * slot, H - 5);
+      SKY.forEach(function (_, i) {
+        var x = LFT + (i + 0.5) * slot, on = i < count; g.fillStyle = on ? INK : '#c2c2c2'; g.fillText(String(i + 1), x, base + 15); if (!on) return;
+        var v = Math.abs(a.res[i]), w = Math.min(34, slot * 0.6), h = Math.max(1.5, base - Y(v)); g.fillStyle = fixed && i === worst ? RED : BLUE; g.fillRect(x - w / 2, base - h, w, h);
+        g.fillStyle = INK; g.fillText(v < 0.05 ? '0' : v.toFixed(1), x, base - h - 5);
+      });
+      bars.setAttribute('aria-label', 'Residuals in meters: ' + a.res.map(function (v) { return Math.abs(v).toFixed(1); }).join(', '));
+      /* horizontal position */
+      g = fit(map); W = map.clientWidth; H = map.clientHeight; var cx = W / 2, cy = H / 2, k = (H / 2 - 8) / 60;
+      g.clearRect(0, 0, W, H); g.font = '12px Helvetica, Arial, sans-serif'; g.strokeStyle = '#d5d8dd'; g.fillStyle = MUTED; g.textAlign = 'left';
+      [20, 40, 60].forEach(function (r) { g.beginPath(); g.arc(cx, cy, r * k, 0, 2 * Math.PI); g.stroke(); g.fillText(r === 60 ? '60 m' : String(r), cx + r * k + 3, cy - 3); });
+      function mark(x, color, text) { var X = cx + k * x[0], Yy = cy - k * x[1]; g.fillStyle = color; g.beginPath(); g.arc(X, Yy, 6, 0, 2 * Math.PI); g.fill(); g.strokeStyle = INK; g.lineWidth = 1; g.stroke(); return [X, Yy]; }
+      g.strokeStyle = INK; g.beginPath(); g.moveTo(cx - 7, cy); g.lineTo(cx + 7, cy); g.moveTo(cx, cy - 7); g.lineTo(cx, cy + 7); g.stroke();
+      mark(a.x, found ? RED : ORANGE); if (fixed) mark(fixed.x, AQUA);
+      map.setAttribute('aria-label', 'Horizontal position error: ' + off.toFixed(0) + ' m.');
+    });
+    function key(color, text) { var s = el('span'), d = el('span', 'pnt-demo__dot'); d.style.background = color; s.appendChild(d); s.appendChild(document.createTextNode(text)); return s; }
+    var keys = el('div', 'pnt-demo__legend'); keys.appendChild(key(ORANGE, 'All satellites')); keys.appendChild(key(RED, 'Fault detected')); keys.appendChild(key(AQUA, 'Without the faulty one'));
+    show(root, [pick, read, el('div', 'pnt-demo__label', 'Range error of satellite 2:'), P.bar, grid([panel('Residuals: how badly each satellite fits [m]', [bars]), panel('Computed position (+ is the true position)', [keys, map])])]);
+    P.start();
+  }
+
   /* ---------- start each demo when it comes near the screen ---------- */
   function fail(root) {
     root.textContent = 'The interactive plot could not be loaded. Please check your connection and reload the page.';
@@ -1120,10 +1418,10 @@
     return root.dataset.src ? fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.resolve(null);
   }
   function start(root) {
-    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo }, demo = root.dataset.demo, job;
+    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo, 'gps-ground': gpsGroundDemo, 'gps-signal': gpsSignalDemo, 'gps-tracking': gpsTrackingDemo, 'gps-fault': gpsFaultDemo }, demo = root.dataset.demo, job;
     if (demo === 'positioning') job = loadMoon().then(function (map) { positioningDemo(root, map); });
     else if (demo === 'constellation') job = Promise.all([loadPlotly(), load(root), loadMoon()]).then(function (r) { return constellationDemo(root, r[1], r[2]); });
-    else job = Promise.all([load(root), loadMoon(), demo === 'orbit' || demo === 'plasma' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
+    else job = Promise.all([load(root), /^gps/.test(demo) ? null : loadMoon(), demo === 'orbit' || demo === 'plasma' || demo === 'gps-ground' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
     job.catch(function (e) { if (window.console) console.error(e); fail(root); });
   }
   function init() {

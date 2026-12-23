@@ -50,6 +50,10 @@ A GPS satellite does not know its own orbit precisely. The ground does this work
 3. **Predict.** Users need the orbit and clock *now*, not after processing. The filter results are therefore extrapolated into the future.
 4. **Upload.** The predictions are sent to each satellite, normally at least once a day. The satellite stores them and broadcasts them piece by piece.
 
+<div class="pnt-demo" data-demo="gps-ground" role="group" aria-label="Animation of the GPS ground network measuring, estimating, predicting, and uploading a satellite orbit">Loading the interactive figure. It needs JavaScript.</div>
+
+*The 16 monitoring stations are at their [approximate real locations](https://archive.gps.gov/systems/gps/control/). The Earth and the orbits are to scale, with a simplified constellation of 24 satellites. Orbit errors are strongly exaggerated.*
+
 The satellite clocks also need a common reference. **GPS Time** is computed from the atomic clocks on the satellites and at the ground stations, and is kept close to UTC, apart from leap seconds. The satellite clocks are not constantly reset to match it. Instead, their offsets are estimated and broadcast, and the receiver corrects for them.
 
 Predictions get worse with time, mostly because clocks drift randomly. Stable atomic clocks and frequent uploads keep the resulting range error small, typically below one meter.
@@ -64,6 +68,10 @@ Every satellite transmits continuously towards the Earth. The numbers here are f
 | **Navigation message** | Data at 50 bits per second | Contains the transmission time, ephemeris, clock corrections, health status, and almanac |
 {: style="display: table; width: 100%; white-space: normal;"}
 
+<div class="pnt-demo" data-demo="gps-signal" role="group" aria-label="Animation of the navigation message, ranging code, and carrier combined into one signal">Loading the interactive figure. It needs JavaScript.</div>
+
+*The message and the code flip the sign of the carrier wave. Not to scale: in the real signal, one chip contains 1,540 carrier waves, and one message bit contains 20,460 chips.*
+
 All satellites use the same frequency at the same time. This works because their codes look like random noise to each other, so a receiver that searches for one code barely sees the others.
 
 The satellite normally switches to a new ephemeris every two hours. The [Navigation Messages](#navigation-messages-broadcasting-the-orbit) section explains what it contains.
@@ -74,6 +82,10 @@ When the signal reaches the ground, it is far weaker than the receiver's own noi
 1. **Acquisition.** The receiver tries different code shifts and frequencies until it finds a peak. The frequency must be searched because the motion of the satellite causes a Doppler shift of up to about 5 kHz.
 2. **Tracking.** Two feedback loops follow the peak as the satellite moves. The *delay lock loop* keeps the code aligned, by comparing copies that are slightly early and slightly late. The *phase lock loop* follows the carrier.
 3. **Decoding.** With the signal locked, the receiver reads the navigation message bit by bit.
+
+<div class="pnt-demo" data-demo="gps-tracking" role="group" aria-label="Animation of a receiver finding the code, tracking it, and computing the pseudorange">Loading the interactive figure. It needs JavaScript.</div>
+
+*The search uses the real code of GPS satellite 1, with simulated noise that is eight times larger than the signal. The result adds up four milliseconds of signal. It is computed in your browser.*
 
 The aligned code tells the receiver *when the signal it hears right now was sent*. It works like reading a clock with several hands:
 
@@ -101,6 +113,10 @@ Sometimes a satellite clock jumps, or a bad upload reaches a satellite. If nobod
 - **The control segment** compares the measurements of the monitoring stations with its predictions. If a satellite misbehaves, operators mark it as *unhealthy* in the navigation message, and receivers stop using it. This can take minutes or longer, which is too slow for a landing aircraft.
 - **Augmentation systems (SBAS)**, such as WAAS in the United States and EGNOS in Europe, have their own dense station networks. They send corrections, error bounds, and warnings through geostationary satellites. The warning must reach the aircraft [within about six seconds](https://web.stanford.edu/group/scpnt/gpslab/pubs/books/Chapter14SBAS.pdf).
 - **The receiver** can check the satellites against each other, which is called **receiver autonomous integrity monitoring (RAIM)**. Four satellites always give a solution, even if one of them is wrong. With five or more, the measurements must agree with each other. If the leftover errors (residuals) are too large, something is wrong.
+
+<div class="pnt-demo" data-demo="gps-fault" role="group" aria-label="Animation of a receiver detecting a faulty satellite from the residuals">Loading the interactive figure. It needs JavaScript.</div>
+
+*A real least-squares solution, computed in your browser, with 1 m of measurement noise. The alarm limit is set for a false alarm in 0.1% of the tests.*
 
 Notice how much of this depends on the ground: stations with known positions, all around the world, watching every satellite. This is exactly what the Moon does not have yet.
 
