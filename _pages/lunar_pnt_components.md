@@ -99,11 +99,15 @@ We cannot simply add a "UTC(Moon)" to this list:
 | | Earth | Moon |
 |---|---|---|
 | Clocks | Hundreds, in controlled laboratories | A few at first, on satellites and landers with limited mass and power |
-| Clock rate | Nearly the same everywhere, after a small correction for height | About 56 microseconds per day faster than on Earth, with small periodic variations |
+| Clock rate relative to UTC | Nearly the same everywhere, after a small correction for height | About 56 microseconds per day faster, with small periodic variations |
 | Comparing clocks | Continuous links between laboratories | Links over 380,000 km, between moving clocks, with limited antenna time |
 {: style="display: table; width: 100%; white-space: normal;"}
 
-The clock rate is the fundamental problem. A lunar clock could be steered to follow UTC, but its second would then no longer match the SI second measured next to it. Lunar time therefore has to run at its own rate, with a known relation to UTC. With so few clocks, it may also have to rely on the navigation satellites themselves, and on regular comparisons with clocks on Earth.
+The clock rate deserves a closer look. The SI second is defined by a clock's own **proper time**, so an ideal clock realizes the same SI second on the Earth and on the Moon. UTC is different: it is a **coordinate time scale**, and its rate is tied to the geoid, the Earth's sea-level surface. Clocks elsewhere tick at a different rate relative to UTC, and need a relativistic correction.
+
+For a laboratory on Earth, this correction is only about one part in $$10^{13}$$ per kilometer of height, and is nearly constant. For a clock on the lunar surface, it is about 6.5 parts in $$10^{10}$$, thousands of times larger, and it varies as the Moon moves around the Earth and the Sun.
+
+Steering lunar clocks to UTC would be possible in principle, but precise measurements between lunar clocks would then need this large and varying correction. It is more practical to define a time scale within the Moon's own reference system, and to relate it to UTC through a known transformation. With so few clocks, realizing it may also have to rely on the navigation satellites themselves, and on regular comparisons with clocks on Earth.
 
 ### Open Question: Tracing Lunar Time to UTC
 A time scale is **traceable** to UTC if its offset from UTC is known through an unbroken chain of comparisons, each with a stated uncertainty. For the Moon, the chain could look like this:
@@ -112,7 +116,7 @@ A time scale is **traceable** to UTC if its offset from UTC is known through an 
 
 How to do this in practice is still an open question:
 
-- **Which lunar time scale?** The International Astronomical Union defined Lunar Coordinate Time (TCL) in 2024. Agencies are still discussing whether to use it directly, or a scaled version that matches clocks on the surface, often called Lunar Time (TL).
+- **Which lunar time scale?** The International Astronomical Union defined Lunar Coordinate Time (TCL) in 2024. Agencies are still discussing whether to use it directly, or a scaled version whose average rate matches clocks on the surface, often called Lunar Time (TL).
 - **Who realizes it, and where?** Clocks could be on the surface or in orbit. Each provider could keep its own version, as laboratories do with UTC(k), but someone then has to compare them.
 - **How large is the uncertainty?** The comparison needs a relativistic model, which depends on the positions of the Earth and the Moon. Errors in the model and in the link add to those of the clocks.
 
