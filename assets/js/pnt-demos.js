@@ -680,6 +680,7 @@
     bar.appendChild(play); bar.appendChild(slider); bar.appendChild(clock);
     var P = {
       bar: bar,
+      label: label,
       go: function (t) { state.playing = false; label(); state.t = t; P.draw(); },
       draw: function () { slider.value = state.t; clock.textContent = format(state.t); draw(state.t); },
       start: function () {
@@ -742,6 +743,86 @@
     });
     show(root, [grid(O.map(function (o) { return panel('', [o.head, o.read, o.view.cv]); })), P.bar, panel('Height of the lowest point above the surface [km]', [chart.node])]);
     P.start();
+  }
+
+  /* ---------- Inertial and Moon-fixed (PA) reference frames ---------- */
+  function framesDemo(root, data, maps) {
+    var tabs = el('div', 'pnt-demo__bar'), boxes = [el('div'), el('div')], states = [{ t: 0, playing: !REDUCED }, { t: 0, playing: false }], players = [];
+    var AXES = [['X', [1, 0, 0]], ['Y', [0, 1, 0]], ['Z', [0, 0, 1]]], COLORS = [ORANGE, AQUA, BLUE];
+    var buttons = ['One month: the frame turns', '19 years: the pole circles'].map(function (name, i) {
+      var b = button(name, function () { choose(i); }); tabs.appendChild(b); return b;
+    });
+    function choose(i) {
+      boxes.forEach(function (b, k) { b.hidden = k !== i; states[k].playing = k === i && !REDUCED; });
+      buttons.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      if (players[i]) players[i].draw(); else { players[i] = [month, years][i](boxes[i], states[i]); players[i].start(); }
+      players[i].label();
+    }
+    /* Label placed outward from the end of an axis, and left out while the end is behind the Moon */
+    function tag(V, s, p, bold) {
+      if (V.hidden(p)) return;
+      var o = V.px([0, 0, 0]), q = V.px(p), dx = q[0] - o[0], dy = q[1] - o[1], n = Math.hypot(dx, dy) || 1;
+      V.textAt(s, q[0] + dx / n * (14 + 3 * s.length), q[1] + dy / n * 16 + 4, bold);
+    }
+    function inertial(V, len) {
+      AXES.forEach(function (a) { V.link([0, 0, 0], add([0, 0, 0], a[1], len), WHITE, 1.5, 0.75, [5, 5]); tag(V, a[0] + ' inertial', add([0, 0, 0], a[1], len)); });
+    }
+    function circle(u, v, radius, center) {
+      var p = [];
+      for (var i = 0; i <= 90; i++) p.push(add(add(center || [0, 0, 0], u, radius * Math.cos(Math.PI * i / 45)), v, radius * Math.sin(Math.PI * i / 45)));
+      return p;
+    }
+    function month(box, state) {
+      var cam = { az: 0.6, el: 0.6 }, MAX = 30, days = data.lon.map(function (_, i) { return i * data.step_d; }), read = el('div', 'pnt-demo__read');
+      var V = view3d('pnt-demo__canvas--wide', 'The Moon with its principal axis frame turning against the inertial axes.', cam, function () { P.draw(); });
+      var turn = lineChart({ x: [0, MAX], y: [0, 450], left: 46, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [[0, '0\u00b0'], [90, '90\u00b0'], [180, '180\u00b0'], [270, '270\u00b0'], [360, '360\u00b0'], [450, '450\u00b0']], xlabel: 'Days', series: [{ x: days, y: data.turned, color: BLUE }] },
+        'Angle turned by the principal axis frame. It grows steadily and passes 360 degrees after 27.3 days.', function (t) { P.go(t); });
+      var sky = lineChart({ x: [0, MAX], y: [-10, 10], left: 46, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [[-10, '\u221210\u00b0'], [-5, '\u22125\u00b0'], [0, '0\u00b0'], [5, '5\u00b0'], [10, '10\u00b0']], xlabel: 'Days', series: [{ x: days, y: data.lon, color: ORANGE }, { x: days, y: data.lat, color: BLUE, dash: [5, 4] }] },
+        'Direction of the Earth in the principal axis frame. Longitude and latitude both swing by about 7 degrees over the month.', function (t) { P.go(t); });
+      var P = player(box, state, MAX, 1.5, 0.05, function (t) { return 'Day ' + t.toFixed(1); }, function (t) {
+        var k = t / data.step_d, x = unit(at(data.x, k)), z = unit(at(data.z, k)), y = cross(z, x), e = unit(at(data.earth, k)), pa = [x, y, z];
+        V.begin([0, 0, 0], 3.7, 2.75);
+        V.globe('moon', [0, 0, 0], 1, maps.moon, pa);
+        V.line(circle(x, y, 1.9), WHITE, 1, 0.25);
+        inertial(V, 2.4);
+        V.link([0, 0, 0], add([0, 0, 0], e, 3.1), YELLOW, 1.5, 0.9, [2, 5]); tag(V, 'To the Earth', add([0, 0, 0], e, 3.1));
+        pa.forEach(function (a, i) {
+          var tip = add([0, 0, 0], a, 1.9);
+          V.link([0, 0, 0], tip, COLORS[i], 3.5, 1); V.dot(tip, 5, COLORS[i], 1, WHITE); tag(V, AXES[i][0] + ' PA', tip, true);
+        });
+        read.textContent = 'Turned by ' + Math.round(at(data.turned, k)) + '\u00b0 since the start. The Earth is ' + (Math.acos(Math.min(1, dot(e, x))) * 180 / Math.PI).toFixed(1) + '\u00b0 away from the PA X axis';
+        turn.draw(t); sky.draw(t);
+      });
+      show(box, [read, V.cv, P.bar, grid([panel('Angle turned by the PA frame', [turn.node]), panel('Direction of the Earth in the PA frame', [legend([[ORANGE, 'Longitude'], [BLUE, 'Latitude', true]]), sky.node])])]);
+      return P;
+    }
+    function years(box, state) {
+      var cam = { az: 0.6, el: 0.45 }, MAX = 18.9, E = data.ecl, BIG = 10, read = el('div', 'pnt-demo__read'), when = data.ra.map(function (_, i) { return data.year0 + i * data.step_y; });
+      var side = unit(cross([1, 0, 0], E)), poles = data.pole.map(function (p) { return unit(add(E, add(p, E, -dot(p, E)), BIG)); });
+      var V = view3d('pnt-demo__canvas--wide', 'The pole of the Moon slowly circling in the inertial frame.', cam, function () { P.draw(); });
+      function chart(y, range, ticks, color, label) {
+        return lineChart({ x: [data.year0, data.year0 + 19], y: range, left: 46, xticks: [2026, 2030, 2034, 2038, 2042], yticks: ticks.map(function (v) { return [v, v + '\u00b0']; }), xlabel: 'Year', series: [{ x: when, y: y, color: color }] }, label, function (t) { P.go(Math.min(MAX, t - data.year0)); });
+      }
+      var ra = chart(data.ra, [264, 276], [264, 268, 272, 276], BLUE, 'Right ascension of the pole, swinging between 266 and 274 degrees.');
+      var dec = chart(data.dec, [64, 69], [64, 65, 66, 67, 68, 69], BLUE, 'Declination of the pole, swinging between 65 and 68 degrees.');
+      var P = player(box, state, MAX, 1.2, 0.05, function (t) { return 'Year ' + Math.floor(data.year0 + t); }, function (t) {
+        var k = t / data.step_y, z = unit(at(poles, k)), x = unit(add([1, 0, 0], z, -z[0])), tip = add([0, 0, 0], z, 2);
+        V.begin([0, 0, 0.55], 3, 2.1);
+        V.globe('moon', [0, 0, 0], 1, maps.moon, [x, cross(z, x), z]);
+        V.line(circle(x, cross(z, x), 1.02), BLUE, 1.5, 0.7);
+        inertial(V, 2.05);
+        V.link([0, 0, 0], add([0, 0, 0], E, 2.35), YELLOW, 1.5, 0.9, [2, 5]); tag(V, 'Ecliptic pole', add([0, 0, 0], E, 2.35));
+        V.line(circle([1, 0, 0], side, 2 * Math.sin(Math.atan(BIG * Math.tan(1.543 * Math.PI / 180))), add([0, 0, 0], E, 2 * Math.cos(Math.atan(BIG * Math.tan(1.543 * Math.PI / 180))))), WHITE, 1, 0.35, [3, 5]);
+        V.line(poles.slice(0, Math.floor(k) + 1).map(function (p) { return add([0, 0, 0], p, 2); }).concat([tip]), BLUE, 2.5, 0.95);
+        V.link([0, 0, 0], tip, BLUE, 3.5, 1); V.dot(tip, 5, BLUE, 1, WHITE); V.text('Z PA', tip, 22, true);
+        read.textContent = 'Pole direction: right ascension ' + at(data.ra, k).toFixed(1) + '\u00b0, declination ' + at(data.dec, k).toFixed(1) + '\u00b0. The tilt from the ecliptic pole is drawn 10 times larger, and the monthly rotation is not shown';
+        ra.draw(data.year0 + t); dec.draw(data.year0 + t);
+      });
+      show(box, [read, V.cv, P.bar, grid([panel('Right ascension of the pole', [ra.node]), panel('Declination of the pole', [dec.node])])]);
+      return P;
+    }
+    show(root, [tabs].concat(boxes));
+    choose(0);
   }
 
   /* ---------- Orbit determination with GPS and Galileo, drawn to scale ---------- */
@@ -974,7 +1055,7 @@
     return root.dataset.src ? fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.resolve(null);
   }
   function start(root) {
-    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo }, demo = root.dataset.demo, job;
+    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo }, demo = root.dataset.demo, job;
     if (demo === 'positioning') job = loadMoon().then(function (map) { positioningDemo(root, map); });
     else if (demo === 'constellation') job = Promise.all([loadPlotly(), load(root), loadMoon()]).then(function (r) { return constellationDemo(root, r[1], r[2]); });
     else job = Promise.all([load(root), loadMoon(), demo === 'orbit' ? loadEarth() : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2] }); });

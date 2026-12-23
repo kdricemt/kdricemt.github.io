@@ -108,7 +108,18 @@ Coordinates only mean something within a reference frame. Lunar navigation uses 
 | Used for | Gravity fields and orbit computation | Maps, terrain models, and landing sites |
 {: style="display: table; width: 100%; white-space: normal;"}
 
-The two differ by a small fixed rotation, which moves a point on the surface by about 860 m. Mixing them up is an easy way to miss a landing site. Which one should become the international standard is still being debated.
+The animation below shows how the PA frame moves relative to the inertial frame:
+
+<div class="pnt-demo" data-demo="frames" data-src="/assets/data/reference_frames.json" role="group" aria-label="Animation of the Moon-fixed principal axis frame moving relative to the inertial frame">Loading the interactive figure. It needs JavaScript.</div>
+
+*Moon orientation from the JPL DE440 ephemeris, computed with [LuPNT](/research/lupnt/). Both frames are centered on the Moon. The inertial axes are aligned with the Earth's equator, so the Moon appears tilted.*
+
+- **Over a month**, the PA frame turns once every 27.3 days, the same time the Moon takes to orbit the Earth. This is why we always see the same side. The match is not perfect: the orbit is elliptical and tilted, so the Earth swings by about 7° around the PA X axis. This apparent wobble is called **libration**.
+- **Over 18.6 years**, the pole itself slowly traces a circle, tilted by about 1.5° from the ecliptic pole.
+
+A receiver on the surface has to apply this rotation to combine satellite orbits (inertial) with map positions (Moon-fixed).
+
+The ME frame turns together with the PA frame, but the two differ by a small fixed rotation, which moves a point on the surface by about 860 m. Mixing them up is an easy way to miss a landing site. Which one should become the international standard is still being debated.
 
 ## Time: Clocks Tick Faster on the Moon
 According to general relativity, clocks tick faster in weaker gravity. Lunar time gains about **56 microseconds per day** on Earth time. At the speed of light, that corresponds to about 17 km, so a lunar navigation system needs its own time scale and an accurate link to time on Earth.
