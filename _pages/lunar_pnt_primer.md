@@ -24,6 +24,12 @@ Each navigation satellite broadcasts a signal that says when it was sent and whe
 
 $$\rho = \|\mathbf{r}_{sat} - \mathbf{r}_{user}\| + c\,(\delta t_{user} - \delta t_{sat}) + \text{errors}$$
 
+A distance to one satellite places you on a sphere around it. Each additional satellite narrows down where you can be:
+
+<div class="pnt-demo" data-demo="positioning" role="group" aria-label="Animation of four spheres meeting at the user's position">Loading the interactive plot. It needs JavaScript.</div>
+
+*Drag to rotate. Not to scale, and the clock error is exaggerated.*
+
 There are four unknowns: three for position and one for the receiver's clock error. The receiver therefore needs **at least four satellites**. Two things set the accuracy:
 
 - **How good each measurement is.** This includes the satellite's own orbit and clock errors, called the signal-in-space error. One nanosecond of clock error is about 30 cm of range error.
@@ -75,12 +81,12 @@ Other orbits also have a role. **Halo orbits** around the Earth-Moon L2 point ca
 A constellation is judged on how often users see enough satellites, and on the geometry (DOP) those satellites provide. It will likely be built in stages: first the South Pole, then the whole Moon.
 
 <div style="text-align: center;">
-<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude. Twelve satellites favoring the south give full coverage from the South Pole to near the equator and none in the far north. Sixteen satellites split between south and north give at least 88 percent everywhere." style="width:100%; max-width:760px;">
-<br><i>Idealized example with 24-hour ELFOs, a 5° elevation mask, and two-body motion, simulated with <a href="/research/lupnt/">LuPNT</a>.</i>
+<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude, for 16 satellites. South-favoring ELFOs give full coverage from the South Pole to the equator, then drop to zero in the north. Circular orbits give at least 90 percent at every latitude." style="width:100%; max-width:760px;">
+<br><i>Idealized example with 16 satellites in 24-hour orbits, a 5° elevation mask, and two-body motion. See the <a href="/research/lupnt/#example-3-comparing-lunar-constellations">3D animation</a>.</i>
 </div>
 <br>
 
-There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
+Elliptical orbits that favor the south serve the South Pole best, while circular orbits spread the service over the whole Moon. There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
 
 Read more: [LunaNet Constellation Design with Staged Development](/research/constellation/)
 
@@ -177,3 +183,5 @@ Read more: [Clock Jump Detection using Inter-Satellite Ranging](/research/rigid_
 - **Read the papers:** see my [publications](/publications/).
 
 *The views on this page are my own and do not necessarily reflect those of Intuitive Machines. The content is based on publicly available sources. Where it differs from official standards, the standards take precedence.*
+
+<script src="/assets/js/pnt-demos.js" defer></script>

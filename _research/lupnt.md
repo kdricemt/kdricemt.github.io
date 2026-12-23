@@ -109,46 +109,74 @@ Over 2027, lunar time gains about 20 milliseconds. After removing the steady dri
 
 Full notebook: [Relativistic time conversions](https://github.com/Stanford-NavLab/LuPNT/blob/main/python/examples/ex2_time_conversions.ipynb)
 
-## Example 3: How Many Satellites Can a Lunar User See?
-A user needs at least four satellites in view to solve for position and time. This code places 12 satellites in frozen orbits and counts how many are visible from the South Pole:
+## Example 3: Comparing Lunar Constellations
+Where should navigation satellites go? This example compares two constellations of 16 satellites with the same 24-hour period, arranged in four orbital planes:
+
+- **South-favoring ELFOs:** elliptical frozen orbits (55° inclination) whose high points are over the south
+- **Global circular orbits:** a Walker constellation of circular frozen orbits (39° inclination)
+
+A user needs at least four satellites in view. The **geometric dilution of precision (GDOP)** then tells how much the satellite geometry amplifies measurement errors, so lower is better. Drag the plots to rotate them.
+
+<div class="pnt-demo" data-demo="constellation" data-src="/assets/data/constellations.json" role="group" aria-label="Animation of two lunar constellations and their GDOP at the South Pole and the equator">Loading the interactive plot. It needs JavaScript.</div>
+
+- **At the South Pole**, the ELFO satellites linger overhead. Always 13 or 14 are in view, and the GDOP stays low and steady. With circular orbits, only five to seven are in view, and the GDOP repeatedly rises above 6.
+- **At the equator**, the result reverses. The circular orbits keep the GDOP below 6 all day, while the ELFO satellites are mostly in the southern sky, so the GDOP is above 6 for almost a third of the day.
+
+The difference is even clearer over all latitudes:
+
+<div style="text-align: center;">
+<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude, for 16 satellites. South-favoring ELFOs give full coverage from the South Pole to the equator, then drop to zero in the north. Circular orbits give at least 90 percent at every latitude." style="width:100%; max-width:760px;">
+</div>
+
+This is why early lunar systems favor ELFOs for the South Pole, while a global service needs a different mix of orbits. The example uses simplified two-body orbits and a 5° elevation mask. My [constellation design](/research/constellation/) work also covers orbit accuracy, transmit power, satellite failures, and fuel.
+
+This code builds the ELFO constellation, computes the GDOP at the South Pole, and opens an interactive 3D plot:
 
 ```python
 import numpy as np
+import plotly.graph_objects as go
 import pylupnt as pnt
 
 t0 = pnt.gregorian_to_time(2027, 1, 1, 0, 0, 0)
-t = t0 + np.arange(0, 27.3 * pnt.SECS_DAY, 1800.0)
+a = 9751e3  # [m] 24-hour orbit
+t = t0 + np.arange(0, pnt.get_orbital_period(a, pnt.GM_MOON), 300.0)
 dyn = pnt.CartesianTwoBodyDynamics(pnt.GM_MOON)
 
-inc = 55.0 * pnt.RAD
-ecc = np.sqrt(1 - 5 / 3 * np.cos(inc) ** 2)  # frozen-orbit condition
-n_sat, n_plane = 12, 3
+inc = 55.0 * pnt.RAD  # use 39.2 deg for the circular constellation
+ecc = np.sqrt(max(0.0, 1 - 5 / 3 * np.cos(inc) ** 2))  # frozen-orbit condition
+n_sat, n_plane = 16, 4
 per_plane = n_sat // n_plane
 
-positions = []
+orbits = []
 for p in range(n_plane):
     for s in range(per_plane):
         M = 2 * np.pi * (s / per_plane + p / n_sat)
-        coe = np.array([9751e3, ecc, inc, 2 * np.pi * p / n_plane, np.pi / 2, M])
+        coe = np.array([a, ecc, inc, 2 * np.pi * p / n_plane, np.pi / 2, M])
         rv0 = pnt.convert_frame(t0, pnt.classical_to_cart(coe, pnt.GM_MOON),
                                 pnt.MOON_OP, pnt.MOON_CI)
-        rv = dyn.propagate(rv0, t)
-        positions.append(pnt.convert_frame(t, rv, pnt.MOON_CI, pnt.MOON_PA)[:, :3])
+        orbits.append(dyn.propagate(rv0, t))
 
-up = np.array([0.0, 0.0, -1.0])  # local vertical at the South Pole
-los = np.array(positions) - pnt.R_MOON * up
-elevation = np.degrees(np.arcsin(los @ up / np.linalg.norm(los, axis=-1)))
-visible = (elevation > 5.0).sum(axis=0)
-print(f"Satellites in view: {visible.min()} to {visible.max()}")
+# Line of sight from the South Pole, in the Moon-fixed frame
+up = np.array([0.0, 0.0, -1.0])
+sats = np.array([pnt.convert_frame(t, rv, pnt.MOON_CI, pnt.MOON_PA)[:, :3] for rv in orbits])
+los = sats - pnt.R_MOON * up
+los /= np.linalg.norm(los, axis=-1, keepdims=True)
+visible = los @ up > np.sin(5.0 * pnt.RAD)
+
+gdop = np.full(len(t), np.nan)
+for k in range(len(t)):
+    if visible[:, k].sum() >= 4:
+        H = np.column_stack([los[visible[:, k], k], np.ones(visible[:, k].sum())])
+        gdop[k] = np.sqrt(np.trace(np.linalg.inv(H.T @ H)))
+print(f"In view: {visible.sum(axis=0).min()} to {visible.sum(axis=0).max()}")
+print(f"GDOP: {np.nanmin(gdop):.1f} to {np.nanmax(gdop):.1f}")
+
+# Interactive 3D plot
+fig = go.Figure()
+pnt.plot.plot_body(fig, pnt.MOON)
+pnt.plot.plot_orbits(fig, np.array(orbits)[:, :, :3], t=0)
+fig.show()
 ```
-
-Repeating this for users at every latitude shows how the constellation shapes the service area:
-
-<div style="text-align: center;">
-<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude. Twelve satellites favoring the south give full coverage from the South Pole to near the equator and none in the far north. Sixteen satellites split between south and north give at least 88 percent everywhere." style="width:100%; max-width:760px;">
-</div>
-
-Twelve satellites that dwell over the south cover the whole southern hemisphere, but not the north. Splitting 16 satellites between south and north covers most of the Moon most of the time. This example uses simplified two-body orbits and checks only visibility. My [constellation design](/research/constellation/) work also covers satellite geometry, orbit accuracy, transmit power, and fuel.
 
 Full notebook: [Constellation design](https://github.com/Stanford-NavLab/LuPNT/blob/main/python/examples/ex12_constellation_design.ipynb)
 
@@ -159,3 +187,5 @@ Full notebook: [Constellation design](https://github.com/Stanford-NavLab/LuPNT/b
 [C16] Iiyama*, K., Vila*, G.C., Gao, G., “[LuPNT: Open-Source Simulator for Lunar Positioning, Navigation, and Timing](https://drive.google.com/file/d/1mdIEUHOrfckKYSbwEAUoubVuhX13GNV_/view)”, Proceedings of the Institute of Navigation GNSS+ conference (ION GNSS+ 2023), 2023
 
 If you use LuPNT in your work, please cite [C16].
+
+<script src="/assets/js/pnt-demos.js" defer></script>

@@ -407,3 +407,9 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+/* Long equations scroll inside their own line on narrow screens */
+.MJXc-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
