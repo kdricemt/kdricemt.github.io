@@ -4,14 +4,14 @@ excerpt: "EQUULEUS is a 6U cubesat project for cis-lunar region exploration, dev
 collection: "project"
 ---
 
-[EQUULEUS](https://www.space.t.u-tokyo.ac.jp/equuleus/en/) is a 6U CubeSat project for cis-lunar region exploration, scheduled to be launched in 2020 by NASA's Space Launch System (SLS) Exploration Mission 1 (EM-1). I mainly worked on thermal analysis and onboard software/simulator development for the thermal and propulsion subsystem.
+EQUULEUS is a 6U CubeSat project for cis-lunar region exploration, launched in November 2022 on NASA's Space Launch System (SLS) as a secondary payload of the Artemis I mission. I mainly worked on thermal analysis and onboard software/simulator development for the thermal and propulsion subsystem.
 
-EQUULEUS adopts a Water Resistojet Propulsion System for trajectory control for trajectory design control and angular momentum unloading. A large amount of heat required for vaporization and severe power constraint makes the thermal design and control tightly coupled with other subsystems. 
+EQUULEUS adopts a Water Resistojet Propulsion System for trajectory control and angular momentum unloading. A large amount of heat required for vaporization and severe power constraint makes the thermal design and control tightly coupled with other subsystems. 
 Through thermal vacuum tests and propulsion system operation tests followed by thermal analysis using Thermal Desktop models, we analyzed the feasibility of the entire mission phase.
 
 In addition, due to the severe time-constraint and importance of the initial Delta-V maneuver phase, a robust FDIR (Fault Detection, Isolation, and Recovery) system is required. I was responsible for the FDIR design and software implementation for the thermal management system of both the bus-system and the propulsion module.
 
-EQUULEUS successfully completed the lunar flyby with water-based propulsion.
+In 2022, EQUULEUS [successfully completed a lunar flyby](https://digitalcommons.usu.edu/smallsat/2023/all2023/52/) with water-based propulsion.
 
 <div style="text-align:center">
 <img src = "https://dl.dropboxusercontent.com/s/sc3n4us4bkfkiaw/chamber.png?dl=0">
@@ -28,7 +28,7 @@ EQUULEUS successfully completed the lunar flyby with water-based propulsion.
 
 ***Related Publications:***
 
-[J1] Funase, R., et al., “[Mission to earth--moon lagrange point by a 6u cubesat: Equuleus](https://ieeexplore.ieee.org/document/9076200)”, IEEE Aerospace and Electronic Systems Magazine, Vol. 35, No. 3, pp. 30--44, 2020
+[J1] Funase, R., et al., “[Mission to Earth-Moon Lagrange Point by a 6U CubeSat: EQUULEUS](https://ieeexplore.ieee.org/document/9076200)”, IEEE Aerospace and Electronic Systems Magazine, Vol. 35, No. 3, pp. 30-44, 2020
 
 [C4] Shibukawa, T., Matsushita, S., Iiyama, K., Ishikawa, A., Nishii, K., Funase, R., “[Flight Model Thermal Design and Verification for the 6U Deep Space CubeSat EQUULEUS](https://ttu-ir.tdl.org/server/api/core/bitstreams/681d6ff8-9401-4a80-ba10-604d53648411/content)”, 2020 International Conference on Environmental Systems, 2020
 

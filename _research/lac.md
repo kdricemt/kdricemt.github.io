@@ -29,6 +29,8 @@ accuracy, high-fidelity map generation, and strong repeatability across random s
 [Our solution achieved first place](https://www.nasa.gov/directorates/stmd/top-prize-awarded-in-lunar-autonomy-challenge-to-virtually-map-moons-surface/) in the final competition evaluation.
 
 
-**Related Publication:** 
+**Related Publications:** 
 
-[C23] Dai, A., Wu, A., Iiyama, K., Vila, G.C., Coimbra, K., Deng, T., Gao, G., “[Full Stack Navigation, Mapping, and Planning for the Lunar Autonomy Challenge](https://drive.google.com/file/d/1T90LuymHHbPKRx4QeSBnXULjS5RcOBb0/view)”, Proceedings of the Institute of Navigation GNSS+ conference (ION GNSS+ 2025), 2025 [[Slides](https://drive.google.com/file/d/1oiCwl1F3BmPP4-8lYbAemcrtMgLHHbIp/view)]
+[J9] Dai, A., Vila, C.G., Wu, A., Iiyama, K., Coimbra, K., Deng, T., Gao, G., “Full Stack Navigation, Mapping, and Planning for the Lunar Autonomy Challenge”, Submitted to NAVIGATION: Journal of the Institute of Navigation, Under Review
+
+[C21] Dai, A., Wu, A., Iiyama, K., Vila, G.C., Coimbra, K., Deng, T., Gao, G., “[Full Stack Navigation, Mapping, and Planning for the Lunar Autonomy Challenge](https://drive.google.com/file/d/1T90LuymHHbPKRx4QeSBnXULjS5RcOBb0/view)”, Proceedings of the Institute of Navigation GNSS+ conference (ION GNSS+ 2025), 2025 [[Slides](https://drive.google.com/file/d/1oiCwl1F3BmPP4-8lYbAemcrtMgLHHbIp/view)]

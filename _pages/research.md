@@ -32,11 +32,11 @@ feature_row_lunar_pnt:
     title: "Almanac and Ephemeris Design for Lunar Satellites"
     excerpt: "We design compact and precise ephemeris and almanac representations for lunar navigation satellites" 
     url: /research/ephemeris/
-  - image_path: https://dl.dropboxusercontent.com/s/4n17sjahbnzl37s7gaika/dtn_link.gif?rlkey=4b98ld2ogiz7sql4wa3qxitxm&st=o7qsh9io&dl=0
-    alt: "contactplan"
-    title: "Contact Plan and Distributed State Estimation for DTNs"
-    excerpt: "Scheduling links in delay tolerant networks (DTNs) to minimize communication delay while improving orbit determination"
-    url: /research/contact_plan/
+  - image_path: lunar_time/thumbnail.svg
+    alt: "Lunar time scales"
+    title: "Lunar Time Scales"
+    excerpt: "Relating lunar, terrestrial, and barycentric time, and designing the message that ties lunar time to UTC"
+    url: /research/lunar_time/
   - image_path: https://dl.dropboxusercontent.com/s/f6vkb0gsvypb88e4cybft/simulator_landscape.png?rlkey=0c65f7rtfwt0jqr62isc8asy5&dl=0
     alt: "simulator"
     title: "LuPNT: Open Source Simulator for Lunar PNT"
@@ -73,10 +73,10 @@ feature_row_others:
 {% include feature_row id="intro" type="center" %}
 
 # Research Projects
-My research interest lies at the intersection of lunar positioning, navigation, and timing (PNT), astrodynamics, spacecraft guidance, navigation, and control (GNC), and multi-agent systems. Below are the lists of research projects that I have worked on at Stanford University, Jet Propulsion Laboratory, and The University of Tokyo.
+My research interests lie at the intersection of lunar positioning, navigation, and timing (PNT), astrodynamics, spacecraft guidance, navigation, and control (GNC), and multi-agent systems. Below is a list of research projects that I have worked on at Intuitive Machines, Stanford University, Jet Propulsion Laboratory, and The University of Tokyo.
 
 ## Lunar Positioning, Navigation, and Timing (PNT)
-My Ph.D. dissertation is on designing a "Lunar GPS" (is called Lunar Augmented Navigation Service, LANS). My research tackles the unique challenges of designing such systems.
+My [Ph.D. dissertation](https://purl.stanford.edu/wx922dp2089) is on designing a "Lunar GPS" (officially called Lunar Augmented Navigation Service, LANS). My research tackles the unique challenges of designing such systems.
 {% include feature_row id="feature_row_lunar_pnt" %}
 
 ## Other Research Projects
