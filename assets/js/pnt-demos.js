@@ -575,7 +575,7 @@
     /* Straight segment, cut into pieces so that a body can hide part of it */
     V.link = function (a, b, color, width, alpha, dash) {
       var p = [];
-      for (var i = 0; i <= 40; i++) p.push(mix(a, b, i / 40));
+      for (var i = 0; i <= 160; i++) p.push(mix(a, b, i / 160));
       V.line(p, color, width, alpha, dash);
     };
     V.dot = function (p, r, fill, alpha, stroke) {
@@ -744,70 +744,57 @@
     P.start();
   }
 
-  /* ---------- Orbit determination with GPS and Galileo ---------- */
+  /* ---------- Orbit determination with GPS and Galileo, drawn to scale ---------- */
   function orbitDemo(root, data, maps) {
-    var RE = 6.378, RM = 1.7374, D = 78, ZOOM = 2, PAST = 9, NG = data.n_gps, MAX = (data.links.length - 1) * data.step_h;
-    var state = { t: 0, playing: !REDUCED }, cam = { az: -1.25, el: 0.32 }, cam2 = { az: 0.6, el: 0.4 };
-    var V = view3d('pnt-demo__canvas--wide', 'GPS and Galileo satellites around the Earth, with signals reaching a satellite in lunar orbit.', cam, function () { P.draw(); });
-    var Q = view3d('pnt-demo__canvas--panel', 'Estimated position of the lunar satellite relative to its true position.', cam2, function () { P.draw(); });
-    var read = el('div', 'pnt-demo__read'), n = data.er.length, hours = [], err = [], sig = [];
-    for (var i = 0; i < n; i++) {
-      hours.push(i * data.fine_h); err.push(Math.hypot(data.er[i], data.et[i], data.en[i])); sig.push(Math.hypot(data.sr[i], data.st[i], data.sn[i]));
-    }
-    var chart = lineChart({
-      x: [0, 13], y: [5, 1000], log: true, xticks: [0, 2, 4, 6, 8, 10, 12], yticks: [[10, '10 m'], [100, '100 m'], [1000, '1 km']], xlabel: 'Hours of tracking',
-      series: [{ x: hours, y: sig, color: BLUE, dash: [5, 4] }, { x: hours, y: err, color: ORANGE }]
-    }, 'Position error of the filter over 13 hours, falling from about 150 m to less than 20 m, together with its own 3-sigma uncertainty.', function (t) { P.go(Math.min(MAX, t)); });
-    chart.node.classList.add('pnt-demo__chart--tall');
-    function moonward(p) { return [D + ZOOM * p[0], ZOOM * p[1], ZOOM * p[2]]; }
-    var orbit = data.rx.map(moonward);
-    var P = player(root, state, MAX, 0.6, 0.02, function (t) { return 'Hour ' + t.toFixed(1); }, function (t) {
-      var k = t / data.step_h, near = Math.min(data.links.length - 1, Math.round(k)), ids = data.links[near], sat = at(data.rx, k), here = moonward(sat), x0 = unit(at(data.earth0, k));
-      V.begin([(D - 9) / 2, 0, 0], 65, 31.5);
-      V.globe('earth', [0, 0, 0], RE, maps.earth, [x0, cross(data.pole, x0), data.pole]);
-      V.globe('moon', [D, 0, 0], RM * ZOOM, maps.moon);
-      data.gnss.forEach(function (p, s) { V.line(p.filter(function (_, j) { return j % 3 === 0; }), s < NG ? BLUE : AQUA, 1, 0.13); });
-      V.line(orbit, WHITE, 1.5, 0.6);
-      data.gnss.forEach(function (p, s) {
-        var q = at(p, k), on = ids.indexOf(s) >= 0, far = [data.dist + sat[0], sat[1], sat[2]];
-        if (on) {
-          /* The path is true to scale until it has passed the Earth. After that it bends, because the distance is shortened. */
-          var pass = mix(q, far, Math.max(0, (PAST - q[0]) / (far[0] - q[0]))), c1 = add(pass, unit(sub(far, q)), 28), c2 = mix(here, pass, 0.3), curve = [];
-          for (var b = 0; b <= 30; b++) { var u = b / 30; curve.push(mix(mix(mix(pass, c1, u), mix(c1, c2, u), u), mix(mix(c1, c2, u), mix(c2, here, u), u), u)); }
-          V.link(q, pass, YELLOW, 1.5, 0.85); V.line(curve, YELLOW, 1.5, 0.85);
-        }
-        V.dot(q, on ? 4.5 : 2.5, s < NG ? BLUE : AQUA, on ? 1 : 0.6, on ? WHITE : null);
-      });
-      V.dot(here, 6, WHITE, 1, INK);
-      V.text('Earth', [0, 0, 0], RE * V.k + 16, true); V.text('Lunar satellite', here, -13, true);
-      V.text('Moon', [D, 0, 0], RM * ZOOM * V.k + 16, true);
-
-      var f = t / data.fine_h, e = [at(data.er, f), at(data.et, f), at(data.en, f)], s3 = [at(data.sr, f), at(data.st, f), at(data.sn, f)];
-      var size = Math.max(s3[0], s3[1], s3[2]) + norm(e), half = 500 * Math.pow(Math.max(20, size) / 450, 0.73), trail = [];
-      Q.begin([0, 0, 0], half, half);
-      for (var j = Math.max(0, Math.floor(f) - 60); j <= f; j++) trail.push([data.er[j], data.et[j], data.en[j]]);
-      Q.line(trail, ORANGE, 1.5, 0.6);
-      [[0, 1], [0, 2], [1, 2]].forEach(function (ax) {
-        var c = [];
-        for (var a = 0; a <= 72; a++) { var p = e.slice(), h = 2 * Math.PI * a / 72; p[ax[0]] += s3[ax[0]] * Math.cos(h); p[ax[1]] += s3[ax[1]] * Math.sin(h); c.push(p); }
-        Q.line(c, BLUE, 1.8, 0.9);
-      });
-      Q.dot([0, 0, 0], 6, WHITE, 1, INK); Q.dot(e, 6, ORANGE, 1, WHITE);
-      Q.text('True position', [0, 0, 0], 22, true); Q.text('Estimate', e, -13, true);
-      var bar = [10, 20, 50, 100, 200].filter(function (b) { return b * Q.k < 90; }).pop() || 10, y = Q.H - 14;
-      Q.g.strokeStyle = WHITE; Q.g.lineWidth = 2; Q.g.beginPath(); Q.g.moveTo(14, y); Q.g.lineTo(14 + bar * Q.k, y); Q.g.stroke();
-      Q.textAt(bar + ' m', 14 + bar * Q.k / 2, y - 7);
-
-      var gps = ids.filter(function (s) { return s < NG; }).length;
-      read.textContent = 'Tracking ' + gps + ' GPS and ' + (ids.length - gps) + ' Galileo satellites. Position error: ' + Math.round(norm(e)) + ' m';
-      chart.draw(t);
+    var RE = 6.378, RM = 1.7374, NG = data.n_gps, MAX = (data.links.length - 1) * data.step_h;
+    var state = { t: 0, playing: !REDUCED, view: 0 }, cam = { az: -1.35, el: 0.3 };
+    var V = view3d('pnt-demo__canvas--wide', 'GPS and Galileo satellites around the Earth, with signals reaching a satellite in lunar orbit, drawn to scale.', cam, function () { P.draw(); });
+    var read = el('div', 'pnt-demo__read'), views = el('div', 'pnt-demo__bar'), hours = data.pos.map(function (_, i) { return i * data.fine_h; });
+    var tabs = ['Earth and Moon', 'Earth', 'Moon'].map(function (name, i) {
+      var b = button(name, function () { state.view = i; mark(); P.draw(); }); views.appendChild(b); return b;
     });
+    function mark() { tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === state.view)); }); }
+    function chart(error, bound, y, yticks, label) {
+      return lineChart({
+        x: [0, 13], y: y, log: true, left: 58, xticks: [0, 2, 4, 6, 8, 10, 12], yticks: yticks, xlabel: 'Hours of tracking',
+        series: [{ x: hours, y: bound, color: BLUE, dash: [5, 4] }, { x: hours, y: error, color: ORANGE }]
+      }, label, function (t) { P.go(Math.min(MAX, t)); });
+    }
+    var pos = chart(data.pos, data.pos3, [1, 1000], [[1, '1 m'], [10, '10 m'], [100, '100 m'], [1000, '1 km']], 'Position error of the filter over 13 hours, with its own 3-sigma uncertainty.');
+    var clk = chart(data.clk, data.clk3, [1, 1000], [[1, '1 ns'], [10, '10 ns'], [100, '100 ns'], [1000, '1 \u00b5s']], 'Timing error of the filter over 13 hours, with its own 3-sigma uncertainty.');
+    var mid = data.moon[Math.floor(data.moon.length / 2)];
+    var P = player(root, state, MAX, 0.6, 0.02, function (t) { return 'Hour ' + t.toFixed(1); }, function (t) {
+      var k = t / data.step_h, ids = data.links[Math.min(data.links.length - 1, Math.round(k))], moon = at(data.moon, k), here = add(moon, at(data.rx, k), 1), x0 = unit(at(data.earth0, k));
+      if (state.view === 1) V.begin([0, 0, 0], 33, 33);
+      else if (state.view === 2) V.begin(add(moon, [0, 0, -4], 1), 13, 13);
+      else V.begin([mid[0] / 2 - 8, 0, 0], mid[0] / 2 + 26, 45);
+      V.globe('earth', [0, 0, 0], RE, maps.earth, [x0, cross(data.pole, x0), data.pole]);
+      V.globe('moon', moon, RM, maps.moon);
+      data.gnss.forEach(function (p, s) { V.line(p.filter(function (_, j) { return j % 3 === 0; }), s < NG ? BLUE : AQUA, 1, state.view ? 0.16 : 0.1); });
+      V.line(data.rx.map(function (p) { return add(moon, p, 1); }), WHITE, state.view === 2 ? 1.5 : 1, 0.7);
+      data.gnss.forEach(function (p, s) {
+        var q = at(p, k), on = ids.indexOf(s) >= 0;
+        if (on) V.link(q, here, YELLOW, 1.2, 0.8);
+        V.dot(q, on ? (state.view ? 4.5 : 3) : (state.view ? 2.5 : 1.3), s < NG ? BLUE : AQUA, on ? 1 : 0.6, on ? WHITE : null);
+      });
+      V.dot(here, state.view === 2 ? 6 : 3, WHITE, 1, INK);
+      function name(s, p, dy) { var q = V.px(p); if (q[0] > 0 && q[0] < V.W && q[1] > 0 && q[1] < V.H) V.text(s, p, dy, true); }
+      name('Earth', [0, 0, 0], RE * V.k + 16); name('Moon', moon, state.view === 2 ? RM * V.k + 16 : -14);
+      name('Lunar satellite', here, state.view === 2 ? -13 : 20);
+      var bar = state.view ? 10 : 100, y = V.H - 14;
+      V.g.strokeStyle = WHITE; V.g.lineWidth = 2; V.g.beginPath(); V.g.moveTo(14, y); V.g.lineTo(14 + bar * V.k, y); V.g.stroke();
+      V.textAt(km(bar * 1000) + ' km', 14 + bar * V.k / 2, y - 7);
+
+      var f = t / data.fine_h, gps = ids.filter(function (s) { return s < NG; }).length;
+      read.textContent = 'Tracking ' + gps + ' GPS and ' + (ids.length - gps) + ' Galileo satellites. Position error: ' + Math.round(at(data.pos, f)) + ' m. Timing error: ' + Math.round(at(data.clk, f)) + ' ns';
+      pos.draw(t); clk.draw(t);
+    });
+    function keys() { return legend([[ORANGE, 'Actual error'], [BLUE, 'Uncertainty (3-sigma)', true]]); }
     show(root, [
-      legend([[BLUE, 'GPS satellite'], [AQUA, 'Galileo satellite'], [YELLOW, 'Signal being tracked']]), read, V.cv, P.bar,
-      grid([panel('Estimate and its uncertainty', [legend([[ORANGE, 'Estimate'], [BLUE, 'Uncertainty (3-sigma)']]), Q.cv]),
-        panel('Position error over time', [legend([[ORANGE, 'Actual error'], [BLUE, 'Uncertainty (3-sigma)', true]]), chart.node])])
+      views, legend([[BLUE, 'GPS satellite'], [AQUA, 'Galileo satellite'], [YELLOW, 'Signal being tracked']]), read, V.cv, P.bar,
+      grid([panel('Position error', [keys(), pos.node]), panel('Timing error', [keys(), clk.node])])
     ]);
-    P.start();
+    mark(); P.start();
   }
 
   /* ---------- Ephemeris and almanac ---------- */

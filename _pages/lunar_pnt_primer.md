@@ -116,7 +116,7 @@ These satellites point their antennas at the Earth. Some of the main beam passes
 
 <div class="pnt-demo" data-demo="orbit" data-src="/assets/data/orbit_determination.json" role="group" aria-label="Animation of GPS and Galileo signals reaching a lunar satellite, and its position estimate converging">Loading the interactive figure. It needs JavaScript.</div>
 
-*A 13-hour LuPNT simulation of one ELFO satellite, using pseudorange and carrier-phase measurements. The Earth-Moon distance is shortened, so the straight signal paths look curved. The Moon and the satellite's orbit are enlarged two times. Earth map: [NASA Blue Marble](https://visibleearth.nasa.gov/collection/1484/blue-marble).*
+*A 13-hour LuPNT simulation of one ELFO satellite, using pseudorange and carrier-phase measurements. Sizes, distances, and orbits are to scale. Only the satellite markers are enlarged. Earth map: [NASA Blue Marble](https://visibleearth.nasa.gov/collection/1484/blue-marble).*
 
 It is harder than using GPS on Earth:
 - The signals are very weak, so the measurements are noisy.
