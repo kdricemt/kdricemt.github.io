@@ -1,4 +1,5 @@
 ---
+lang: ja
 title: '秋学期振り返り（講義編）'
 date: 2021-12-20
 date_str: "Dec 20, 2021"

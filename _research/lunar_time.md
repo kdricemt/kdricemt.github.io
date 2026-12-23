@@ -36,7 +36,7 @@ I covered these time scales, together with lunar reference frames and orbits, in
 
 **Tutorial:** 
 
-[T1] Iiyama, K., “[Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)”, ION GNSS+ 2026 Pre-conference Tutorials, September 2026
+[T4] Iiyama, K., “[Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)”, ION GNSS+ 2026 Pre-conference Tutorials, September 2026
 
 ## Broadcasting the Offset between Lunar Time and UTC
 Users of the Lunar Augmented Navigation Service (LANS) compute their time in LunaNet Reference Time (LRT). Users who need to synchronize operations with Earth also need the offset between LRT and UTC, which LunaNet satellites broadcast in the time-conversion message (MSG-G30) of the Augmented Forward Signal (AFS). 

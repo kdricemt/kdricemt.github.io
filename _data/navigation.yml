@@ -12,6 +12,9 @@ main:
 # - title: "CV"
 #   url: /cv/
 
+  - title: "Lunar PNT Primer"
+    url: /lunar-pnt-primer/
+
   - title: "Japanese Contents"
     url: /japanese/
 

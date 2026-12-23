@@ -73,7 +73,9 @@ feature_row_others:
 {% include feature_row id="intro" type="center" %}
 
 # Research Projects
-My research interests lie at the intersection of lunar positioning, navigation, and timing (PNT), astrodynamics, spacecraft guidance, navigation, and control (GNC), and multi-agent systems. Below is a list of research projects that I have worked on at Intuitive Machines, Stanford University, Jet Propulsion Laboratory, and The University of Tokyo.
+My research interests lie at the intersection of lunar positioning, navigation, and timing (PNT), astrodynamics, spacecraft guidance, navigation, and control (GNC), and multi-agent systems. For an introduction to the field, see my [Lunar PNT Primer](/lunar-pnt-primer/).
+
+Below is a list of research projects that I have worked on at Intuitive Machines, Stanford University, Jet Propulsion Laboratory, and The University of Tokyo.
 
 ## Lunar Positioning, Navigation, and Timing (PNT)
 My [Ph.D. dissertation](https://purl.stanford.edu/wx922dp2089) is on designing a "Lunar GPS" (officially called Lunar Augmented Navigation Service, LANS). My research tackles the unique challenges of designing such systems.

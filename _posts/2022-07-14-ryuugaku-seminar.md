@@ -1,4 +1,5 @@
 ---
+lang: ja
 title: '海外大学院留学説明会資料'
 date: 2022-07-14
 date_str: "Jul 14, 2022"

@@ -1,4 +1,5 @@
 ---
+lang: ja
 title: 'Mission Design としての深宇宙軌道設計'
 date: 2019-12-15
 date_str: "Dec 15, 2019"

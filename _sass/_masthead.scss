@@ -32,6 +32,30 @@
 }
 
 .masthead__menu {
+  display: flex;
+  align-items: center;
+
+  .greedy-nav {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .lang-switch {
+    flex: none;
+    margin-left: 1rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    color: $masthead-link-color;
+    font-size: $type-size-6;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus {
+      color: $masthead-link-color-hover;
+      border-color: $masthead-link-color-hover;
+    }
+  }
 
   ul {
     margin: 0;

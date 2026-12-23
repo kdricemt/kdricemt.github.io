@@ -1,4 +1,5 @@
 ---
+lang: ja
 title: '冬／春学期振り返り（講義編）'
 date: 2022-06-26
 date_str: "Jun 26, 2022"

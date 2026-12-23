@@ -18,6 +18,11 @@
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% if page.lang == 'ja' %}
+      <a class="lang-switch" href="{{ base_path }}{{ page.en_url | default: '/' }}" lang="en" hreflang="en"><i class="fa fa-globe" aria-hidden="true"></i> English</a>
+      {% else %}
+      <a class="lang-switch" href="{{ base_path }}/japanese/" lang="ja" hreflang="ja"><i class="fa fa-globe" aria-hidden="true"></i> 日本語</a>
+      {% endif %}
     </div>
   </div>
 </div>

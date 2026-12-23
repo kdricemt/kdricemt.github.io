@@ -17,6 +17,11 @@ toc_sticky: true
   
 You can also find my articles at my [ResearchGate](https://www.researchgate.net/profile/Keidai_Iiyama) and [Google Scholar](https://scholar.google.com/citations?user=84_oy1EAAAAJ&hl=ja).
 
+## Ph.D. Dissertation
+<strong>Iiyama, K.</strong>, “Design and Algorithms for Lunar Navigation Satellite Systems”, *Stanford University*, 2026 [[Dissertation](https://purl.stanford.edu/wx922dp2089)] [[Defense Slides](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view)]
+
+The dissertation covers the end-to-end design of a "Lunar GPS": where to place the satellites, how to estimate their orbits and clocks from weak terrestrial GNSS signals, how to broadcast their orbits in a compact message, and how to detect clock faults without ground stations. For an introduction, see the [Lunar PNT Primer](/lunar-pnt-primer/).
+
 ## Magazine Articles
 <ul class="publications-list-magazine" style="list-style: none; padding: 0; margin: 0;">
   {% for pub in site.data.pubs_magazine %}
@@ -209,8 +214,14 @@ You can also find my articles at my [ResearchGate](https://www.researchgate.net/
     {% endfor %}
 </ul>
 
-## Tutorials
-[T1] <strong>Iiyama, K.</strong>, “Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits”, *ION GNSS+ 2026 Pre-conference Tutorials*, September 2026 [[Slides](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)]
+## Tutorials & Invited Talks
+[T4] <strong>Iiyama, K.</strong>, “Reference Frames, Time Systems, and Orbital Regimes for Lunar and Cislunar Orbits”, *ION GNSS+ 2026 Pre-conference Tutorials*, September 2026 [[Slides](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view)]
+
+[T3] <strong>Iiyama, K.</strong>, “Designing a GPS System for the Moon”, *Stanford Planetary Science and Exploration Seminar*, May 2026
+
+[T2] <strong>Iiyama, K.</strong>, “Satellite Ephemeris Parameterization Methods to Support Lunar PNT Services”, *ION Webinar*, November 2024
+
+[T1] <strong>Iiyama, K.</strong>, “Precise and Robust On-board Positioning, Navigation, and Timing in the Lunar Regime”, *NASA Goddard Space Flight Center*, April 2024
 
 <!--- Javascript --->
 <script>

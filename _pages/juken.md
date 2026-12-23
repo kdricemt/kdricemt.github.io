@@ -1,4 +1,5 @@
 ---
+lang: ja
 layout: single
 date_str: "Mar, 23, 2021"
 title: "海外大学院受験体験記"

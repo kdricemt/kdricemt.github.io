@@ -1,4 +1,5 @@
 ---
+lang: ja
 layout: single
 title: "飯山敬大 (Iiyama Keidai)"
 excerpt: "PNTリサーチエンジニア"

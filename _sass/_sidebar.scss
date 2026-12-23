@@ -70,7 +70,8 @@
     }
   }
 
-  @include breakpoint($x-large) {
+  // The wide version only fits beside the text on very wide screens
+  @include breakpoint(1760px) {
     width: $right-sidebar-width;
     margin-right: -1 * $right-sidebar-width;
   }
