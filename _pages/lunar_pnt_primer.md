@@ -16,8 +16,8 @@ Space agencies and companies are returning to the Moon, and they need Positionin
 
 The Moon has neither, so the problem has to be solved again under new conditions:
 
-- **Orbits:** the gravity of the Earth and the Moon disturbs many lunar orbits, so [the right ones must be chosen carefully](/lunar-pnt-primer/components/#orbits-staying-above-the-moon).
 - **Frames and time:** [coordinates](/lunar-pnt-primer/components/#reference-frames-where-is-here-on-the-moon) and [clocks](/lunar-pnt-primer/components/#time-clocks-tick-faster-on-the-moon) need new definitions. Lunar clocks gain about 56 microseconds per day.
+- **Orbits:** the gravity of the Earth and the Moon disturbs many lunar orbits, so [the right ones must be chosen carefully](/lunar-pnt-primer/components/#orbits-staying-above-the-moon).
 - **Tracking:** with few ground stations, satellites can [use weak GPS signals from Earth](/lunar-pnt-primer/components/#orbit-determination-using-gps-at-the-moon) to find their own orbits.
 - **Trust:** users must be [warned when something goes wrong](/lunar-pnt-primer/components/#integrity-knowing-when-not-to-trust-it), without a global monitoring network.
 
@@ -33,7 +33,7 @@ NASA, ESA, and JAXA are working on this together under [LunaNet](/lunar-pnt-prim
   <a class="primer-card" href="/lunar-pnt-primer/components/">
     <img src="/images/primer/components.jpg" alt="The plasmasphere around the Earth, crossed by a GPS signal on its way to the Moon" width="720" height="390">
     <strong>2. Lunar PNT Components</strong>
-    <span>The building blocks: orbits, constellations, reference frames, time, orbit determination, messages, and integrity.</span>
+    <span>The building blocks: frames and time, orbits and constellations, orbit determination, messages, and integrity.</span>
   </a>
   <a class="primer-card" href="/lunar-pnt-primer/implementation/">
     <img src="/images/primer/implementation.jpg" alt="A constellation of navigation satellites around the Moon" width="720" height="390">
@@ -65,6 +65,7 @@ It is based on my [Ph.D. dissertation](https://purl.stanford.edu/wx922dp2089), m
 | RAIM | Receiver autonomous integrity monitoring, a consistency check between satellites done by the receiver |
 | SBAS | Satellite-based augmentation system, such as WAAS or EGNOS |
 | SISE | Signal-in-space error, the error in the broadcast estimates of a satellite's orbit and clock |
+| TLI / LOI | Translunar injection and lunar orbit insertion, the maneuvers that start and end a transfer to the Moon |
 | TT / TL | Terrestrial Time and Lunar Time |
 | UTC / UTC(k) | Coordinated Universal Time, and its real-time version kept by laboratory *k* |
 {: style="display: table; width: 100%; white-space: normal;"}

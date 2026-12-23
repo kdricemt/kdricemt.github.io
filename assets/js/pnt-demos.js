@@ -1113,6 +1113,42 @@
     });
   }
 
+  /* ---------- Transfers to the Moon. Unit: 1,000 km, Sun-Earth rotating frame, Sun on the left ---------- */
+  function transferDemo(root, data) {
+    var COLOR = [ORANGE, AQUA, YELLOW], HALF = [470, 470, 1050], cam = { az: -Math.PI / 2, el: 1.2 }, read = el('div', 'pnt-demo__read');
+    var CENTER = data.map(function (d, k) { if (k < 2) return [0, 0, 0]; var lo = [0, 0], hi = [0, 0]; d.sat.forEach(function (p) { for (var i = 0; i < 2; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } }); return [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0]; });
+    var circle = []; for (var i = 0; i <= 120; i++) circle.push([384.4 * Math.cos(i * Math.PI / 60), 384.4 * Math.sin(i * Math.PI / 60), 0]);
+    function at(d, day) { var k = 1; while (k < d.t.length - 1 && d.t[k] < day) k++; var f = Math.max(0, Math.min(1, (day - d.t[k - 1]) / (d.t[k] - d.t[k - 1]))); return { k: k, sat: mix(d.sat[k - 1], d.sat[k], f), moon: mix(d.moon[k - 1], d.moon[k], f) }; }
+    var V = view3d('pnt-demo__canvas--wide', 'The path of a satellite from the Earth to the Moon, seen from above the Earth\'s orbit.', cam, function () { S.draw(); });
+    var S = stepper(root, {
+      names: ['Direct', 'Low-C3', 'Low-energy'], dur: [6, 11, 12],
+      text: [
+        'The satellite flies straight to the Moon. This is the fastest option, but it needs the most braking at arrival.',
+        'The satellite circles the Earth several times before it meets the Moon. It needs the least launch energy.',
+        'The satellite flies far beyond the Moon\'s orbit. The Sun\'s gravity changes its path, so it returns to meet the Moon at low speed and needs little braking.'
+      ],
+      draw: function (s, t) {
+        var d = data[s], last = d.t[d.t.length - 1], day = last * Math.min(1, t / (S.dur[s] - 1)), n = at(d, day), done = day >= last;
+        V.begin(CENTER[s], HALF[s], HALF[s] * 0.96);
+        V.line(circle, WHITE, 1, 0.35);
+        V.line(d.sat, COLOR[s], 1, 0.3, [4, 5]);
+        V.line(d.sat.slice(0, n.k).concat([n.sat]), COLOR[s], 2.5, 1);
+        V.dot([0, 0, 0], 7, BLUE, 1, WHITE); V.text('Earth', [0, 0, 0], 22);
+        V.dot(n.moon, 6, '#c9ccd2', 1, INK); V.text(done ? 'Moon: braking' : 'Moon', n.moon, 22);
+        if (!done) V.dot(n.sat, 5, WHITE, 1, INK);
+        V.textAt('\u2190 Sun', 14, 22);
+        read.textContent = 'Day ' + day.toFixed(day < 10 ? 1 : 0) + ' of ' + (s ? Math.round(last) : last.toFixed(1)) + '. Distance from the Earth: ' + (Math.round(norm(n.sat)) * 1000).toLocaleString('en-US') + ' km. Braking \u0394V: ' + (done ? d.dv + ' m/s.' : 'not yet.');
+      }
+    });
+    var table = el('div', 'pnt-demo__sum'); table.style.gridTemplateColumns = 'repeat(4, auto)'; table.style.gap = '0.35em 1.2em';
+    [['', 'Flight time', 'Braking \u0394V', 'C3']].concat(data.map(function (d, k) { return [['Direct', 'Low-C3', 'Low-energy'][k], (k ? Math.round(d.days) : d.days) + ' days', d.dv + ' m/s', d.c3.toFixed(1).replace('-', '\u2212') + ' km\u00b2/s\u00b2']; })).forEach(function (row, i) {
+      row.forEach(function (c, j) { var x = el('span', i && j ? '' : 'pnt-demo__title', c); x.style.textAlign = j ? 'right' : 'left'; table.appendChild(x); });
+    });
+    S.dur = [6, 11, 12];
+    show(root, S.nodes.concat([V.cv, read, panel('These three examples', [table])]));
+    S.start();
+  }
+
   /* ---------- How GPS works on Earth ---------- */
   /* Figure told in steps. o: names, dur [s], text, draw(step, t) */
   function stepper(root, o) {
@@ -1495,10 +1531,10 @@
     return root.dataset.src ? fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.resolve(null);
   }
   function start(root) {
-    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo, 'gps-deploy': gpsDeployDemo, 'gps-ground': gpsGroundDemo, 'gps-signal': gpsSignalDemo, 'gps-tracking': gpsTrackingDemo, 'gps-fault': gpsFaultDemo }, demo = root.dataset.demo, job;
+    var FIGURES = { frozen: frozenDemo, transfer: transferDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo, 'gps-deploy': gpsDeployDemo, 'gps-ground': gpsGroundDemo, 'gps-signal': gpsSignalDemo, 'gps-tracking': gpsTrackingDemo, 'gps-fault': gpsFaultDemo }, demo = root.dataset.demo, job;
     if (demo === 'positioning') job = loadMoon().then(function (map) { positioningDemo(root, map); });
     else if (demo === 'constellation') job = Promise.all([loadPlotly(), load(root), loadMoon()]).then(function (r) { return constellationDemo(root, r[1], r[2]); });
-    else job = Promise.all([load(root), /^gps/.test(demo) ? null : loadMoon(), demo === 'orbit' || demo === 'plasma' || demo === 'gps-ground' || demo === 'gps-deploy' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
+    else job = Promise.all([load(root), /^(gps|transfer)/.test(demo) ? null : loadMoon(), demo === 'orbit' || demo === 'plasma' || demo === 'gps-ground' || demo === 'gps-deploy' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
     job.catch(function (e) { if (window.console) console.error(e); fail(root); });
   }
   function init() {
