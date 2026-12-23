@@ -39,9 +39,25 @@ There are four unknowns: three for position and one for the receiver's clock err
 
 To make this work, a navigation system has to solve four problems, which are the topics of my dissertation: where to put the satellites, how to know their orbits and clocks, how to broadcast that information, and how to detect faults.
 
-GPS has solved all four for users on Earth. The next four steps follow its signal from the ground stations to your phone.
+GPS has solved all four for users on Earth. The next five steps follow it from the launch pad to your phone.
 
-### 1.2.1 GPS Step 1: Finding the Orbits and Clocks {#gps-step-1-finding-the-orbits-and-clocks}
+### 1.2.1 GPS Step 1: Deploying the Satellites {#gps-step-1-deploying-the-satellites}
+Before anything else, the satellites have to be in the right places. The [GPS constellation](https://www.gps.gov/space-segment) is built around 24 positions, called **slots**: six orbital planes with four slots each, at an altitude of about 20,200 km and an inclination of 55°. Each satellite circles the Earth twice a day. With all slots filled, users can see at least four satellites from almost anywhere on Earth.
+
+Every satellite goes through the same stages:
+
+1. **Launch.** A rocket carries the satellite into an elliptical **transfer orbit**. For recent GPS III satellites, it reaches from about 400 km up to 20,200 km.
+2. **Raise the orbit.** The satellite fires its own engine near the high point. This lifts the low point until the orbit is circular.
+3. **Test and join.** The satellite is tested in orbit for a few weeks and moved to its slot. Receivers only use it once its signal is marked as healthy.
+4. **Replace.** Satellites wear out after a decade or more, so deployment never really ends. About 31 satellites are kept in operation, so a failure does not leave a gap.
+
+<div class="pnt-demo" data-demo="gps-deploy" role="group" aria-label="Animation of a GPS satellite launch, orbit raising, and the constellation filling up, with the share of the Earth that sees four satellites">Loading the interactive figure. It needs JavaScript.</div>
+
+*The Earth and the orbits are to scale, but the timing is not, and the Earth's rotation is not shown. The constellation has 24 evenly spaced satellites, and the order of filling is only an example. The share is computed in your browser, averaged over one orbit, for satellites more than 5° above the horizon.*
+
+The altitude is a compromise. From higher up, each satellite covers more of the Earth, so fewer are needed, but the signal has to travel farther. The Moon needs its own answer to this question, as Part 2 shows for [orbits](/lunar-pnt-primer/components/#orbits-staying-above-the-moon) and [constellations](/lunar-pnt-primer/components/#constellations-from-the-south-pole-to-the-whole-moon).
+
+### 1.2.2 GPS Step 2: Finding the Orbits and Clocks {#gps-step-2-finding-the-orbits-and-clocks}
 A GPS satellite does not know its own orbit precisely. The ground does this work, in a process called **orbit determination and time synchronization (ODTS)**. The [GPS control segment](https://www.gps.gov/control-segment) has 16 monitoring stations around the world, a master control station with a backup, and 11 antennas for sending commands and data. They work in a loop:
 
 1. **Measure.** The monitoring stations track every satellite in view. They measure pseudoranges and carrier phases on two frequencies, which removes most of the ionospheric delay.
@@ -57,7 +73,7 @@ The satellite clocks also need a common reference. **GPS Time** is computed from
 
 Predictions get worse with time, mostly because clocks drift randomly. Stable atomic clocks and frequent uploads keep the resulting range error small, typically below one meter.
 
-### 1.2.2 GPS Step 2: Broadcasting the Signal {#gps-step-2-broadcasting-the-signal}
+### 1.2.3 GPS Step 3: Broadcasting the Signal {#gps-step-3-broadcasting-the-signal}
 Every satellite transmits continuously towards the Earth. The numbers here are for the oldest civil signal, L1 C/A. Newer signals follow the same idea. The signal has three layers:
 
 | Layer | What it is | What it is for |
@@ -75,7 +91,7 @@ All satellites use the same frequency at the same time. This works because their
 
 The satellite normally switches to a new ephemeris every two hours. [Navigation Messages](/lunar-pnt-primer/components/#navigation-messages-broadcasting-the-orbit) in Part 2 explains what it contains.
 
-### 1.2.3 GPS Step 3: Tracking the Signal and Computing the Pseudorange {#gps-step-3-tracking-the-signal-and-computing-the-pseudorange}
+### 1.2.4 GPS Step 4: Tracking the Signal and Computing the Pseudorange {#gps-step-4-tracking-the-signal-and-computing-the-pseudorange}
 When the signal reaches the ground, it is far weaker than the receiver's own noise. The receiver finds it by **correlation**: it creates a copy of the satellite's code, shifts it in time, multiplies it with the incoming signal, and adds up the result. When the two line up, the sum shows a sharp peak. This happens in three stages:
 
 1. **Acquisition.** The receiver tries different code shifts and frequencies until it finds a peak. The frequency must be searched because the motion of the satellite causes a Doppler shift of up to about 5 kHz.
@@ -105,7 +121,7 @@ Finally, the receiver:
 
 The carrier can also be used for ranging. Its phase can be measured to a few millimeters, hundreds of times better than the code. However, the receiver cannot tell how many whole wavelengths lie between it and the satellite. High-precision methods solve for this unknown number, or use only the *change* in phase over time.
 
-### 1.2.4 GPS Step 4: Detecting Faults {#gps-step-4-detecting-faults}
+### 1.2.5 GPS Step 5: Detecting Faults {#gps-step-5-detecting-faults}
 Sometimes a satellite clock jumps, or a bad upload reaches a satellite. If nobody notices, users compute a wrong position without knowing it. GPS and its users have several layers of protection:
 
 - **The satellite** checks itself. When it detects certain problems, it stops sending a usable signal.

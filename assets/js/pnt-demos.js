@@ -1155,18 +1155,95 @@
     return function () { return Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd()); };
   }
 
-  /* Step 1: monitoring stations, estimation, prediction, upload. Unit: Earth radii. */
+  /* Point on a GPS orbit (55 degrees), from the node, the angle along the orbit, and the radius */
+  function gpsOrbit(node, u, r) {
+    var INC = 55 * Math.PI / 180;
+    var a = Math.cos(u), b = Math.sin(u), q = b * Math.cos(INC);
+    return [r * (a * Math.cos(node) - q * Math.sin(node)), r * (a * Math.sin(node) + q * Math.cos(node)), r * b * Math.sin(INC)];
+  }
+
+  /* Step 1: launch, orbit raising, and filling the 24 slots. Unit: Earth radii. */
+  function gpsDeployDemo(root, _, maps) {
+    var D = Math.PI / 180, R = 4.17, LOW = 1.063, INC = 55 * D, DUR = [7, 7.5, 10], TURN = 2.4, cam = { az: -2.05, el: 0.4 };
+    var CAPE = [28.5 * D, -80.6 * D], U0 = Math.asin(Math.sin(CAPE[0]) / Math.sin(INC)), NODE = CAPE[1] - Math.atan2(Math.cos(INC) * Math.sin(U0), Math.cos(U0)), UP = U0 + 0.6;
+    /* Angle from the low point and radius at mean anomaly M, for a low point q and a high point R */
+    function kepler(M, q) {
+      var a = (q + R) / 2, e = (R - q) / (R + q), E = M, i;
+      for (i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      return [2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)), a * (1 - e * Math.cos(E))];
+    }
+    function path(q, from, to) { var p = [], i, M, k; for (i = 0; i <= 120; i++) { M = from + (to - from) * i / 120; k = kepler(M, q); p.push(gpsOrbit(NODE, UP + k[0], k[1])); } return p; }
+    function ring(node) { var p = [], i; for (i = 0; i <= 120; i++) p.push(gpsOrbit(node, i * Math.PI / 60, R)); return p; }
+    function slot(n, u) { var k = [0, 2, 4, 1, 3, 5][n % 6]; return gpsOrbit(NODE + k * Math.PI / 3, u + Math.floor(n / 6) * Math.PI / 2 + k * Math.PI / 12, R); }
+
+    /* Share of the Earth that sees at least four of the first n satellites */
+    var share = (function () {
+      var N = 500, T = 12, hit = [], n, j, i;
+      for (n = 0; n <= 24; n++) hit.push(0);
+      for (j = 0; j < T; j++) {
+        var sats = []; for (n = 0; n < 24; n++) sats.push(slot(n, 2 * Math.PI * j / T));
+        for (i = 0; i < N; i++) {
+          var z = 1 - (2 * i + 1) / N, s = Math.sqrt(1 - z * z), a = i * 2.399963, p = [s * Math.cos(a), s * Math.sin(a), z], seen = 0;
+          for (n = 0; n < 24; n++) { var d = sub(sats[n], p); if (dot(d, p) / norm(d) > Math.sin(5 * D)) seen++; if (seen > 3) hit[n + 1]++; }
+        }
+      }
+      return hit.map(function (h) { return 100 * h / (N * T); });
+    })();
+    var SO = { x: [0, 24], y: [0, 105], left: 44, xticks: [0, 4, 8, 12, 16, 20, 24], yticks: [[0, '0%'], [25, '25%'], [50, '50%'], [75, '75%'], [100, '100%']], xlabel: 'Satellites in their slots', series: [{ x: [], y: [], color: BLUE }] };
+    var chart = lineChart(SO, 'Share of the Earth that sees at least four satellites, rising with the number of satellites.', function (x) { S.state.step = 2; S.state.t = 9 * (Math.max(1, Math.min(24, Math.round(x))) - 1) / 23; S.pause(); S.draw(); });
+    var read = el('div', 'pnt-demo__read');
+
+    var V = view3d('pnt-demo__canvas--wide', 'The Earth with a GPS satellite moving from launch to its orbit, and the constellation filling up.', cam, function () { S.draw(); });
+    var S = stepper(root, {
+      names: ['1. Launch', '2. Raise the orbit', '3. Fill the slots'], dur: DUR,
+      text: [
+        'A rocket takes off from Florida and releases the satellite in an elliptical transfer orbit (yellow). The satellite then coasts up to the altitude of the GPS orbit.',
+        'Each time the satellite passes the high point, it fires its engine. The low point rises until the orbit is a circle (blue).',
+        'More launches fill the 24 slots in six planes. Drag across the chart to add or remove satellites.'
+      ],
+      draw: function (s, t) {
+        var n = s < 2 ? 0 : 1 + Math.round(23 * Math.min(1, t / 9)), z = s ? 1 : smooth((t - 1) / 2.5), sat, k, i;
+        var cape = gpsOrbit(NODE, U0, 1), c = [cape[0] * (1 - z), cape[1] * (1 - z), cape[2] * (1 - z)];
+        V.begin(c, lerp(1.4, 4.9, z), lerp(1.1, 4.4, z));
+        V.globe('earth', [0, 0, 0], 1, maps.earth);
+        if (s === 0) {
+          var up = Math.min(1, t / 2), rise = [];
+          for (i = 0; i <= 30; i++) { k = up * i / 30; rise.push(gpsOrbit(NODE, lerp(U0, UP, k), lerp(1.003, LOW, smooth(k)))); }
+          V.line(rise, ORANGE, 2.5, 1);
+          sat = rise[30];
+          if (t > 2) { var M = Math.PI * Math.min(1, (t - 2) / 4.5); V.line(path(LOW, 0, 2 * Math.PI), YELLOW, 1.2, 0.35, [5, 5]); V.line(path(LOW, 0, M), YELLOW, 2.5, 1); k = kepler(M, LOW); sat = gpsOrbit(NODE, UP + k[0], k[1]); }
+          V.dot([cape[0] * 1.01, cape[1] * 1.01, cape[2] * 1.01], 5, ORANGE, 1, INK);
+          if (t < 2.5) V.text('Launch site', cape, 20);
+        } else if (s === 1) {
+          /* Three burns, one at each pass of the high point */
+          var q = LOW; for (i = 0; i < 3; i++) q += (R - 0.001 - LOW) / 3 * smooth((t - TURN * i) / 0.5);
+          k = kepler(Math.PI + 2 * Math.PI * t / TURN, q); sat = gpsOrbit(NODE, UP + k[0], k[1]);
+          V.line(path(LOW, 0, 2 * Math.PI), YELLOW, 1.2, 0.35, [5, 5]);
+          V.line(path(q, 0, 2 * Math.PI), t > 2 * TURN + 0.5 ? BLUE : YELLOW, 2.5, 1);
+          if (t % TURN < 0.5 && t < 3 * TURN - 0.1) { V.dot(sat, 14, ORANGE, 0.6); V.text('Engine on', sat, -20, true); }
+        } else {
+          for (k = 0; k < 6; k++) V.line(ring(NODE + k * Math.PI / 3), k ? WHITE : BLUE, k ? 1 : 2, k ? 0.25 : 0.9);
+          var u = UP + Math.PI + 2 * Math.PI * DUR[1] / TURN + 0.06 * t;
+          for (i = 0; i < 24; i++) V.dot(slot(i, u), i < n ? 5.5 : 3, i < n ? BLUE : IDLE, i < n ? 1 : 0.5, i < n ? WHITE : null);
+        }
+        if (sat) { V.dot(sat, 7, WHITE, 1, INK); if (s === 0 && t > 3) V.text('GPS satellite', sat, 22, true); }
+        SO.series[0].x = share.slice(0, n + 1).map(function (_, i) { return i; }); SO.series[0].y = share.slice(0, n + 1);
+        var h = chart.draw(NaN); h.g.fillStyle = BLUE; h.g.beginPath(); h.g.arc(h.X(n), h.Y(share[n]), 5, 0, 2 * Math.PI); h.g.fill();
+        read.textContent = n ? n + (n === 1 ? ' satellite: ' : ' satellites: ') + (share[n] > 99.95 ? '100' : share[n].toFixed(share[n] > 99 ? 1 : 0)) + '% of the Earth sees at least four.' : 'No satellites in service yet.';
+      }
+    });
+    show(root, S.nodes.concat([V.cv, panel('Share of the Earth that sees at least four satellites', [read, chart.node])]));
+    S.start();
+  }
+
+  /* Step 2: monitoring stations, estimation, prediction, upload. Unit: Earth radii. */
   function gpsGroundDemo(root, _, maps) {
-    var D = Math.PI / 180, R = 4.17, INC = 55 * D;
+    var D = Math.PI / 180, R = 4.17, INC = 55 * D, orbit = gpsOrbit;
     function site(lat, lon) { return [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)]; }
     /* Approximate locations of the 16 sites on the map at gps.gov. The first is the master control station. */
     var SITES = [[38.8, -104.5], [28.5, -80.6], [-7.9, -14.4], [-7.3, 72.4], [8.7, 167.7], [21.6, -158.2], [64.8, -147.7], [-0.2, -78.5], [38.9, -77.1], [-34.9, -56.2], [51.5, -1.3], [-25.7, 28.2], [26.2, 50.6], [37.1, 127], [-34.7, 138.6], [-41.3, 174.8]].map(function (s) { return site(s[0], s[1]); });
     var DUR = [6, 7, 7, 8], cam = { az: -2.05, el: 0.4 };
     var U0 = Math.asin(Math.sin(12 * D) / Math.sin(INC)), NODE = -62 * D - Math.atan2(Math.cos(INC) * Math.sin(U0), Math.cos(U0));
-    function orbit(node, u, r) {
-      var a = Math.cos(u), b = Math.sin(u), q = b * Math.cos(INC);
-      return [r * (a * Math.cos(node) - q * Math.sin(node)), r * (a * Math.sin(node) + q * Math.cos(node)), r * b * Math.sin(INC)];
-    }
     function ring(node, r) { var p = []; for (var i = 0; i <= 120; i++) p.push(orbit(node, i * Math.PI / 60, r)); return p; }
     function pulses(a, b, t, color) { for (var k = 0; k < 3; k++) { var f = (0.45 * t + k / 3) % 1; V.dot(mix(a, b, f), 3, color); } }
     var V = view3d('pnt-demo__canvas--wide', 'The Earth with the GPS monitoring stations, and GPS satellites in orbit.', cam, function () { S.draw(); });
@@ -1234,7 +1311,7 @@
     return out;
   }
 
-  /* Step 2: message, code, and carrier. Not to scale: 3 carrier waves per chip and 8 chips per bit. */
+  /* Step 3: message, code, and carrier. Not to scale: 3 carrier waves per chip and 8 chips per bit. */
   function gpsSignalDemo(root) {
     var code = goldCode(), BITS = [1, -1, -1, 1, -1, 1, 1, -1, 1, 1, -1, -1], cv = el('canvas', 'pnt-demo__chart pnt-demo__chart--tall'), state = { t: 0, playing: !REDUCED };
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Four waves: the navigation message, the ranging code, their product, and the transmitted carrier, which flips where the product changes sign.');
@@ -1264,7 +1341,7 @@
     runner(root, state, function (dt) { state.t = (state.t + 1.6 * dt) % 96; draw(); });
   }
 
-  /* Step 3: correlation with the real code, tracking, and the pseudorange */
+  /* Step 4: correlation with the real code, tracking, and the pseudorange */
   function gpsTrackingDemo(root) {
     var code = goldCode(), N = 2046, DELAY = 361.5, NOISE = 8, rnd = gaussian(5), rx = [], one = [], corr = [], lag = [], shift = 0, i, k, C = 299792.458;
     function wrap(n) { return ((n % N) + N) % N; }
@@ -1349,7 +1426,7 @@
     S.start();
   }
 
-  /* Step 4: receiver autonomous integrity monitoring. Least squares with a growing error on satellite 2; noise 1 m. */
+  /* Step 5: receiver autonomous integrity monitoring. Least squares with a growing error on satellite 2; noise 1 m. */
   function gpsFaultDemo(root) {
     var D = Math.PI / 180, SKY = [[30, 20], [150, 35], [270, 30], [60, 75], [210, 60], [330, 45], [100, 15]], BAD = 1, LIMIT = { 1: 10.83, 3: 16.27 }; /* chi-square, 0.1% false alarms */
     var G = SKY.map(function (s) { var a = s[0] * D, e = s[1] * D; return [-Math.cos(e) * Math.sin(a), -Math.cos(e) * Math.cos(a), -Math.sin(e), 1]; });
@@ -1418,10 +1495,10 @@
     return root.dataset.src ? fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.resolve(null);
   }
   function start(root) {
-    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo, 'gps-ground': gpsGroundDemo, 'gps-signal': gpsSignalDemo, 'gps-tracking': gpsTrackingDemo, 'gps-fault': gpsFaultDemo }, demo = root.dataset.demo, job;
+    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo, 'gps-deploy': gpsDeployDemo, 'gps-ground': gpsGroundDemo, 'gps-signal': gpsSignalDemo, 'gps-tracking': gpsTrackingDemo, 'gps-fault': gpsFaultDemo }, demo = root.dataset.demo, job;
     if (demo === 'positioning') job = loadMoon().then(function (map) { positioningDemo(root, map); });
     else if (demo === 'constellation') job = Promise.all([loadPlotly(), load(root), loadMoon()]).then(function (r) { return constellationDemo(root, r[1], r[2]); });
-    else job = Promise.all([load(root), /^gps/.test(demo) ? null : loadMoon(), demo === 'orbit' || demo === 'plasma' || demo === 'gps-ground' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
+    else job = Promise.all([load(root), /^gps/.test(demo) ? null : loadMoon(), demo === 'orbit' || demo === 'plasma' || demo === 'gps-ground' || demo === 'gps-deploy' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
     job.catch(function (e) { if (window.console) console.error(e); fail(root); });
   }
   function init() {

@@ -28,7 +28,7 @@ NASA, ESA, and JAXA are working on this together under [LunaNet](/lunar-pnt-prim
   <a class="primer-card" href="/lunar-pnt-primer/introduction/">
     <img src="/images/primer/introduction.jpg" alt="Monitoring stations on Earth tracking a GPS satellite" width="720" height="390">
     <strong>1. Introduction</strong>
-    <span>How satellite navigation works. Follow GPS from the ground stations to your phone, and see what is different at the Moon.</span>
+    <span>How satellite navigation works. Follow GPS from the launch pad to your phone, and see what is different at the Moon.</span>
   </a>
   <a class="primer-card" href="/lunar-pnt-primer/components/">
     <img src="/images/primer/components.jpg" alt="The plasmasphere around the Earth, crossed by a GPS signal on its way to the Moon" width="720" height="390">
