@@ -825,6 +825,71 @@
     choose(0);
   }
 
+  /* ---------- Plasmasphere density around the Earth ---------- */
+  function plasmaDemo(root, data, maps) {
+    var N = data.n, L = data.half, FRAMES = data.noon.length, KMAX = FRAMES - 1, MAX = 2 * KMAX, state = { t: 0, playing: !REDUCED }, cam = { az: -1.05, el: 0.38 };
+    var V = view3d('pnt-demo__canvas--wide', 'Electron density of the plasmasphere around the Earth, on a noon to midnight slice and an equatorial slice.', cam, function () { P.draw(); });
+    var read = el('div', 'pnt-demo__read'), planes = [0, 1].map(function () { var c = el('canvas'); c.width = c.height = N; return { cv: c, img: c.getContext('2d').createImageData(N, N) }; });
+    var RAMP = [[8, 20, 48], [20, 66, 140], [37, 125, 224], [128, 190, 250], [240, 248, 255]], colors = [];
+    for (var i = 0; i < 256; i++) {
+      var v = Math.max(0, (i - 1) / 254 * 7 - 1) / 6 * 4, j = Math.min(3, Math.floor(v)), c = mix(RAMP[j], RAMP[j + 1], Math.min(1, v - j));
+      colors.push([c[0], c[1], c[2], i ? 255 * Math.min(0.92, 0.1 + 0.3 * v) : 0]);
+    }
+    function paint(k) {
+      var a = Math.min(FRAMES - 1, Math.floor(k)), b = Math.min(FRAMES - 1, a + 1), f = k - a, src = maps.plasma, w = src.w;
+      planes.forEach(function (p, s) {
+        var d = p.img.data, q = 0;
+        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++, q += 4) {
+          var o = (s * N + y) * w + x, u = src.v[o + a * N], c = colors[u ? Math.round(lerp(u, src.v[o + b * N], f)) : 0];
+          d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = c[3];
+        }
+        p.cv.getContext('2d').putImageData(p.img, 0, 0);
+      });
+    }
+    /* Half of a slice: s = 0 equatorial, 1 noon to midnight; side = 1 for the half nearer to the viewer. An orthographic view of a plane is an affine map. */
+    function half(s, side) {
+      var a = -Math.atan2(V.toward[s ? 2 : 1], V.toward[0]) - side * Math.PI / 2, g = V.g, o = V.px([0, 0, 0]), e = V.px([1, 0, 0]), n = V.px(s ? [0, 0, 1] : [0, 1, 0]), m = 2 * L / N;
+      g.save();
+      g.transform((e[0] - o[0]) * m, (e[1] - o[1]) * m, -(n[0] - o[0]) * m, -(n[1] - o[1]) * m, o[0], o[1]);
+      g.beginPath(); g.arc(0, 0, N / 2, a, a + Math.PI); g.clip();
+      g.drawImage(planes[s].cv, -N / 2, -N / 2);
+      g.restore();
+    }
+    var X = data.r, delay = 'Extra distance measured on a GPS L1 signal';
+    var profile = { x: [1, 7], y: [0.1, 1e6], log: true, left: 62, xticks: [1, 2, 3, 4, 5, 6, 7], yticks: [[1, '1'], [100, '100'], [1e4, '10,000'], [1e6, '1,000,000']], xlabel: 'Distance from the center of the Earth [Earth radii]', series: [{ x: X, y: [], color: ORANGE }, { x: X, y: [], color: BLUE, dash: [5, 4] }] };
+    var range = { x: [0, 10000], y: [0.01, 100], log: true, left: 52, xticks: [0, 2500, 5000, 7500], yticks: [[0.01, '1 cm'], [0.1, '10 cm'], [1, '1 m'], [10, '10 m'], [100, '100 m']], xlabel: 'Lowest altitude of the signal path [km]', series: [{ x: data.alt, y: [], color: ORANGE }, { x: data.alt, y: [], color: BLUE, dash: [5, 4] }] };
+    function none() {}
+    var c1 = lineChart(profile, 'Electron density against distance above the equator. It falls quickly with distance, and drops sharply at the edge of the plasmasphere.', none);
+    var c2 = lineChart(range, delay + ' against the lowest altitude of its path. It falls from tens of meters to centimeters as the path moves away from the Earth.', none);
+    function blend(list, k) { var a = Math.min(FRAMES - 1, Math.floor(k)), b = Math.min(FRAMES - 1, a + 1); return list[a].map(function (v, i) { return Math.exp(lerp(Math.log(v), Math.log(list[b][i]), k - a)); }); }
+    function level(t) { return t <= KMAX ? t : MAX - t; }
+    var P = player(root, state, MAX, 3, 0.1, function (t) { return 'Kp ' + (data.kp0 + data.dkp * level(t)).toFixed(1); }, function (t) {
+      var k = level(t), kp = data.kp0 + data.dkp * k;
+      paint(k);
+      V.begin([0, 0, 0], 8.6, 5.4);
+      half(0, -1); half(1, -1);
+      V.globe('earth', [0, 0, 0], 1, maps.earth, data.earth);
+      half(0, 1); half(1, 1);
+      var ring = [], path = [];
+      for (var i = 0; i <= 120; i++) ring.push([4.17 * Math.cos(Math.PI * i / 60), 4.17 * Math.sin(Math.PI * i / 60), 0]);
+      V.line(ring, WHITE, 1.2, 0.6, [4, 5]);
+      var b = 1.6, y0 = -Math.sqrt(4.17 * 4.17 - b * b);
+      V.link([-b, y0, 0], [-b, 8.5, 0], YELLOW, 2, 0.95); V.dot([-b, y0, 0], 5, YELLOW, 1, INK);
+      V.text('GPS satellite', [-b, y0, 0], 20, true); V.text('To the Moon', [-b, 8.5, 0], -10);
+      V.text('Sun side', [6.6, 0, 0], 4, true); V.text('Night side', [-6.6, 0, 0], 4, true);
+      profile.series[0].y = blend(data.noon, k); profile.series[1].y = blend(data.midnight, k);
+      range.series[0].y = blend(data.delay_noon, k); range.series[1].y = blend(data.delay_midnight, k);
+      read.textContent = 'Geomagnetic activity: Kp ' + kp.toFixed(1) + (kp < 4 ? ' (quiet)' : kp < 5 ? ' (active)' : kp < 8 ? ' (geomagnetic storm)' : ' (severe storm)');
+      c1.draw(NaN); c2.draw(NaN);
+    });
+    var scale = el('div', 'pnt-demo__scale'), strip = el('span', 'pnt-demo__strip');
+    strip.style.background = 'linear-gradient(to right,' + RAMP.map(function (c) { return 'rgb(' + c.join(',') + ')'; }).join(',') + ')';
+    scale.appendChild(document.createTextNode('1')); scale.appendChild(strip); scale.appendChild(document.createTextNode('1,000,000 electrons per cm\u00b3 (logarithmic)'));
+    function keys() { return legend([[ORANGE, 'Sun side'], [BLUE, 'Night side', true]]); }
+    show(root, [read, scale, V.cv, P.bar, grid([panel('Electron density above the equator [per cm\u00b3]', [keys(), c1.node]), panel(delay, [keys(), c2.node])])]);
+    P.start();
+  }
+
   /* ---------- Orbit determination with GPS and Galileo, drawn to scale ---------- */
   function orbitDemo(root, data, maps) {
     var RE = 6.378, RM = 1.7374, NG = data.n_gps, MAX = (data.links.length - 1) * data.step_h;
@@ -1055,10 +1120,10 @@
     return root.dataset.src ? fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : Promise.resolve(null);
   }
   function start(root) {
-    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo }, demo = root.dataset.demo, job;
+    var FIGURES = { frozen: frozenDemo, orbit: orbitDemo, ephemeris: ephemerisDemo, rigidity: rigidityDemo, frames: framesDemo, plasma: plasmaDemo }, demo = root.dataset.demo, job;
     if (demo === 'positioning') job = loadMoon().then(function (map) { positioningDemo(root, map); });
     else if (demo === 'constellation') job = Promise.all([loadPlotly(), load(root), loadMoon()]).then(function (r) { return constellationDemo(root, r[1], r[2]); });
-    else job = Promise.all([load(root), loadMoon(), demo === 'orbit' ? loadEarth() : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2] }); });
+    else job = Promise.all([load(root), loadMoon(), demo === 'orbit' || demo === 'plasma' ? loadEarth() : null, demo === 'plasma' ? loadMap('/assets/data/plasmasphere.png') : null]).then(function (r) { return FIGURES[demo](root, r[0], { moon: r[1], earth: r[2], plasma: r[3] }); });
     job.catch(function (e) { if (window.console) console.error(e); fail(root); });
   }
   function init() {

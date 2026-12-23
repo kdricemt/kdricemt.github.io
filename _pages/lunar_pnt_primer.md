@@ -14,7 +14,7 @@ How will an astronaut, a rover, or a lander know where it is on the Moon? This p
 
 It is based on my [Ph.D. dissertation](https://purl.stanford.edu/wx922dp2089), my [defense slides](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view), and my [ION GNSS+ 2026 tutorial](https://drive.google.com/file/d/1TKa5Ra1Z5jF_45zmOj2CRrzd3sWLz2Vh/view), which cover each topic in much more depth.
 
-## Why the Moon Needs Navigation
+## Why the Moon Needs a Dedicated Navigation System
 More than 50 years after Apollo, space agencies and companies are returning to the Moon, this time to stay. Precise landing, long rover drives, construction, and rescue all depend on Positioning, Navigation, and Timing (PNT).
 
 Today, most lunar missions are tracked one by one with large antennas on Earth. This does not scale to dozens of users, and it does not work on the far side, where the Earth is never in view. A shared navigation service would let every user compute its own position, as we do with GPS.
@@ -148,6 +148,20 @@ It is harder than using GPS on Earth:
 - Signals that graze the Earth are delayed by the ionosphere and plasmasphere, by more than 100 m in bad cases.
 - Relativity affects the clocks and must be modeled.
 
+### The Plasmasphere: A Cloud of Electrons Around the Earth
+The ionosphere is only the dense, lowest layer. Above it, the **plasmasphere** extends for several Earth radii. Its free electrons slow down the ranging code, so the measured distance comes out too long. A user on the ground looks up at a satellite and sees mostly the ionosphere. A receiver at the Moon gets signals that passed by the Earth, so they can cross both layers.
+
+<div class="pnt-demo" data-demo="plasma" data-src="/assets/data/plasmasphere.json" role="group" aria-label="Animation of the electron density around the Earth as geomagnetic activity rises, and the delay it adds to GPS signals">Loading the interactive figure. It needs JavaScript.</div>
+
+*Electron density from the Global Core Plasma Model (GCPM), computed with [LuPNT](/research/lupnt/), for January 2, 2026, with a sunspot number of 50. One slice follows the magnetic equator, and the other runs from the Sun side to the night side. The dashed circle is the size of a GPS orbit. The yellow line is an example signal. The delay is integrated along straight paths in the magnetic equator.*
+
+- **Distance matters most.** The delay falls quickly as the signal path moves away from the Earth. Ignoring signals that pass too low is a simple way to avoid the largest delays, at the cost of fewer measurements.
+- **Geomagnetic storms change the shape.** The Kp index measures geomagnetic activity from 0 to 9. When it rises, the outer plasmasphere is stripped away and its edge moves toward the Earth.
+- **Two frequencies help.** The delay depends on the frequency, so a receiver that tracks two frequencies can remove most of it, but the combined measurement is noisier.
+
+Read more: [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers](https://navi.ion.org/content/73/1/navi.785)
+
+### How Accurate Can It Get?
 Combining these signals with precise carrier-phase measurements and an accurate force model overcomes much of this. In the simulations in my dissertation, the orbit and clock contribution to the position error was 4.5 m in real time and below 3 m after smoothing (RMS).
 
 Read more: [Lunar PNT using GNSS Sidelobe Signals](/research/sidelobe/)

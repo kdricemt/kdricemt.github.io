@@ -141,6 +141,18 @@
     margin-bottom: 0.3em;
   }
 
+  &__scale {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.3em;
+  }
+
+  &__strip {
+    width: 8em;
+    height: 0.7em;
+  }
+
   &__key {
     display: inline-block;
     width: 1.4em;
