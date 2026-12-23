@@ -18,8 +18,8 @@ years_conf: [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019]
   
 You can also find my articles at my [ResearchGate](https://www.researchgate.net/profile/Keidai_Iiyama) and [Google Scholar](https://scholar.google.com/citations?user=84_oy1EAAAAJ&hl=ja).
 
-## Maganize Articles
-<ul class="publications-list-maganize" style="list-style: none; padding: 0; margin: 0;">
+## Magazine Articles
+<ul class="publications-list-magazine" style="list-style: none; padding: 0; margin: 0;">
   {% for pub in site.data.pubs_magazine %}
     <li class="publication-item-magazine" style="padding: 0px; margin-bottom: 0px">
       <p>

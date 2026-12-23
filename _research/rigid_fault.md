@@ -1,6 +1,6 @@
 ---
-title: "Fault Detection from Intersatellite Ranges Using Reduntly Rigid Graphs"
-excerpt: "Fault Detection from Intersatellite Ranges Using Reduntly Rigid Graphs"
+title: "Fault Detection from Intersatellite Ranges Using Redundantly Rigid Graphs"
+excerpt: "Fault Detection from Intersatellite Ranges Using Redundantly Rigid Graphs"
 
 ---
 **With** Daniel Neamati, Prof.Gao (Stanford University) <br>

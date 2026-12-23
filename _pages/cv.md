@@ -3,13 +3,15 @@ layout: archive
 title: "CV"
 permalink: /cv/
 author_profile: true
+sitemap: false
+redirect_to: /files/Keidai_Iiyama_CV.pdf
 redirect_from:
   - /resume
 ---
 
 {% include base_path %}
 
-[The PDF version could be downloaded here](/files/iiyama_keidai-CV.pdf)
+[The PDF version could be downloaded here](/files/Keidai_Iiyama_CV.pdf)
 
 Education
 ======

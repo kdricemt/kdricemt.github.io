@@ -83,12 +83,12 @@ analytics:
 author:
   name             : "Keidai Iiyama"
   avatar           : "https://dl.dropboxusercontent.com/s/rwtn7ovyu9qgw6b7g0jzf/Keidai_Profile.png?rlkey=tiyjdic7hfwwdw8mb7j3gzot8&st=8zidgw5l&dl=0"
-  bio              : "Ph.D. Candidate at Stanford AeroAstro"
-  location         : "Stanford, CA"
+  bio              : "PNT Research Engineer at Intuitive Machines"
+  location         : "Maryland"
   employer         :
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : "https://scholar.google.com/citations?user=84_oy1EAAAAJ&hl=ja"
-  email            : "iiyama{at}space.t.u-tokyo.ac.jp"
+  email            : "kiiyama@intuitivemachines.com"
   researchgate     : "https://www.researchgate.net/profile/Keidai_Iiyama"
   uri              :
   bitbucket        :
@@ -97,13 +97,13 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : "/kdricemt"
+  github           : "kdricemt"
   google_plus      :
   keybase          :
   instagram        : "keidai_iiyama"
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : "/keidai-iiyama-a9a165171"
+  linkedin         : "keidai-iiyama-a9a165171"
   orcid            : #"http://orcid.org/yourorcidurl"
   pinterest        :
   soundcloud       :
@@ -143,8 +143,12 @@ exclude:
   - config
   - gulpfile.js
   - log
+  - markdown_generator
   - node_modules
   - package.json
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
   - tmp
   - vendor
 keep_files:
@@ -177,7 +181,7 @@ kramdown:
 # Collections
 collections:
   teaching:
-    output: true
+    output: false
     permalink: /:collection/:path/
   publications:
     output: true

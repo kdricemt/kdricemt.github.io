@@ -2,10 +2,6 @@
 title: "Research on Lunar Navigation Satellite System (LNSS)"
 excerpt: "Research on Lunar Navigation Satellite System (LNSS)"
 period: "2019/4 - Present"
-image: 
-  url: '/images/lgps/halo-orbit-291x392.png'
-  width: '291'
-  height: '392'
 toc: true
 toc_label: "Table of Contents"
 toc_icon: "cog"

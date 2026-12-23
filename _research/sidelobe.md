@@ -16,7 +16,7 @@ There is growing interest in leveraging terrestrial GNSS signals for lunar PNT t
 autonomous navigation in cislunar space and reduce reliance on Earth-based tracking. In February 2025, the
 Lunar GNSS Receiver Experiment (LuGRE) demonstrated the acquisition of GPS and Galileo signals in lunar
 orbit. However, achieving the meter-level accuracy required for Lunar Augmented Navigation Services (LANS)
-remains challenging due to unmodeled ionospheric and plasmaspheric delays, relativisitc effects, weak signal power, and poor
+remains challenging due to unmodeled ionospheric and plasmaspheric delays, relativistic effects, weak signal power, and poor
 satellite geometry. I have developed a suite of new algorithms to address these challenges.
 
 While I have published several papers in this area, my most recent publication, [GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://arxiv.org/abs/2601.16393) is the culmination of my work in this area.

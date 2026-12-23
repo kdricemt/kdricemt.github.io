@@ -1,10 +1,6 @@
 ---
 title: "EQUULEUS"
 excerpt: "EQUULEUS is a 6U cubesat project for cis-lunar region exploration, developed by JAXA and The University of Tokyo"
-image: 
-  url: '/images/equuleus/equuleus.jpg'
-  width: '512'
-  height: '270'
 collection: "project"
 ---
 
@@ -15,7 +11,7 @@ Through thermal vacuum tests and propulsion system operation tests followed by t
 
 In addition, due to the severe time-constraint and importance of the initial Delta-V maneuver phase, a robust FDIR (Fault Detection, Isolation, and Recovery) system is required. I was responsible for the FDIR design and software implementation for the thermal management system of both the bus-system and the propulsion module.
 
-EQUULEUS succesfully completed the lunar flyby with water-based propulsion.
+EQUULEUS successfully completed the lunar flyby with water-based propulsion.
 
 <div style="text-align:center">
 <img src = "https://dl.dropboxusercontent.com/s/sc3n4us4bkfkiaw/chamber.png?dl=0">

@@ -34,7 +34,7 @@ feature_utokyo_be:
 feature_navlab:
   - image_path: https://dl.dropboxusercontent.com/s/ycqtslhsjcgjm9h/NAVLabLogo.PNG?dl=0
     alt: "Stanford_NAV Lab"
-    date: "2022.5 ~ Present"
+    date: "2022.5 ~ 2026.6"
     title: '<a href="https://navlab.stanford.edu/"> NAV Lab </a>' 
     subtitle: "<i> Department of Aeronautics and Astronautics, Stanford University </i>"
     excerpt: "Research: Lunar PNT <br> Supervisor: Grace Gao"
@@ -122,7 +122,7 @@ feature_lac:
     alt: "LAC"
     date: "2025.5"
     title: 'Lunar Autonomy Challenge Top Prize'
-    subtitle: '<i> From NASA and Applified Physics Laboratory <a href="https://lunar-autonomy-challenge.jhuapl.edu/"> Challenge Website </a> </i>'
+    subtitle: '<i> From NASA and Applied Physics Laboratory <a href="https://lunar-autonomy-challenge.jhuapl.edu/"> Challenge Website </a> </i>'
     excerpt: '<i> As a Stanford NAV LAB Team (1st out of 31 teams) </i>'
 feature_iongnss_bestpresentation:
   - image_path: https://dl.dropboxusercontent.com/s/hedxqjaj3h97nij/ion-logo-large.jpg?dl=0
@@ -170,10 +170,10 @@ Designing "Lunar GPS" presents unique technical challenges. Lunar navigation sat
 
 My dissertation addresses these challenges through four main thrusts:
 1.	**Orbit Determination and Time Synchronization (ODTS)** - 
-   I design filtering algorithms to estimate lunar navigation satellite orbits and clock offsets using weak terrestrial GNSS signals that spill into cislunar space. These methods process time-differential carrier-phase (TDCP) measurements to overcome poor geometry and low signal power. The proposed framework also models ionospheric/plasmaspheric delays and relativisitc effects on its clocks.
-    - [GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://drive.google.com/file/d/1zujq7lfmnUkM5yNnHTySWSsYvfUB9ta5/view?usp=sharing), Accepted at Journal of Guidace, Control, and Dynamics (Awaiting Publication)
+   I design filtering algorithms to estimate lunar navigation satellite orbits and clock offsets using weak terrestrial GNSS signals that spill into cislunar space. These methods process time-differential carrier-phase (TDCP) measurements to overcome poor geometry and low signal power. The proposed framework also models ionospheric/plasmaspheric delays and relativistic effects on its clocks.
+    - [GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://drive.google.com/file/d/1zujq7lfmnUkM5yNnHTySWSsYvfUB9ta5/view?usp=sharing), Accepted at Journal of Guidance, Control, and Dynamics (Awaiting Publication)
     - [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers with Global Core Plasma Model](https://navi.ion.org/content/73/1/navi.785), NAVIGATION, 2026 (Best Presentation of the Session at ION GNSS+ 2025)
-    - [Precise Positioning and Timekeeping in a Lunar Orbit via Terrestrial GPS Time-Differenced Carrier-Phase Measurements](https://navi.ion.org/content/71/1/navi.635)", NAVIGATION, 2024
+    - [Precise Positioning and Timekeeping in a Lunar Orbit via Terrestrial GPS Time-Differenced Carrier-Phase Measurements](https://navi.ion.org/content/71/1/navi.635), NAVIGATION, 2024
 2.	**Ephemeris Design for Lunar Satellites** - 
    I propose compact almanac and ephemeris parameterizations capable of fitting elliptical lunar orbits while meeting LunaNet message size and accuracy requirements.
     - [Ephemeris and Almanac Design for Lunar Navigation Satellites](https://doi.org/10.1109/TAES.2026.3721050), IEEE Transactions on Aerospace and Electronic Systems (TAES), 2026
@@ -194,7 +194,7 @@ Before and during my Ph.D., I worked with several leading space research groups 
   At [Intelligent Space Systems Laboratory (ISSL)](https://www.space.t.u-tokyo.ac.jp/ehome), I contributed to thermal design and on-board software for EQUULEUS, a 6-U lunar CubeSat that [successfully completed a lunar flyby in 2022](https://digitalcommons.usu.edu/smallsat/2023/all2023/52/).
   I also researched satellite configurations and autonomous operation strategies for a Lunar Navigation Satellite System (LNSS), pioneering work that helped enable a [JAXA–ArkEdge Space lunar navigation development contract](https://insidegnss.com/arkedge-space-selected-by-jaxa-to-lead-lunar-navigation-system-development/).
 - Georgia Tech [Space Systems Optimization Group (SSOG)](https://ssog.ae.gatech.edu/)  -
-  In collboration with SSOG, I developed deep reinforcement learning algorithms for autonomous lunar landing site selection and guidance (Paper: [AAS/AIAA ASC 20](https://arxiv.org/abs/2102.12432)). 
+  In collaboration with SSOG, I developed deep reinforcement learning algorithms for autonomous lunar landing site selection and guidance (Paper: [AAS/AIAA ASC 20](https://arxiv.org/abs/2102.12432)). 
 - Stanford [Space Rendezvous Lab (SLAB)](https://damicos.people.stanford.edu/) -
   Investigated multi-agent, vision-based angles-only navigation in lunar orbit for potential extensions of NASA’s Starling mission (Paper: [ION ITM 22](https://slab.sites.stanford.edu/sites/g/files/sbiybj25201/files/media/file/ion_itm_lunar_navigation_paper_rev3.pdf)).
 - [NASA Jet Propulsion Laboratory](https://www.jpl.nasa.gov/) (Section 332H) - 

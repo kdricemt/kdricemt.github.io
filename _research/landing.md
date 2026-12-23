@@ -2,9 +2,8 @@
 title: "Landing Site Selection and Divert Maneuver Planning with Deep Reinforcement Learning"
 excerpt: "Applying reinforcement learning algorithms to design landing site selection policy and closed-loop controller for hazard detection and avoidance"
 image: 
-  url: '/images/landing/landing_trajectory.png'
+  url: 'https://dl.dropboxusercontent.com/s/k9jx2f61223hlmc6r1mke/landing_trajectory_32.png?rlkey=4zomxszw1hlrta4rhjna3ihfj&dl=0'
   width: '464'
-  height: '428'
 collection: project
 ---
 

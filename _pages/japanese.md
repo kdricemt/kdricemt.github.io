@@ -12,7 +12,7 @@ author_profile: true
 ---
 
 ## 自己紹介
-[Intuitive Machines](https://www.intuitivemachines.com/)のメリーランドオフィスにて Positioning, Navigation, and Timing (PNT) Research Engineer として、月測位システム（月GPS）の実現に向けた各種研究開発を行っています。NASAとの契約に基づき、2027年 Q1 の[初号機 (Altus-1)]((https://www.intuitivemachines.com/connect/orbital-segment)) の打ち上げに向けて準備を進めており、無事に打ち上がればこの Altus-1 が世界初の月GPS衛星になる予定です、
+[Intuitive Machines](https://www.intuitivemachines.com/)のメリーランドオフィスにて Positioning, Navigation, and Timing (PNT) Research Engineer として、月測位システム（月GPS）の実現に向けた各種研究開発を行っています。NASAとの契約に基づき、2027年 Q1 の[初号機 (Altus-1)](https://www.intuitivemachines.com/connect/orbital-segment) の打ち上げに向けて準備を進めており、無事に打ち上がればこの Altus-1 が世界初の月GPS衛星になる予定です。
 
 2026年に[スタンフォード大学航空宇宙工学専攻](https://aa.stanford.edu/)にて博士を取得しました。博士課程では、[Navigation and Autonomous Vehicles (NAV) Lab](https://navlab.stanford.edu/)にて、月軌道上の宇宙機の自律ナビゲーションや月測位衛星システム（月のGPS）の実現に向けた各種アルゴリズムやシステム設計に関する研究を行っていました。学習と研究に当たっては、2021年秋より[中島記念国際交流財団](http://www.nakajimafound.or.jp/)から奨学金の支援を頂いていました。
 

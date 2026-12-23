@@ -1,6 +1,6 @@
 ---
-title: "Contact Plan Optimization and Distributed State Estimation for Delay Torelant Satellite Network"
-excerpt: "Contact Plan Optimization and Distributed State Estimation for Delay Torelant Satellite Network"
+title: "Contact Plan Optimization and Distributed State Estimation for Delay Tolerant Satellite Network"
+excerpt: "Contact Plan Optimization and Distributed State Estimation for Delay Tolerant Satellite Network"
 
 ---
 **With** Guillem Casadesus Vila, Prof.Gao (Stanford University) <br>
@@ -13,7 +13,7 @@ style="height: 350px; width:600px;">
 <div style="text-align: center;">
 </div>
 
-Space agencies are seeking to utilize delay torelant satellite networks that provides both communication and navigation service to support future deep space missions. We propose an integrative solution that optimizes contact plan of these networks, considering both navigation and communication performance. Additionally, we propose a distributed orbit and clock bias estimation algorithm using batch covariance intersection. <br><br>
+Space agencies are seeking to utilize delay tolerant satellite networks that provides both communication and navigation service to support future deep space missions. We propose an integrative solution that optimizes contact plan of these networks, considering both navigation and communication performance. Additionally, we propose a distributed orbit and clock bias estimation algorithm using batch covariance intersection. <br><br>
 
 **Related Publication:** 
 

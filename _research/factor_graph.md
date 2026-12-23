@@ -1,6 +1,6 @@
 ---
-title:  "Distributed Angles Only Navigation of Spacecraft Swarms via Factor-Graph Optimaization "
-excerpt: "Distributed Angles Only Navigation of Spacecraft Swarms via Factor-Graph Optimaization "
+title:  "Distributed Angles Only Navigation of Spacecraft Swarms via Factor-Graph Optimization "
+excerpt: "Distributed Angles Only Navigation of Spacecraft Swarms via Factor-Graph Optimization "
 period: "2022/4-2022/6"
 ---
 

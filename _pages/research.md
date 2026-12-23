@@ -35,12 +35,12 @@ feature_row_lunar_pnt:
   - image_path: https://dl.dropboxusercontent.com/s/4n17sjahbnzl37s7gaika/dtn_link.gif?rlkey=4b98ld2ogiz7sql4wa3qxitxm&st=o7qsh9io&dl=0
     alt: "contactplan"
     title: "Contact Plan and Distributed State Estimation for DTNs"
-    excerpt: "Scheduling links in delay torelant networks (DTNs) to minimize communication delay while improving orbit determination"
+    excerpt: "Scheduling links in delay tolerant networks (DTNs) to minimize communication delay while improving orbit determination"
     url: /research/contact_plan/
   - image_path: https://dl.dropboxusercontent.com/s/f6vkb0gsvypb88e4cybft/simulator_landscape.png?rlkey=0c65f7rtfwt0jqr62isc8asy5&dl=0
     alt: "simulator"
     title: "LuPNT: Open Source Simulator for Lunar PNT"
-    excerpt: "Open-source simulator development in C++ and Python that suports wide range of lunar PNT simulations"
+    excerpt: "Open-source simulator development in C++ and Python that supports wide range of lunar PNT simulations"
     url: /research/lupnt/
 feature_row_others:
   - image_path: https://dl.dropboxusercontent.com/s/4j8zsl5ykc0lcxigvs37u/ARTMS_32.png?rlkey=750qz3qu2yp7w2yiqfolgknrl&dl=0
@@ -61,7 +61,7 @@ feature_row_others:
   - image_path: https://dl.dropboxusercontent.com/s/zkj0ej1hf8g1mqjk4i5fh/equuleus_32.jpg?rlkey=40ywuodkeehptvjamdeypyct0&dl=0
     alt: "equuleus"
     title: "EQUULEUS"
-    excerpt: 'A 6U lunar small satellite that achieved succesfull lunar flyby with water based propulsion.'
+    excerpt: 'A 6U lunar small satellite that achieved successful lunar flyby with water based propulsion.'
     url: /research/equuleus/
   - image_path: https://dl.dropboxusercontent.com/s/c3ygi209m7yy088qmxsy2/lac_simulator.png?rlkey=02zcy1malsm016zcd61jipcxt&st=p075coh1&dl=0
     alt: "lac"
@@ -76,7 +76,7 @@ feature_row_others:
 My research interest lies at the intersection of lunar positioning, navigation, and timing (PNT), astrodynamics, spacecraft guidance, navigation, and control (GNC), and multi-agent systems. Below are the lists of research projects that I have worked on at Stanford University, Jet Propulsion Laboratory, and The University of Tokyo.
 
 ## Lunar Positioning, Navigation, and Timing (PNT)
-My Ph.D. dissertation is on designing a "Lunar GPS" (is called Lunar Augmented Navigation Service, LANS). My reasearch tackles the unique challenges of designing such systems.
+My Ph.D. dissertation is on designing a "Lunar GPS" (is called Lunar Augmented Navigation Service, LANS). My research tackles the unique challenges of designing such systems.
 {% include feature_row id="feature_row_lunar_pnt" %}
 
 ## Other Research Projects
