@@ -119,6 +119,8 @@ A user needs at least four satellites in view. The **geometric dilution of preci
 
 <div class="pnt-demo" data-demo="constellation" data-src="/assets/data/constellations.json" role="group" aria-label="Animation of two lunar constellations and their GDOP at the South Pole and the equator">Loading the interactive plot. It needs JavaScript.</div>
 
+*Moon map: LOLA topography from [NASA's CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/).*
+
 - **At the South Pole**, the ELFO satellites linger overhead. Always 13 or 14 are in view, and the GDOP stays low and steady. With circular orbits, only five to seven are in view, and the GDOP repeatedly rises above 6.
 - **At the equator**, the result reverses. The circular orbits keep the GDOP below 6 all day, while the ELFO satellites are mostly in the southern sky, so the GDOP is above 6 for almost a third of the day.
 

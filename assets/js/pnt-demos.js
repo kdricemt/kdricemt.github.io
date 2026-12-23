@@ -1,12 +1,13 @@
 /* Interactive 3D demos for the LuPNT page and the Lunar PNT Primer.
-   Data: assets/data/constellations.json, simulated with LuPNT. */
+   Data: assets/data/constellations.json, simulated with LuPNT.
+   Moon: assets/data/moon_relief.jpg, shaded relief made from the LOLA elevation map in NASA's CGI Moon Kit. */
 (function () {
   'use strict';
 
   var PLOTLY = 'https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js';
   var PLOTLY_SRI = 'sha384-2iqtxZG7QVTVIK1aD3fKbwQfCo/3iDyYom8ASNY8N8jdnpWBRncRnKFPZU95loka';
   var BLUE = '#257de0', ORANGE = '#f47230', AQUA = '#00b894', YELLOW = '#f2a600';
-  var INK = '#0b0b0b', MUTED = '#5f5f5f', GRID = '#e7e7e7', IDLE = '#b5b5b5';
+  var INK = '#0b0b0b', MUTED = '#5f5f5f', GRID = '#e7e7e7', IDLE = '#6f7785', SPACE = '#05070d', WHITE = '#ffffff';
   var FONT = { family: 'Helvetica, Arial, sans-serif', size: 12, color: MUTED };
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CONFIG = { displayModeBar: false, responsive: true, scrollZoom: false };
@@ -33,6 +34,64 @@
     b.type = 'button';
     b.addEventListener('click', onclick);
     return b;
+  }
+  /* Moon map (longitude -180 to 180, latitude 90 to -90). Resolves to null if it cannot be loaded. */
+  var moonJob;
+  function loadMoon() {
+    moonJob = moonJob || new Promise(function (resolve) {
+      var im = new Image();
+      im.onload = function () {
+        var c = el('canvas'), g = c.getContext('2d');
+        c.width = im.naturalWidth; c.height = im.naturalHeight; g.drawImage(im, 0, 0);
+        var d = g.getImageData(0, 0, c.width, c.height).data, v = new Uint8Array(c.width * c.height);
+        for (var i = 0; i < v.length; i++) v[i] = d[4 * i];
+        resolve({ w: c.width, h: c.height, v: v });
+      };
+      im.onerror = function () { resolve(null); };
+      im.src = '/assets/data/moon_relief.jpg';
+    });
+    return moonJob;
+  }
+  /* Decorative stars in fixed directions, the same on every visit */
+  var STARS = (function () {
+    var seed = 7, out = [];
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 1800; i++) {
+      var z = 2 * rnd() - 1, a = 2 * Math.PI * rnd(), q = Math.sqrt(1 - z * z), m = Math.pow(rnd(), 5);
+      out.push({ d: [q * Math.cos(a), q * Math.sin(a), z], size: 0.5 + 1.1 * m, alpha: 0.3 + 0.7 * m, color: ['#ffffff', '#cfe0ff', '#ffe9cf'][Math.floor(3 * rnd())] });
+    }
+    return out;
+  })();
+  function drawStars(g, W, H, right, up, toward) {
+    var f = H / 2 / Math.tan(Math.PI / 6);
+    g.fillStyle = SPACE; g.fillRect(0, 0, W, H);
+    STARS.forEach(function (s) {
+      var w = -(s.d[0] * toward[0] + s.d[1] * toward[1] + s.d[2] * toward[2]);
+      if (w < 0.15) return;
+      var x = W / 2 + f * (s.d[0] * right[0] + s.d[1] * right[1] + s.d[2] * right[2]) / w;
+      var y = H / 2 - f * (s.d[0] * up[0] + s.d[1] * up[1] + s.d[2] * up[2]) / w;
+      if (x < 0 || y < 0 || x > W || y > H) return;
+      g.globalAlpha = s.alpha; g.fillStyle = s.color;
+      g.beginPath(); g.arc(x, y, s.size, 0, 2 * Math.PI); g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+  /* Starfield behind a Plotly 3D scene that follows its camera */
+  function starfield(plot) {
+    var cv = el('canvas', 'pnt-demo__stars'), g = cv.getContext('2d'), cam = plot.layout.scene.camera;
+    plot.parentNode.insertBefore(cv, plot);
+    function paint() {
+      var r = window.devicePixelRatio || 1, W = plot.clientWidth, H = plot.clientHeight;
+      cv.width = Math.round(W * r); cv.height = Math.round(H * r); g.setTransform(r, 0, 0, r, 0, 0);
+      var c = cam.center || { x: 0, y: 0, z: 0 }, u = cam.up || { x: 0, y: 0, z: 1 };
+      var toward = unit([cam.eye.x - c.x, cam.eye.y - c.y, cam.eye.z - c.z]);
+      var right = unit(cross([u.x, u.y, u.z], toward));
+      drawStars(g, W, H, right, cross(toward, right), toward);
+    }
+    function moved(e) { if (e && e['scene.camera']) { cam = e['scene.camera']; paint(); } }
+    plot.on('plotly_relayouting', moved); plot.on('plotly_relayout', moved);
+    window.addEventListener('resize', paint);
+    paint();
   }
   /* Surface grid of a sphere */
   function sphere(c, r, nu, nv) {
@@ -65,7 +124,7 @@
     return {
       xaxis: ax(range.x), yaxis: ax(range.y), zaxis: ax(range.z),
       aspectmode: 'manual', aspectratio: { x: sx / m, y: sy / m, z: sz / m },
-      camera: { eye: eye, center: center || { x: 0, y: 0, z: 0 } }, uirevision: 'keep', dragmode: 'orbit'
+      bgcolor: 'rgba(0,0,0,0)', camera: { eye: eye, center: center || { x: 0, y: 0, z: 0 }, up: { x: 0, y: 0, z: 1 } }, uirevision: 'keep', dragmode: 'orbit'
     };
   }
   function layout3d(sc) {
@@ -83,17 +142,18 @@
     new IntersectionObserver(function (en) { state.visible = en[en.length - 1].isIntersecting; }, { threshold: 0.1 }).observe(root);
     (function loop(now) {
       requestAnimationFrame(loop);
+      if (busy) return;
       var dt = (now - last) / 1000;
       if (dt < (minStep || 0)) return;
       last = now;
-      if (!state.playing || !state.visible || state.dragging || busy) return;
+      if (!state.playing || !state.visible || state.dragging) return;
       busy = true;
-      Promise.resolve(tick(Math.min(dt, 0.1))).then(function () { busy = false; }, function () { busy = false; });
+      Promise.resolve(tick(Math.min(dt, 0.25))).then(function () { busy = false; }, function () { busy = false; });
     })(0);
   }
 
   /* ---------- Constellation + GDOP ---------- */
-  function constellationDemo(root, data) {
+  function constellationDemo(root, data, map) {
     var N = data.steps, state = { k: 0, playing: !REDUCED, user: 'pole' };
     var CONS = [
       { id: 'elfo', name: 'South-favoring ELFOs', color: BLUE },
@@ -127,7 +187,8 @@
       var h = el('div', 'pnt-demo__title'), dot = el('span', 'pnt-demo__dot');
       dot.style.background = c.color; h.appendChild(dot); h.appendChild(document.createTextNode(c.name));
       c.read = el('div', 'pnt-demo__read'); c.plot = el('div', 'pnt-demo__scene');
-      p.appendChild(h); p.appendChild(c.read); p.appendChild(c.plot); top.appendChild(p);
+      var sky = el('div', 'pnt-demo__sky'); sky.appendChild(c.plot);
+      p.appendChild(h); p.appendChild(c.read); p.appendChild(sky); top.appendChild(p);
     });
     USERS.forEach(function (u) {
       var p = el('div', 'pnt-demo__panel');
@@ -157,17 +218,40 @@
       return s;
     }
 
+    /* The scene does not rotate, so the map turns with the Moon (about 13 degrees per day) in 3 degree steps */
+    var NU = 120, NV = 60, moonStep = 0;
+    function turn(k) { var u = data.users.equator[k]; return Math.round(Math.atan2(u[1], u[0]) * NU / (2 * Math.PI)); }
+    function moonColors(step) {
+      var out = [];
+      for (var i = 0; i <= NV; i++) {
+        var row = [], y = Math.min(map.h - 1, Math.floor(i / NV * map.h));
+        for (var j = 0; j <= NU; j++) {
+          var x = Math.floor((((j - step) / NU + 0.5) % 1 + 1) % 1 * map.w);
+          row.push(map.v[y * map.w + x]);
+        }
+        out.push(row);
+      }
+      return out;
+    }
+    function moonTrace() {
+      var tr = surface(sphere([0, 0, 0], data.moon, NU, NV), '#a9a9ad', 1);
+      if (map) {
+        tr.surfacecolor = moonColors(0); tr.cmin = 0; tr.cmax = 255; tr.colorscale = [[0, '#000000'], [1, '#ffffff']];
+        tr.lighting = { ambient: 0.9, diffuse: 0.25, specular: 0, roughness: 1 };
+      }
+      return tr;
+    }
     var jobs = [], range = { x: [-13, 13], y: [-13, 13], z: [-17, 10.5] };
     CONS.forEach(function (c) {
-      var f = frame(c, 0), traces = [surface(sphere([0, 0, 0], data.moon, 36, 18), '#a9a9ad', 1)];
-      traces.push({ type: 'scatter3d', mode: 'lines', x: f.lx, y: f.ly, z: f.lz, line: { color: INK, width: 1.5 }, opacity: 0.35, hoverinfo: 'skip' });
+      var f = frame(c, 0), traces = [moonTrace()];
+      traces.push({ type: 'scatter3d', mode: 'lines', x: f.lx, y: f.ly, z: f.lz, line: { color: WHITE, width: 1.5 }, opacity: 0.4, hoverinfo: 'skip' });
       traces.push({ type: 'scatter3d', mode: 'markers', x: f.x, y: f.y, z: f.z, marker: { size: 6, color: f.color, line: { color: '#fff', width: 1 } }, hoverinfo: 'skip' });
-      traces.push({ type: 'scatter3d', mode: 'markers', x: [f.u[0]], y: [f.u[1]], z: [f.u[2]], marker: { size: 6, color: INK, symbol: 'diamond' }, hoverinfo: 'skip' });
+      traces.push({ type: 'scatter3d', mode: 'markers', x: [f.u[0]], y: [f.u[1]], z: [f.u[2]], marker: { size: 6, color: WHITE, symbol: 'diamond', line: { color: INK, width: 1 } }, hoverinfo: 'skip' });
       data.cons[c.id].planes.forEach(function (path) {
         var q = path.concat([path[0]]);
         traces.push({
           type: 'scatter3d', mode: 'lines', x: q.map(function (p) { return p[0]; }), y: q.map(function (p) { return p[1]; }), z: q.map(function (p) { return p[2]; }),
-          line: { color: c.color, width: 2.5 }, opacity: 0.55, hoverinfo: 'skip'
+          line: { color: c.color, width: 3 }, opacity: 0.85, hoverinfo: 'skip'
         });
       });
       trackDrag(c.plot, state);
@@ -193,16 +277,18 @@
       var k = Math.floor(state.k), h = k * data.period_h / N;
       slider.value = k;
       clock.textContent = 'Hour ' + h.toFixed(1);
-      var p = [];
+      var p = [], step = turn(k), colors = map && step !== moonStep ? moonColors(step) : null;
       CONS.forEach(function (c) {
         var f = frame(c, k), g = data.cons[c.id][state.user][k], n = data.cons[c.id][state.user + '_n'][k];
         c.read.textContent = n + ' in view, GDOP ' + (g === null ? 'not available' : g.toFixed(1));
-        p.push(Plotly.restyle(c.plot, { x: [f.lx, f.x, [f.u[0]]], y: [f.ly, f.y, [f.u[1]]], z: [f.lz, f.z, [f.u[2]]], 'marker.color': [undefined, f.color, INK] }, [1, 2, 3]));
+        p.push(Plotly.restyle(c.plot, { x: [f.lx, f.x, [f.u[0]]], y: [f.ly, f.y, [f.u[1]]], z: [f.lz, f.z, [f.u[2]]], 'marker.color': [undefined, f.color, WHITE] }, [1, 2, 3]));
+        if (map && step !== moonStep) p.push(Plotly.restyle(c.plot, { surfacecolor: [colors] }, [0]));
       });
+      moonStep = step;
       USERS.forEach(function (u) { p.push(Plotly.restyle(u.plot, { x: [[h, h]] }, [2])); });
       return Promise.all(p);
     }
-    return Promise.all(jobs).then(draw).then(function () {
+    return Promise.all(jobs).then(function () { CONS.forEach(function (c) { starfield(c.plot); }); return draw(); }).then(function () {
       runner(root, state, function (dt) { state.k = (state.k + dt * N / 24) % (N + 1); return draw(); }, 0.045);
     });
   }
@@ -235,7 +321,7 @@
     return o;
   }
 
-  function positioningDemo(root) {
+  function positioningDemo(root, map) {
     var COLORS = [BLUE, ORANGE, AQUA, YELLOW];
     var USER = [0.35, -0.45, Math.sqrt(1 - 0.35 * 0.35 - 0.45 * 0.45)];
     var SATS = [[2.3, -1.3, 1.9], [-1.5, -1.9, 2.2], [0.1, 1.5, 2.7], [0.5, -2.9, 1.5]];
@@ -332,17 +418,34 @@
         curve(ring(c, r, [0, 1, 0], [0, 0, 1]), c, color, 1, 0.5, 0.18);
       }
     }
+    var off = el('canvas'), og = off.getContext('2d'), img;
     function moon() {
-      var p = px([0, 0, 0]), q = view.k, grad = g.createRadialGradient(p[0] - q * 0.4, p[1] - q * 0.4, q * 0.1, p[0], p[1], q);
-      grad.addColorStop(0, '#dcdcdf'); grad.addColorStop(1, '#8d8e93');
-      g.beginPath(); g.arc(p[0], p[1], q, 0, 2 * Math.PI); g.fillStyle = grad; g.fill();
+      var p = px([0, 0, 0]), q = view.k, R3 = view.right, U = view.up, T = view.toward;
+      var n = Math.ceil(2 * q * Math.min(1.5, window.devicePixelRatio || 1));
+      if (off.width !== n || !img) { off.width = off.height = n; img = og.createImageData(n, n); }
+      var d = img.data, o = 0;
+      for (var j = 0; j < n; j++) for (var i = 0; i < n; i++, o += 4) {
+        var u = (2 * i + 1) / n - 1, v = 1 - (2 * j + 1) / n, s = u * u + v * v;
+        if (s >= 1) { d[o + 3] = 0; continue; }
+        var w = Math.sqrt(1 - s), c = 169;
+        if (map) {
+          var lon = Math.atan2(R3[1] * u + U[1] * v + T[1] * w, R3[0] * u + U[0] * v + T[0] * w);
+          var lat = Math.asin(Math.max(-1, Math.min(1, R3[2] * u + U[2] * v + T[2] * w)));
+          var x = Math.min(map.w - 1, Math.floor((lon / (2 * Math.PI) + 0.5) * map.w));
+          c = map.v[Math.min(map.h - 1, Math.floor((0.5 - lat / Math.PI) * map.h)) * map.w + x];
+        }
+        c *= 0.35 + 0.85 * Math.max(0, -0.4 * u + 0.4 * v + 0.82 * w);
+        d[o] = d[o + 1] = d[o + 2] = c; d[o + 3] = 255 * Math.min(1, (1 - Math.sqrt(s)) * n / 2);
+      }
+      og.putImageData(img, 0, 0);
+      g.drawImage(off, p[0] - q, p[1] - q, 2 * q, 2 * q);
     }
     function text(s, x, y, bold) {
       g.font = (bold ? 'bold ' : '') + '14px Helvetica, Arial, sans-serif';
       var w = g.measureText(s).width / 2 + 4;
       x = Math.max(w, Math.min(W - w, x));
-      g.textAlign = 'center'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,0.9)'; g.strokeText(s, x, y);
-      g.fillStyle = INK; g.fillText(s, x, y);
+      g.textAlign = 'center'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(5,7,13,0.85)'; g.strokeText(s, x, y);
+      g.fillStyle = WHITE; g.fillText(s, x, y);
     }
     function point(p, r, fill, stroke) {
       var q = px(p); g.beginPath(); g.arc(q[0], q[1], r, 0, 2 * Math.PI);
@@ -354,14 +457,14 @@
       var b = n === 3 ? B0 * grow * (1 - fix) : 0, done = grow >= 1, i, j;
       setView(fix);
       var r = R.map(function (v, k) { return k > n ? 0 : (v + b) * (k === n ? grow : 1); });
-      g.clearRect(0, 0, W, H);
+      drawStars(g, W, H, view.right, view.up, view.toward);
       moon();
       SATS.map(function (s, k) { return k; }).slice(0, n + 1)
         .sort(function (a, c) { return dot(SATS[a], view.toward) - dot(SATS[c], view.toward); })
         .forEach(function (k) { if (r[k] > 0.01) ball(SATS[k], r[k], COLORS[k], n === 3 ? 0.2 : 0.26, true); });
       for (i = 0; i <= n; i++) for (j = i + 1; j <= n; j++) {
         if (j === n && !done) continue;
-        curve(intersectionCircle(SATS[i], r[i], SATS[j], r[j]), SATS[i], INK, j === 3 ? 1.5 : 2.5, 0.95, 0.35);
+        curve(intersectionCircle(SATS[i], r[i], SATS[j], r[j]), SATS[i], WHITE, j === 3 ? 1.5 : 2.5, 0.95, 0.35);
       }
       for (i = 0; i <= n; i++) {
         var q = point(SATS[i], 7, COLORS[i], '#fff');
@@ -369,14 +472,14 @@
       }
       if (n === 2 && done) {
         var two = trilaterate(SATS, r).sort(function (a, c) { return norm(a) - norm(c); });
-        var a = point(two[0], 7, '#fff', INK), c = point(two[1], 7, '#fff', INK);
+        var a = point(two[0], 7, SPACE, WHITE), c = point(two[1], 7, SPACE, WHITE);
         text('On the surface', a[0], a[1] + 24, true); text('In space', c[0], c[1] - 14, true);
       }
       if (n === 3 && done) {
-        if (fix >= 1) { var u = point(USER, 9, INK, '#fff'); text('You are here', u[0], u[1] + 28, true); }
+        if (fix >= 1) { var u = point(USER, 9, WHITE, INK); text('You are here', u[0], u[1] + 28, true); }
         else {
           var est = trilaterate(SATS, r).sort(function (x, y) { return norm(sub(x, USER)) - norm(sub(y, USER)); })[0];
-          var e = point(est, 7, '#fff', INK); text('Spheres 1\u20133 meet here, but not 4', e[0], e[1] + 26, true);
+          var e = point(est, 7, SPACE, WHITE); text('Spheres 1\u20133 meet here, but not 4', e[0], e[1] + 26, true);
         }
       }
     }
@@ -413,11 +516,11 @@
     root.textContent = 'The interactive plot could not be loaded. Please check your connection and reload the page.';
   }
   function start(root) {
-    if (root.dataset.demo === 'positioning') { positioningDemo(root); return; }
-    var jobs = [loadPlotly()];
+    if (root.dataset.demo === 'positioning') { loadMoon().then(function (map) { positioningDemo(root, map); }); return; }
+    var jobs = [loadPlotly(), loadMoon()];
     if (root.dataset.src) jobs.push(fetch(root.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }));
     Promise.all(jobs).then(function (r) {
-      return constellationDemo(root, r[1]);
+      return constellationDemo(root, r[2], r[1]);
     }).catch(function (e) { if (window.console) console.error(e); fail(root); });
   }
   function init() {

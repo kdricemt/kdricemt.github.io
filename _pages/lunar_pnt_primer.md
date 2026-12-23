@@ -28,7 +28,7 @@ A distance to one satellite places you on a sphere around it. Each additional sa
 
 <div class="pnt-demo" data-demo="positioning" role="group" aria-label="Animation of four spheres meeting at the user's position">Loading the interactive plot. It needs JavaScript.</div>
 
-*Drag to rotate. Not to scale, and the clock error is exaggerated.*
+*Drag to rotate. Not to scale, and the clock error is exaggerated. Moon map: LOLA topography from [NASA's CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/).*
 
 There are four unknowns: three for position and one for the receiver's clock error. The receiver therefore needs **at least four satellites**. Two things set the accuracy:
 
