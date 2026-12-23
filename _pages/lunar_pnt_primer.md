@@ -38,7 +38,7 @@ NASA, ESA, and JAXA are working on this together under [LunaNet](/lunar-pnt-prim
   <a class="primer-card" href="/lunar-pnt-primer/implementation/">
     <img src="/images/primer/implementation.jpg" alt="A constellation of navigation satellites around the Moon" width="720" height="390">
     <strong>3. Implementation</strong>
-    <span>Who is building it, research from around the world, and how to contribute: software, data, and conferences.</span>
+    <span>Who is building it, research from around the world, and resources: conferences, standards, data, and software.</span>
   </a>
 </div>
 

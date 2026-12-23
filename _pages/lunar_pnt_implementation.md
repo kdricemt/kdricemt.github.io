@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "Implementation: From Concept to Reality"
-description: "Who is building the Lunar GPS, which questions are open, and how to contribute: LunaNet, international research, LuPNT, conferences, and data."
+description: "Who is building the Lunar GPS, and resources for learning more: LunaNet, LuPNT, international research, conferences, standards, and data."
 permalink: /lunar-pnt-primer/implementation/
 header:
   og_image: social/lunar_pnt_primer.jpg
@@ -14,7 +14,7 @@ toc_sticky: true
 
 {% include primer-nav.html %}
 
-This part looks at how lunar navigation is being built today, which questions are still open, and how you can contribute.
+This part looks at how lunar navigation is being built today, and collects research and resources for readers who want to go further.
 
 ## LunaNet and LANS
 **[LunaNet](https://www.nasa.gov/humans-in-space/lunanet-empowering-artemis-with-communications-and-navigation-interoperability/)** is a framework of common standards for lunar communication and navigation, developed by NASA, ESA, and JAXA. The standards are published in the [LunaNet Interoperability Specification](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/). Its navigation part is the **Lunar Augmented Navigation Service (LANS)**, the "Lunar GPS". Several systems contribute satellites that work together, and each agency has chosen a company to build the first ones:
@@ -29,12 +29,6 @@ This part looks at how lunar navigation is being built today, which questions ar
 *Providers as of December 2026.*
 
 All of them broadcast the same signal, the **Augmented Forward Signal (AFS)**, in S-band at 2492.028 MHz. A receiver can then combine satellites from different providers, just as a phone combines GPS and Galileo.
-
-## Open Questions
-- Which Moon-fixed frame and which definition of lunar time will become the standard?
-- How should lunar time be realized, with clocks on the surface or in orbit?
-- How can different providers guarantee that their satellites work together safely?
-- How should the system grow from a few satellites to a global service?
 
 ## LuPNT: The Simulator Behind the Figures
 Most of the simulations in this primer were made with [LuPNT](/research/lupnt/), an open-source C++/Python library for lunar PNT research that I helped develop at the [Stanford NAV Lab](https://navlab.stanford.edu/). It covers orbits, reference frames, time scales, GNSS signals at the Moon, and orbit determination. The code is [on GitHub](https://github.com/Stanford-NavLab/LuPNT).
@@ -60,7 +54,7 @@ Lunar navigation is an international effort. These papers from different countri
 {: style="display: table; width: 100%; white-space: normal;"}
 
 ### Slides From the 2026 Cislunar PNT Workshop
-Journal papers take time, so slides often show the latest status. These are from the [workshop held in Vienna in February 2026](https://ioag.org/meetings/cislunar2026/), where all presentations are available:
+These are from the [workshop held in Vienna in February 2026](https://ioag.org/meetings/cislunar2026/), where all presentations are available. The next workshop is planned for February 2027.
 
 | Topic | Slides | From |
 |---|---|---|
@@ -82,13 +76,7 @@ Journal papers take time, so slides often show the latest status. These are from
 
 This is a small selection, not a complete survey. The references in these papers and slides lead to many more.
 
-## How to Contribute
-Lunar PNT is a young field, and many of its basic questions are still open. You do not need to work at a space agency to help answer them.
-
-### Ideas for a First Project
-- **Work with real data from the Moon.** The LuGRE data set contains GPS and Galileo measurements from lunar orbit and the surface. Try to reproduce a position fix, or compare the signal strength with a model.
-- **Extend an example.** Start from the [LuPNT examples](/research/lupnt/), and change the orbits, the number of satellites, or the user's location.
-- **Test one assumption.** Take a published result, and check what happens with a worse clock, fewer satellites, or a missing ground station.
+## Resources
 
 ### Conferences and Workshops
 
@@ -98,7 +86,7 @@ Lunar PNT is a young field, and many of its basic questions are still open. You 
 | [ION ITM](https://www.ion.org/itm/) and [PTTI](https://www.ion.org/ptti/) | Every January, in the United States | Two meetings held together. PTTI focuses on clocks and time transfer |
 | [IEEE/ION PLANS](https://www.ion.org/plans/) | Spring of odd-numbered years, in the United States | Navigation systems of all kinds, including inertial and vision-based |
 | [NAVITEC](https://navitec.esa.int/) | Every two years, in the Netherlands | ESA's workshop on satellite navigation technology |
-| [Workshop on Cislunar PNT](https://www.unoosa.org/oosa/en/ourwork/icg/working-groups/l/CislunarPNT2026.html) | February in 2025 and 2026, in Vienna | Agencies and providers discuss how their lunar systems will work together |
+| [Workshop on Cislunar PNT](https://www.unoosa.org/oosa/en/ourwork/icg/working-groups/l/CislunarPNT2026.html) | Every February. Held in Vienna in 2025 and 2026, and planned again for February 2027 | Agencies and providers discuss how their lunar systems will work together |
 | [IEEE Aerospace Conference](https://aeroconf.org/) | Every March, in Montana | Space systems and mission design |
 | [AAS/AIAA conferences](https://www.space-flight.org/) | Every winter and summer | Orbit design and orbit determination |
 | [International Astronautical Congress](https://www.iafastro.org/events/iac/) | Every fall, in a different country | All areas of space, with many agencies and companies |
