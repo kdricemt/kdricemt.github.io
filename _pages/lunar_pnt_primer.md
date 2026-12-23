@@ -226,6 +226,11 @@ Read more: [Clock Fault Detection using Inter-Satellite Ranges](/research/rigid_
 - How can different providers guarantee that their satellites work together safely?
 - How should the system grow from a few satellites to a global service?
 
+## LuPNT: The Simulator Behind the Figures
+Most of the simulations on this page were made with [LuPNT](/research/lupnt/), an open-source C++/Python library for lunar PNT research that I helped develop at the [Stanford NAV Lab](https://navlab.stanford.edu/). It covers orbits, reference frames, time scales, GNSS signals at the Moon, and orbit determination. The code is [on GitHub](https://github.com/Stanford-NavLab/LuPNT).
+
+I have not been actively maintaining the repository since I left Stanford. For its latest status, please contact the members of the [NAV Lab](https://navlab.stanford.edu/).
+
 ## Glossary
 
 | Term | Meaning |

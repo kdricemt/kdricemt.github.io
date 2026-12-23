@@ -18,6 +18,9 @@ LuPNT is an open-source C++/Python library for lunar Positioning, Navigation, an
 
 [Code on GitHub](https://github.com/Stanford-NavLab/LuPNT){: .btn} [Example notebooks](https://github.com/Stanford-NavLab/LuPNT/tree/main/python/examples){: .btn}
 
+**Maintenance status:** I have not been actively maintaining the repository since I left Stanford. For its latest status, please contact the members of the [NAV Lab](https://navlab.stanford.edu/).
+{: .notice--info}
+
 ## What It Can Do
 - **Orbits:** propagate lunar, Earth, and Mars orbits with high-order gravity, third-body, and solar radiation pressure models
 - **Frames and time:** convert between inertial and Moon-fixed frames, and between Earth, barycentric, and lunar time scales
