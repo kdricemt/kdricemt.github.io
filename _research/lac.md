@@ -1,5 +1,6 @@
 ---
 title: "Lunar Autonomy Challenge" 
+description: "The Stanford NAV Lab's autonomous rover navigation and mapping software, which won first place in NASA's Lunar Autonomy Challenge."
 excerpt: "Lunar Autonomy Challenge" 
 
 ---

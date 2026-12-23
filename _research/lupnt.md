@@ -1,5 +1,6 @@
 ---
 title: "LuPNT: Open Source Simulator for Lunar PNT"
+description: "LuPNT is an open-source C++ and Python simulator for lunar positioning, navigation, and timing, with worked examples."
 excerpt: "LuPNT: Open Source Simulator for Lunar PNT"
 toc: true
 toc_label: "On this page"

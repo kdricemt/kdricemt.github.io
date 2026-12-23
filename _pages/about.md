@@ -2,6 +2,7 @@
 permalink: /
 title: "Keidai Iiyama"
 excerpt: "PNT Research Engineer"
+description: "Keidai Iiyama is a PNT Research Engineer at Intuitive Machines with a Ph.D. from Stanford University, working on navigation and timing systems for the Moon."
 header:
   overlay_color: "#000"
   overlay_filter: "0.5"
@@ -156,14 +157,57 @@ redirect_from:
 
 I am a PNT Research Engineer at [Intuitive Machines](https://www.intuitivemachines.com/) in Maryland, working on the [Lunar Data Relay Satellite Constellation](https://www.intuitivemachines.com/connect/orbital-segment).
 
-I obtained my Ph.D. from [Aeronautics and Astronautics Department at Stanford University](https://aa.stanford.edu/). I worked in the [Navigation and Autonomous Vehicles (NAV) Lab](https://navlab.stanford.edu/) advised by [Professor Grace Gao](https://profiles.stanford.edu/gracegao). 
+I obtained my Ph.D. from the [Aeronautics and Astronautics Department at Stanford University](https://aa.stanford.edu/), where I worked in the [Navigation and Autonomous Vehicles (NAV) Lab](https://navlab.stanford.edu/) advised by [Professor Grace Gao](https://profiles.stanford.edu/gracegao).
 
-- [Dissertation](https://purl.stanford.edu/wx922dp2089) 
-- [Defense slides](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view?usp=sharing).
+[CV](/files/Keidai_Iiyama_CV.pdf){: .btn} [Dissertation](https://purl.stanford.edu/wx922dp2089){: .btn} [Defense slides](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view?usp=sharing){: .btn} [Publications](/publications/){: .btn}
 
-Please see my [CV](/files/Keidai_Iiyama_CV.pdf) (last update at Dec 2026) for additional details and recent publications. 
+<a class="home-feature" href="/lunar-pnt-primer/">
+  <img src="/images/social/lunar_pnt_primer.jpg" alt="Lunar navigation satellite orbits around the Moon, from the Lunar PNT Primer" width="1200" height="630">
+  <span class="home-feature__text">
+    <strong>New to lunar navigation? Start with the Lunar PNT Primer</strong>
+    <span>How a "Lunar GPS" works, from orbits and reference frames to time and integrity, explained with interactive 3D animations.</span>
+  </span>
+</a>
+
+## Recent News
+- Dec.16 2026  Our paper on lunar orbit and clock estimation is now published in the Journal of Guidance, Control, and Dynamics!
+  - [Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)
+- Sep, 2026 Attended ION GNSS+ 2026
+  - Delivered a tutorial on reference frames for Lunar PNT
+  - The paper presented by Matthias: "Optimal Reconfiguration of Lunar Navigation Constellations" received the Best Presentation Award of the session
+- August, 2026 Two papers accepted for IEEE TAES and NAVIGATION! 
+  - [Ephemeris and Almanac Design for Lunar Navigation Satellites](https://doi.org/10.1109/TAES.2026.3721050)
+  - [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers with Global Core Plasma Model](https://navi.ion.org/content/73/1/navi.785)
+- June 15, 2026 Graduated from Stanford! I will be joining Intuitive Machines as a PNT Research Engineer.
+
+<details class="home-more" markdown="1">
+<summary>Older news</summary>
+
+- May.1 2026 Our paper on satellite clock fault detection using rigid graph theory is now available on [NAVIGATION](https://navi.ion.org/content/73/1/navi.764)
+  - The paper was featured in the [Linkedin Post](https://www.linkedin.com/posts/ionavigation_how-do-you-detect-a-faulty-atomic-clock-on-activity-7459671502628478977-F41F?utm_source=share&utm_medium=member_desktop&rcm=ACoAACjHqdYBlX0vBjlQX9w2EmEgaYOehBQzDxE) from the Journal.
+- Feb.26 2026  I passed my Ph.D. defense! The slides for the presentations are available [here](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view?usp=sharing).
+- Feb 2026  We will be giving a new lecture on Lunar PNT (AA278: Lunar Positioning, Navigation, and Timing) in the upcoming spring quarter!
+- Sep.14 2025  An article about Lunar PNT research in Stanford NAV Lab is available at the [latest issue of Inside GNSS](https://insidegnss.com/can-satellite-based-radionavigation-be-extended-to-the-moon-and-other-extraterrestrial-bodies/)
+  - GNSS Solutions: Developing a sustainable lunar navigation architecture (page 18 -- 27)
+- Sep.14 2025  Presented two papers at the ION GNSS conference. Please see the [publications page](/publications/) for details
+  - The paper "Ionospheric and Plasmaspheric Delay Characterization and Mitigation Methodologies for Lunar Terrestrial GNSS Receivers" received the Best Presentation Award of the session
+- May.15 2025  Our team won the [Lunar Autonomy Challenge](https://www.nasa.gov/directorates/stmd/top-prize-awarded-in-lunar-autonomy-challenge-to-virtually-map-moons-surface/)!
+
+</details>
 
 ## Research Overview
+I develop positioning, navigation, and timing (PNT) algorithms for a "Lunar GPS", officially called the Lunar Augmented Navigation Service (LANS). It is part of LunaNet, the lunar communication and navigation network that NASA and its international partners are building. My dissertation covers four topics:
+
+- **[Orbit determination and time synchronization](/research/sidelobe/):** estimating satellite orbits and clocks from weak GPS and Galileo signals that reach the Moon
+- **[Ephemeris design](/research/ephemeris/):** describing elliptical lunar orbits in compact navigation messages
+- **[Constellation design](/research/constellation/):** growing the system in stages, from the South Pole to the whole Moon
+- **[Integrity monitoring](/research/rigid_fault/):** detecting satellite clock faults with inter-satellite ranging
+
+This work received Best Presentation awards at ION GNSS+ in 2023, 2024, and 2025. See the [research page](/research/) for all projects.
+
+<details class="home-more" markdown="1">
+<summary>Full research overview, with key papers and earlier projects</summary>
+
 My research is on positioning, navigation, and timing (PNT) algorithms for a "Lunar GPS” (they are officially called Lunar Augmented Navigation Service, LANS)—a satellite navigation system to support the next generation of lunar exploration. We are entering a transformative era of space exploration in which NASA and international partners are building LunaNet, an interoperable lunar network that will deliver PNT and communication services across the Moon.
 
 Designing "Lunar GPS" presents unique technical challenges. Lunar navigation satellites must achieve precise orbit determination and time synchronization (ODTS) despite limited ground infrastructure and tight size, weight, and power (SWaP) constraints. Signal structures and ephemeris parameterizations suitable for lunar orbits remain undefined, and the system must ensure interoperability and integrity among multiple service providers with minimal ground monitoring.
@@ -199,6 +243,8 @@ Before and during my Ph.D., I worked with several leading space research groups 
   Investigated multi-agent, vision-based angles-only navigation in lunar orbit for potential extensions of NASA’s Starling mission (Paper: [ION ITM 22](https://slab.sites.stanford.edu/sites/g/files/sbiybj25201/files/media/file/ion_itm_lunar_navigation_paper_rev3.pdf)).
 - [NASA Jet Propulsion Laboratory](https://www.jpl.nasa.gov/) (Section 332H) - 
   Worked on constellation design and orbit determination simulations for next-generation Mars navigation and communication relay networks (Paper: [IEEE AeroConf 25](https://ieeexplore.ieee.org/document/11068793)).
+
+</details>
 
 ## Education
 {% include minifeature_row id="feature_stanford" type="left" %}
@@ -239,28 +285,5 @@ Please see [here](/research/) for further information.
 <!-- ## Academic Appointments
 {% include minifeature_row id="feature_isas" type="left" %}  -->
 
-## Publications
-Please see [here](/publications/)
-
 ## Contact
 kiiyama{at}intuitivemachines.com
-
-## Recent News
-- Dec.16 2026  Our paper on lunar orbit and clock estimation is now published in the Journal of Guidance, Control, and Dynamics!
-  - [Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)
-- Sep, 2026 Attended ION GNSS+ 2026
-  - Delivered a tutorial on reference frames for Lunar PNT
-  - The paper presented by Matthias: "Optimal Reconfiguration of Lunar Navigation Constellations" received the Best Presentation Award of the session
-- August, 2026 Two papers accepted for IEEE TAES and NAVIGATION! 
-  - [Ephemeris and Almanac Design for Lunar Navigation Satellites](https://doi.org/10.1109/TAES.2026.3721050)
-  - [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers with Global Core Plasma Model](https://navi.ion.org/content/73/1/navi.785)
-- June 15, 2026 Graduated from Stanford! I will be joining Intuitive Machines as a PNT Research Engineer.
-- May.1 2026 Our paper on satellite clock fault detection using rigid graph theory is now available on [NAVIGATION](https://navi.ion.org/content/73/1/navi.764)
-  - The paper was featured in the [Linkedin Post](https://www.linkedin.com/posts/ionavigation_how-do-you-detect-a-faulty-atomic-clock-on-activity-7459671502628478977-F41F?utm_source=share&utm_medium=member_desktop&rcm=ACoAACjHqdYBlX0vBjlQX9w2EmEgaYOehBQzDxE) from the Journal.
-- Feb.26 2026  I passed my Ph.D. defense! The slides for the presentations are available [here](https://drive.google.com/file/d/12F4G9U7KhhXIy83Cb4gy6SoHh23D9SQV/view?usp=sharing).
-- Feb 2026  We will be giving a new lecture on Lunar PNT (AA278: Lunar Positioning, Navigation, and Timing) in the upcoming spring quarter!
-- Sep.14 2025  An article about Lunar PNT research in Stanford NAV Lab is available at the [latest issue of Inside GNSS](https://insidegnss.com/can-satellite-based-radionavigation-be-extended-to-the-moon-and-other-extraterrestrial-bodies/)
-  - GNSS Solutions: Developing a sustainable lunar navigation architecture (page 18 -- 27)
-- Sep.14 2025  Presented two papers at the ION GNSS conference. Please see the [publications page](/publications/) for details
-  - The paper "Ionospheric and Plasmaspheric Delay Characterization and Mitigation Methodologies for Lunar Terrestrial GNSS Receivers" received the Best Presentation Award of the session
-- May.15 2025  Our team won the [Lunar Autonomy Challenge](https://www.nasa.gov/directorates/stmd/top-prize-awarded-in-lunar-autonomy-challenge-to-virtually-map-moons-surface/)!

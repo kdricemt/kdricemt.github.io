@@ -1,5 +1,6 @@
 ---
 title: "LunaNet Constellation Design with Staged Development"
+description: "Designing a lunar navigation constellation that grows in stages, from early South Pole service to global coverage."
 excerpt: "Framework to jointly optimize lunar navigation satellite constellation and staged development sequence"
 ---
 **With** Matthias Kura, Prof. Gao (Stanford University) <br>

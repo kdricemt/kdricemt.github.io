@@ -1,5 +1,6 @@
 ---
 title: "Fault Detection from Intersatellite Ranges Using Redundantly Rigid Graphs"
+description: "Detecting clock faults in lunar navigation satellites from inter-satellite ranges, using the theory of rigid graphs."
 excerpt: "Fault Detection from Intersatellite Ranges Using Redundantly Rigid Graphs"
 
 ---

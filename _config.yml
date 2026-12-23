@@ -63,7 +63,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "social/default.jpg" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -74,9 +74,9 @@ social:
 
 # Analytics
 analytics:
-  provider               : "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : "google-analytics-4" # false (default), "google-analytics-4", "custom"
   google:
-    tracking_id          : "UA-178687080-1"
+    measurement_id       : # Google Analytics 4 ID, such as "G-XXXXXXXXXX". Nothing is loaded while this is empty.
 
 
 # Site Author

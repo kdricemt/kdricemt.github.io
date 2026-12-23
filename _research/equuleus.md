@@ -1,5 +1,6 @@
 ---
 title: "EQUULEUS"
+description: "Thermal design and onboard software for EQUULEUS, a 6U CubeSat by JAXA and The University of Tokyo launched with Artemis I."
 excerpt: "EQUULEUS is a 6U cubesat project for cis-lunar region exploration, developed by JAXA and The University of Tokyo"
 collection: "project"
 ---

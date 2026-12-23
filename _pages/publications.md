@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Publications"
+description: "Journal papers, conference papers, dissertation, and tutorials by Keidai Iiyama on lunar positioning, navigation, and timing."
 permalink: /publications/
 author_profile: true
 header:

@@ -1,6 +1,7 @@
 ---
 lang: ja
 title: '秋学期振り返り（講義編）'
+description: "Stanford大学航空宇宙Ph.D.一年目の秋学期に履修した講義の振り返りです。"
 date: 2021-12-20
 date_str: "Dec 20, 2021"
 permalink: /posts/2021/12/fall_class/

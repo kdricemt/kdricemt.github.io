@@ -2,6 +2,7 @@
 lang: ja
 layout: single
 title: "飯山敬大 (Iiyama Keidai)"
+description: "Intuitive MachinesのPNTリサーチエンジニア、飯山敬大のページです。月測位システム（月GPS）の研究開発を行っています。"
 excerpt: "PNTリサーチエンジニア"
 permalink: /japanese/
 header:

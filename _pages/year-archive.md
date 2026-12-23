@@ -2,6 +2,7 @@
 layout: single
 permalink: /year-archive/
 title: "Blog Posts (Year)"
+description: "Blog posts by Keidai Iiyama, sorted by year."
 excerpt: " "
 author_profile: true
 header:

@@ -2,6 +2,7 @@
 layout: archive
 permalink: /categories/
 title: "Blog Posts (Categories)"
+description: "Blog posts by Keidai Iiyama, sorted by category."
 author_profile: true
 ---
 

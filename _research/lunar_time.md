@@ -1,5 +1,6 @@
 ---
 title: "Lunar Time Scales"
+description: "How lunar time relates to time on Earth, and how a navigation message can connect lunar time to UTC."
 excerpt: "Relating lunar, terrestrial, and barycentric time, and designing the message that ties lunar time to UTC"
 ---
 **With** Jason Leonard (KinetX), David Gaylor, Shaun Stewart (Intuitive Machines) <br>

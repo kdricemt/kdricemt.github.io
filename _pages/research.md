@@ -1,6 +1,7 @@
 ---
 layout: splash
 title: "Research"
+description: "Research projects by Keidai Iiyama on lunar and Martian navigation, from orbit determination and constellation design to rover autonomy."
 permalink: /research/
 author_profile: true
 header:

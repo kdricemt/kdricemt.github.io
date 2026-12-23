@@ -1,5 +1,6 @@
 ---
 title: "Landing Site Selection and Divert Maneuver Planning with Deep Reinforcement Learning"
+description: "Using deep reinforcement learning to select safe landing sites and plan divert maneuvers for autonomous lunar landing."
 excerpt: "Applying reinforcement learning algorithms to design landing site selection policy and closed-loop controller for hazard detection and avoidance"
 image: 
   url: 'https://dl.dropboxusercontent.com/s/k9jx2f61223hlmc6r1mke/landing_trajectory_32.png?rlkey=4zomxszw1hlrta4rhjna3ihfj&dl=0'

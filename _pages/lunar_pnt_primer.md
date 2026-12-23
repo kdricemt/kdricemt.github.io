@@ -1,7 +1,10 @@
 ---
 layout: single
 title: "Lunar PNT Primer"
+description: "How a Lunar GPS works: an introduction to orbits, reference frames, time, and integrity on the Moon, with interactive 3D animations."
 permalink: /lunar-pnt-primer/
+header:
+  og_image: social/lunar_pnt_primer.jpg
 author_profile: true
 excerpt: "An introduction to positioning, navigation, and timing on the Moon"
 toc: true

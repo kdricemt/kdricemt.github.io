@@ -3,6 +3,7 @@ lang: ja
 layout: single
 date_str: "Mar, 23, 2021"
 title: "海外大学院受験体験記"
+description: "東京大学の修士課程からStanford大学航空宇宙Ph.D.に進学した筆者による、2021年度の海外大学院受験体験記です。"
 excerpt: "修士卒からの2021年度航空宇宙Ph.D.出願"
 header:
   overlay_color: "#000"

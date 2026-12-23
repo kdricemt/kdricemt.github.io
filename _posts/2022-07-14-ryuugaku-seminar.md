@@ -1,6 +1,7 @@
 ---
 lang: ja
 title: '海外大学院留学説明会資料'
+description: "2022年7月に東京大学駒場キャンパスで開催された海外大学院留学説明会の資料です。"
 date: 2022-07-14
 date_str: "Jul 14, 2022"
 permalink: /posts/2022/07/12/ryuugaku-setsumeikai/

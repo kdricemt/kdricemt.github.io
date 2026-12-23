@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Sitemap"
+description: "List of all pages and posts on Keidai Iiyama's website."
 permalink: /sitemap/
 author_profile: true
 ---

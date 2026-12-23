@@ -1,5 +1,6 @@
 ---
 title: "Ephemeris and Almanac Design for Lunar Navigation Satellites"
+description: "Compact ephemeris and almanac messages that describe elliptical lunar orbits within the LunaNet message size limits."
 excerpt: "Ephemeris and Almanac Design for Lunar Navigation Satellites"
 ---
 **With** Marta Cortinovis, Prof. Gao (Stanford University) <br>

@@ -1,5 +1,6 @@
 ---
 title: "Lunar PNT using GPS Sidelobe Signals"
+description: "Using weak GPS and Galileo signals at the Moon to estimate satellite orbits and clocks with meter-level accuracy."
 excerpt: "Lunar PNT using GPS Sidelobe Signals"
 ---
 **With** Sriramya Bhamidipati, Tara Mina, Matthias Kura, Prof. Gao (Stanford University) <br>

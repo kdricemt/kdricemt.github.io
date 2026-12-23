@@ -1,5 +1,6 @@
 ---
 title: "Design and Orbit Determination of Future Mars PNT + Relay Constellation"
+description: "Constellation design and orbit determination for future satellites that provide communication relay and navigation at Mars."
 excerpt: "Design and Orbit Determination of Future Mars PNT + Relay Constellation"
 
 ---

@@ -1,6 +1,7 @@
 ---
 lang: ja
 title: '冬／春学期振り返り（講義編）'
+description: "Stanford大学航空宇宙Ph.D.一年目の冬学期と春学期に履修した講義の振り返りです。"
 date: 2022-06-26
 date_str: "Jun 26, 2022"
 permalink: /posts/2022/06/spring_class/

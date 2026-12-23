@@ -1,5 +1,6 @@
 ---
 title: "Vision Based Distributed Angles-only Navigation in Satellite Swarms (ARTMS)" 
+description: "Autonomous navigation and timekeeping for satellite swarms in lunar orbit, using only angle measurements from onboard cameras."
 excerpt: "Vision Based Distributed Angles-only Navigation in Satellite Swarms (ARTMS)" 
 ---
 **With** Justin Kruger, Prof. D'Amico (Stanford University) <br>

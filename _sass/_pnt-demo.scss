@@ -199,3 +199,55 @@
     }
   }
 }
+
+/* Homepage: link to the primer, and collapsed sections */
+a.home-feature {
+  display: block;
+  margin: 1.5em 0;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none !important;
+
+  &:hover {
+    border-color: $link-color;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-feature__text {
+    display: block;
+    padding: 1em;
+
+    strong {
+      display: block;
+      margin-bottom: 0.25em;
+      color: $link-color;
+    }
+  }
+
+  @include breakpoint($medium) {
+    display: flex;
+    align-items: center;
+
+    img {
+      flex: none;
+      width: 45%;
+    }
+  }
+}
+
+.home-more {
+  margin: 1em 0;
+
+  summary {
+    color: $link-color;
+    cursor: pointer;
+  }
+}
