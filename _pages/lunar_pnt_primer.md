@@ -67,11 +67,9 @@ $$e^2 + \frac{5}{3}\cos^2 i = 1,$$
 
 the disturbances balance out and the orbit keeps its shape for a long time.
 
-<div style="text-align: center;">
-<img src = "/images/lupnt/frozen_orbit.svg" alt="Perilune altitude over 200 days. The frozen orbit stays between about 2000 and 2700 km, while the orbit at 75 degrees inclination reaches the surface after 62 days." style="width:100%; max-width:760px;">
-<br><i>Two orbits with the same starting size and shape, simulated with <a href="/research/lupnt/">LuPNT</a>.</i>
-</div>
-<br>
+<div class="pnt-demo" data-demo="frozen" data-src="/assets/data/frozen_orbit.json" role="group" aria-label="Animation of a frozen and a non-frozen lunar orbit over 200 days">Loading the interactive figure. It needs JavaScript.</div>
+
+*Two orbits with the same starting size and shape, simulated with [LuPNT](/research/lupnt/). The plane of the frozen orbit turns slowly, but its shape barely changes.*
 
 ELFOs have another advantage. Satellites move slowly near the high point of an elliptical orbit, so a satellite whose high point is over the south spends most of its time in view of the South Pole, where many missions are headed.
 
@@ -116,10 +114,9 @@ Before satellites can guide users, someone has to know where the satellites are.
 
 These satellites point their antennas at the Earth. Some of the main beam passes the edge of the Earth, and weaker **sidelobe** signals spread wider. Sensitive receivers can track both at the Moon. In 2025, the LuGRE experiment did this in lunar orbit and on the surface for the first time.
 
-<div style="text-align: center;">
-<img src = "https://dl.dropboxusercontent.com/s/3983cccoobov71ttnilqu/sidelobe.png?rlkey=mujdzj9f1ggnxeigpbubh5499&st=vnba9f4o&dl=0" alt="GNSS satellites around the Earth transmit main-lobe and sidelobe signals that reach lunar satellites" style="width:100%; max-width:640px;">
-</div>
-<br>
+<div class="pnt-demo" data-demo="orbit" data-src="/assets/data/orbit_determination.json" role="group" aria-label="Animation of GPS and Galileo signals reaching a lunar satellite, and its position estimate converging">Loading the interactive figure. It needs JavaScript.</div>
+
+*A 13-hour LuPNT simulation of one ELFO satellite, using pseudorange and carrier-phase measurements. The Earth-Moon distance is shortened, so the straight signal paths look curved. The Moon and the satellite's orbit are enlarged two times. Earth map: [NASA Blue Marble](https://visibleearth.nasa.gov/collection/1484/blue-marble).*
 
 It is harder than using GPS on Earth:
 - The signals are very weak, so the measurements are noisy.
@@ -137,6 +134,18 @@ Users need each satellite's position at the moment it transmitted, but the satel
 - The **ephemeris** is precise and valid for hours. It is used to compute position.
 - The **almanac** is coarse and valid for weeks. It tells the receiver which satellites to look for.
 
+<div class="pnt-demo" data-demo="ephemeris" data-src="/assets/data/ephemeris.json" role="group" aria-label="Animation comparing ephemeris and almanac errors along a lunar orbit">Loading the interactive figure. It needs JavaScript.</div>
+
+| In this LuPNT example | Ephemeris | Almanac |
+|---|---|---|
+| Valid for | 6 hours | 15 days |
+| Position error | About 1 m or less | Typically 8 km, up to 41 km |
+| Pointing error from the South Pole | Negligible | Below 0.3° |
+| Size (orbit part only) | About 760 bits | About 360 bits |
+{: style="display: table; width: 100%; white-space: normal;"}
+
+The ephemeris describes the orbit very precisely, but only for its own time window. Soon after it expires, its error grows quickly. The almanac is never precise, but it stays useful for weeks.
+
 GPS messages are designed for nearly circular orbits, so they do not fit ELFOs well. For the ephemeris, only about 900 bits are available. Describing the main motion with orbital elements, and the rest with Chebyshev polynomials and Fourier terms, fits a 6-hour arc within this limit with an error below one meter.
 
 Read more: [Almanac and Ephemeris Design for Lunar Satellites](/research/ephemeris/)
@@ -145,6 +154,10 @@ Read more: [Almanac and Ephemeris Design for Lunar Satellites](/research/ephemer
 A satellite clock can suddenly jump, and every user relying on it would then get a wrong position without any warning. On Earth, ground stations watch for this. The Moon has few or none.
 
 One solution is to let the satellites check each other. If they measure the distances between themselves, a faulty clock makes those distances inconsistent with any possible arrangement of the satellites. With enough links, the faulty satellite can be identified without a ground station.
+
+<div class="pnt-demo" data-demo="rigidity" role="group" aria-label="Animation of clock fault detection with inter-satellite links">Loading the interactive figure. It needs JavaScript.</div>
+
+*Six satellites in ELFOs, with 1 m of range noise. The range errors in red are exaggerated. The test is the one from my [paper](https://navi.ion.org/content/73/1/navi.764), and it runs in your browser. Values above the limit mean that the distances do not fit together.*
 
 Read more: [Clock Jump Detection using Inter-Satellite Ranging](/research/rigid_fault/)
 
@@ -173,7 +186,7 @@ Read more: [Clock Jump Detection using Inter-Satellite Ranging](/research/rigid_
 
 ## Where to Go Next
 - **Go deeper:** my [dissertation](https://purl.stanford.edu/wx922dp2089) covers all of these topics with full derivations and references. Chapter 2 is a good starting point for frames, time, and orbits.
-- **Try it yourself:** the [LuPNT examples](/research/lupnt/) reproduce the plots on this page.
+- **Try it yourself:** the [LuPNT examples](/research/lupnt/) show how to simulate orbits, lunar time, and constellations yourself.
 - **Read the papers:** see my [publications](/publications/).
 
 *The views on this page are my own and do not necessarily reflect those of Intuitive Machines. The content is based on publicly available sources. Where it differs from official standards, the standards take precedence.*

@@ -5,7 +5,7 @@ excerpt: "Relating lunar, terrestrial, and barycentric time, and designing the m
 **With** Jason Leonard (KinetX), David Gaylor, Shaun Stewart (Intuitive Machines) <br>
 
 <div style="text-align: center;">
-<img src = "/images/lunar_time/header.svg" alt="Altus satellites broadcast the AFS signal to clocks on the lunar surface, with time transfer links to Earth" style="width:100%; max-width:720px;">
+<img src = "/images/lunar_time/header.svg" alt="LunaNet satellites broadcast the AFS signal to clocks on the lunar surface, with time transfer links to Earth" style="width:100%; max-width:720px;">
 </div>
 <br>
 

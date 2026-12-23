@@ -112,8 +112,45 @@
     background: #05070d;
   }
 
+  &__canvas--panel {
+    height: 330px;
+    margin: 0.4em 0 0.75em;
+  }
+
+  &__canvas--wide {
+    height: 400px;
+    margin: 0.4em 0 0.75em;
+  }
+
   &__chart {
+    display: block;
+    width: 100%;
     height: 200px;
+    touch-action: pan-y;
+  }
+
+  &__chart--tall {
+    height: 330px;
+    margin-top: 0.4em;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.2em;
+    margin-bottom: 0.3em;
+  }
+
+  &__key {
+    display: inline-block;
+    width: 1.4em;
+    margin-right: 0.4em;
+    border-top: 3px solid;
+    vertical-align: middle;
+
+    &--dash {
+      border-top-style: dashed;
+    }
   }
 
   .pnt-demo__caption {
@@ -135,6 +172,18 @@
 
     &__canvas {
       height: 380px;
+    }
+
+    &__canvas--panel {
+      height: 290px;
+    }
+
+    &__canvas--wide {
+      height: 300px;
+    }
+
+    &__chart--tall {
+      height: 210px;
     }
   }
 }

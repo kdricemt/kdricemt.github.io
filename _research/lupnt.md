@@ -75,9 +75,7 @@ perilune = elements[:, 0] * (1 - elements[:, 1]) - pnt.R_MOON
 print(f"Perilune altitude: {perilune[0]/1e3:.0f} km -> {perilune[-1]/1e3:.0f} km")
 ```
 
-<div style="text-align: center;">
-<img src = "/images/lupnt/frozen_orbit.svg" alt="Perilune altitude over 200 days. The frozen orbit stays between about 2000 and 2700 km, while the orbit at 75 degrees inclination reaches the surface after 62 days." style="width:100%; max-width:760px;">
-</div>
+<div class="pnt-demo" data-demo="frozen" data-src="/assets/data/frozen_orbit.json" role="group" aria-label="Animation of a frozen and a non-frozen lunar orbit over 200 days">Loading the interactive figure. It needs JavaScript.</div>
 
 Both orbits start with the same size and shape. The frozen one keeps its perilune (lowest point) between about 2,000 and 2,700 km. The other one hits the Moon after about two months.
 
