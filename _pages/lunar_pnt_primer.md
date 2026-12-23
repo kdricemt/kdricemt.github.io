@@ -32,7 +32,7 @@ A distance to one satellite places you on a sphere around it. Each additional sa
 
 There are four unknowns: three for position and one for the receiver's clock error. The receiver therefore needs **at least four satellites**. Two things set the accuracy:
 
-- **How good each measurement is.** This includes the satellite's own orbit and clock errors, called the signal-in-space error. One nanosecond of clock error is about 30 cm of range error.
+- **How good each measurement is.** This includes the signal-in-space error (SISE): the difference between a satellite's true orbit and clock and the estimates it broadcasts. A clock offset does no harm if it is known and corrected. What matters is the estimation error: one nanosecond of it adds about 30 cm of range error.
 - **How the satellites are spread across the sky.** This is measured by the dilution of precision (DOP). A lower DOP is better.
 
 To make this work, a navigation system has to solve four problems, which are the topics of my dissertation: where to put the satellites, how to know their orbits and clocks, how to broadcast that information, and how to detect faults.
@@ -78,7 +78,15 @@ Other orbits also have a role. **Halo orbits** around the Earth-Moon L2 point ca
 ## Constellations: From the South Pole to the Whole Moon
 A constellation is judged on how often users see enough satellites, and on the geometry (DOP) those satellites provide. It will likely be built in stages: first the South Pole, then the whole Moon.
 
-Elliptical orbits that favor the south serve the South Pole best, while circular orbits spread the service over the whole Moon. This [3D animation](/research/lupnt/#example-3-comparing-lunar-constellations) compares the two. There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
+The animation below compares two constellations of 16 satellites with the same 24-hour period. One uses ELFOs that favor the south, and the other uses circular orbits. It plots the geometric DOP (GDOP), which covers both position and time, for a user at the South Pole and one at the equator. Lower is better.
+
+<div class="pnt-demo" data-demo="constellation" data-src="/assets/data/constellations.json" role="group" aria-label="Animation of two lunar constellations and their GDOP at the South Pole and the equator">Loading the interactive plot. It needs JavaScript.</div>
+
+*Simulated with [LuPNT](/research/lupnt/#example-3-comparing-lunar-constellations), using simplified two-body orbits and a 5° elevation mask. Moon map: LOLA topography from [NASA's CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/).*
+
+The ELFOs serve the South Pole best, with 13 or 14 satellites always in view. The circular orbits spread the service more evenly and do better at the equator.
+
+There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
 
 Read more: [LunaNet Constellation Design with Staged Development](/research/constellation/)
 
@@ -151,15 +159,36 @@ GPS messages are designed for nearly circular orbits, so they do not fit ELFOs w
 Read more: [Almanac and Ephemeris Design for Lunar Satellites](/research/ephemeris/)
 
 ## Integrity: Knowing When Not to Trust It
-A satellite clock can suddenly jump, and every user relying on it would then get a wrong position without any warning. On Earth, ground stations watch for this. The Moon has few or none.
+Accuracy describes how well a system works on a normal day. **Integrity** is about the bad days: can the system warn users, quickly enough, when it should not be trusted? This matters most when lives depend on it, such as during a crewed landing.
 
-One solution is to let the satellites check each other. If they measure the distances between themselves, a faulty clock makes those distances inconsistent with any possible arrangement of the satellites. With enough links, the faulty satellite can be identified without a ground station.
+Many things can go wrong. A satellite clock can jump, or a broadcast orbit can be wrong. There are three main ways to catch such faults:
+
+| Who checks | How it works | Challenge at the Moon |
+|---|---|---|
+| **Monitoring stations** | Receivers at known locations compare the signals with what they expect | Few or no stations on the surface at first, and alerts take time to reach users |
+| **The user's receiver** (RAIM) | Extra satellites in view are used to check that all measurements agree | Needs at least five satellites in view to detect a fault, and six to identify the faulty satellite |
+| **The satellites themselves** (SAIM) | Satellites compare several onboard clocks, or measure distances to each other and compare them with the predicted orbits | Needs extra clocks or inter-satellite links, and orbit predictions are less accurate than for GPS |
+{: style="display: table; width: 100%; white-space: normal;"}
+
+These methods complement each other, and the best mix for the Moon is still an open question. It will likely change as satellites and surface stations are added.
+
+### A Research Idea: Finding Faults from Shape Alone
+Part of my Ph.D. asked a more theoretical question about the third approach: can satellites find a faulty clock using *only* the distances between them, without knowing their orbits?
+
+The answer comes from geometry. With enough links, the distances lock the constellation into one rigid shape. A clock jump makes all distances to that satellite wrong, so no shape fits them anymore. Leaving out one satellite at a time then reveals the faulty one.
 
 <div class="pnt-demo" data-demo="rigidity" role="group" aria-label="Animation of clock fault detection with inter-satellite links">Loading the interactive figure. It needs JavaScript.</div>
 
-*Six satellites in ELFOs, with 1 m of range noise. The range errors in red are exaggerated. The test is the one from my [paper](https://navi.ion.org/content/73/1/navi.764), and it runs in your browser. Values above the limit mean that the distances do not fit together.*
+*An idealized example: six satellites in ELFOs, all linked to each other, with 1 m of range noise. The range errors in red are exaggerated. The test runs in your browser. Values above the limit mean that the distances do not fit together.*
 
-Read more: [Clock Jump Detection using Inter-Satellite Ranging](/research/rigid_fault/)
+This shows what is possible in principle, but it is not necessarily the best choice for a real lunar system:
+
+- It needs many links between satellites, while early constellations will have few satellites and few links. Missing links can be filled in with predicted orbits, but then orbit errors matter again.
+- When all links of the faulty satellite are affected, a conventional statistical test called data snooping detected faults better in our simulations.
+
+Its value is mainly in explaining *when* a fault can be detected from distances at all, and in offering a check that does not depend on orbit predictions.
+
+Read more: [Clock Fault Detection using Inter-Satellite Ranges](/research/rigid_fault/) and the [paper](https://navi.ion.org/content/73/1/navi.764)
 
 ## Open Questions
 - Which Moon-fixed frame and which definition of lunar time will become the standard?
@@ -180,7 +209,7 @@ Read more: [Clock Jump Detection using Inter-Satellite Ranging](/research/rigid_
 | ODTS | Orbit determination and time synchronization |
 | PA / ME | Principal Axis and Mean Earth, the two Moon-fixed frames |
 | Perilune / apolune | The lowest and highest points of a lunar orbit |
-| SISE | Signal-in-space error, caused by satellite orbit and clock errors |
+| SISE | Signal-in-space error, the error in the broadcast estimates of a satellite's orbit and clock |
 | TT / TL | Terrestrial Time and Lunar Time |
 {: style="display: table; width: 100%; white-space: normal;"}
 
