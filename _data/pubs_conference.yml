@@ -1,3 +1,61 @@
+- id: '[C26]'
+  idnum: 26
+  author: <strong>Iiyama, K.</strong>, Leonard, J., Gaylor, D., Stewart, S.
+  title: Design of the LRT-to-UTC Offset in the LunaNet Augmented Forward Signal Time-Conversion
+    Message (MSG-G30)
+  journal: Precise Time and Time Interval Systems and Applications Meeting (ION PTTI
+    2027)
+  year: '2027'
+  year_num: 2027
+  pdf: ''
+  url: https://www.ion.org/ptti/abstracts.cfm?paperID=17406
+  slides: ''
+  video: ''
+  code: ''
+  abstract: Users of the Lunar Augmented Navigation Service (LANS) compute their position
+    and time from LunaNet signals, with LunaNet Reference Time (LRT) as the common
+    time reference across providers. Users who require synchronizing operations with
+    Earth also need the offset between LRT and UTC (LRUT). The Augmented Forward Signal
+    (AFS) broadcasts this offset in message MSG-G30. This paper presents a systematic
+    trade study for the design of the LRUT portion of MSG-G30. The proposed design
+    splits the LRT-to-UTC offset into a continuous part, TAI − LRT, and a discontinuous
+    part, TAI − UTC. The continuous part is obtained by numerically integrating the
+    relativistic transformations among lunar, barycentric and geocentric time scales,
+    which is too computationally expensive to perform onboard a user receiver. We
+    approximate it with short-arc polynomials in LRT, which keeps the message compact
+    and the user computation light and free of iteration. The discontinuous part is
+    an integer number of leap seconds that no polynomial can absorb, so it is broadcast
+    separately. First, we characterize the offset by integrating the relativistic
+    time equations with the DE440 ephemeris. TAI − LRT is dominated by a secular drift
+    of about −56 microseconds/day. Once that drift is removed, the amplitude of the
+    remaining periodic variation is about a hundred microseconds and is driven by
+    the synodic month rather than the annual terms. As a result, the receiver can
+    hold a fixed nominal offset and drift, and only the small periodic remainder needs
+    to be broadcast. Second, we analyze the trade space for fitting TAI − LRT as a
+    polynomial in LRT under requirements on accuracy, message size, and validity period.
+    The design parameters are the polynomial order, the fit constraint at arc boundaries
+    (free least-squares, anchored, or Hermite), the choice of which parameters are
+    hard-coded in the receiver and which are broadcast, and the split of the error
+    budget between fitting and quantization. We show how each parameter drives the
+    validity period and message size at a fixed accuracy, mapping the full MSG-G30
+    trade space. Third, we propose a compact leap-second message for computing TAI
+    − UTC. It supports both positive and negative leap seconds while keeping the message
+    small. We also quantify how many bits would be saved by moving the leap-second
+    information to a separate, paged subframe. Finally, we validate the framework
+    by fitting, quantizing, and verifying every LRUT arc from 2026 to 2041, more than
+    40,000 arcs at a 3-hour validity period. An anchored quadratic with a broadcast
+    validity period gives sub-nanosecond accuracy at multi-hour validity periods within
+    the allocated message size. Overall, the framework lets lunar service providers
+    design and fit LRUT messages flexibly under different accuracy, message-size,
+    and validity-period requirements.
+  award: ''
+  bibtex: " @article{iiyama2027lrut,\n  title = {Design of the LRT-to-UTC Offset in\
+    \ the LunaNet Augmented Forward Signal Time-Conversion Message (MSG-G30)},\n \
+    \ pages = {},\n  year = {2027},\n  month = {January},\n  journal = {Precise Time\
+    \ and Time Interval Systems and Applications Meeting (ION PTTI 2027)},\n  url\
+    \ = {https://www.ion.org/ptti/abstracts.cfm?paperID=17406},\n  author = {Iiyama,\
+    \ Keidai and Leonard, Jason and Gaylor, David and Stewart, Shaun},\n}"
+  review: (To be presented)
 - id: '[C25]'
   idnum: 25
   author: Kura, M., <strong>Iiyama, K.</strong>, Gao, G.
