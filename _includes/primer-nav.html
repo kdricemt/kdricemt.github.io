@@ -1,0 +1,5 @@
+{% assign primer = "/lunar-pnt-primer/|Overview,/lunar-pnt-primer/introduction/|1. Introduction,/lunar-pnt-primer/components/|2. Lunar PNT Components,/lunar-pnt-primer/implementation/|3. Implementation" | split: "," %}
+<nav class="primer-nav" aria-label="{% if include.end %}Continue the primer{% else %}Parts of the primer{% endif %}">
+{% for item in primer %}{% assign p = item | split: "|" %}{% if p[0] == page.url %}<span class="primer-nav__item" aria-current="page">{{ p[1] }}</span>{% else %}<a class="primer-nav__item" href="{{ p[0] }}">{{ p[1] }}</a>{% endif %}
+{% endfor %}<a class="primer-nav__item" href="/lunar-pnt-primer/#glossary">Glossary</a>
+</nav>
