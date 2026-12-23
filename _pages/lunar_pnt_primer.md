@@ -66,4 +66,5 @@ It is based on my [Ph.D. dissertation](https://purl.stanford.edu/wx922dp2089), m
 | SBAS | Satellite-based augmentation system, such as WAAS or EGNOS |
 | SISE | Signal-in-space error, the error in the broadcast estimates of a satellite's orbit and clock |
 | TT / TL | Terrestrial Time and Lunar Time |
+| UTC / UTC(k) | Coordinated Universal Time, and its real-time version kept by laboratory *k* |
 {: style="display: table; width: 100%; white-space: normal;"}
