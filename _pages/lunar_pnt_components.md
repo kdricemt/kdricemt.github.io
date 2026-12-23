@@ -16,7 +16,7 @@ toc_sticky: true
 
 A lunar navigation system is built from several pieces that depend on each other. This part introduces them one by one: where the satellites go, how positions and time are defined, how the satellites know their own orbits, what they broadcast, and how users can trust it.
 
-## Orbits: Staying Above the Moon
+## 2.1 Orbits: Staying Above the Moon {#orbits-staying-above-the-moon}
 Low lunar orbits are disturbed by the Moon's lumpy gravity field. Above roughly 2,000 km altitude, Earth's gravity becomes the main disturbance. It slowly stretches many orbits until they hit the surface.
 
 **Elliptical Lunar Frozen Orbits (ELFOs)** avoid this. With the argument of periapsis at 90° or 270°, and eccentricity $$e$$ and inclination $$i$$ (measured from the plane of the Earth's apparent orbit around the Moon) satisfying
@@ -33,7 +33,7 @@ ELFOs have another advantage. Satellites move slowly near the high point of an e
 
 Other orbits also have a role. **Halo orbits** around the Earth-Moon L2 point can see both the Earth and the far side, and China has used one to relay signals from its far-side landers.
 
-## Constellations: From the South Pole to the Whole Moon
+## 2.2 Constellations: From the South Pole to the Whole Moon {#constellations-from-the-south-pole-to-the-whole-moon}
 A constellation is judged on how often users see enough satellites, and on the geometry (DOP) those satellites provide. It will likely be built in stages: first the South Pole, then the whole Moon.
 
 The animation below compares two constellations of 16 satellites with the same 24-hour period. One uses ELFOs that favor the south, and the other uses circular orbits. It plots the geometric DOP (GDOP), which covers both position and time, for a user at the South Pole and one at the equator. Lower is better.
@@ -48,7 +48,7 @@ There is no single best design. Higher orbits improve coverage and take less fue
 
 Read more: [LunaNet Constellation Design with Staged Development](/research/constellation/)
 
-## Reference Frames: Where Is "Here" on the Moon?
+## 2.3 Reference Frames: Where Is "Here" on the Moon? {#reference-frames-where-is-here-on-the-moon}
 Coordinates only mean something within a reference frame. Lunar navigation uses two kinds.
 
 **Inertial frames** do not rotate with respect to distant stars. They are used to compute orbits. There is one centered on the solar system's center of mass (BCRS), one on the Earth (GCRS), and one on the Moon (LCRS). The International Astronomical Union adopted the lunar one in 2024.
@@ -74,7 +74,7 @@ A receiver on the surface has to apply this rotation to combine satellite orbits
 
 The ME frame turns together with the PA frame, but the two differ by a small fixed rotation, which moves a point on the surface by about 860 m. Mixing them up is an easy way to miss a landing site. Which one should become the international standard is still being debated.
 
-## Time: Clocks Tick Faster on the Moon
+## 2.4 Time: Clocks Tick Faster on the Moon {#time-clocks-tick-faster-on-the-moon}
 According to general relativity, clocks tick faster in weaker gravity. Lunar time gains about **56 microseconds per day** on Earth time. At the speed of light, that corresponds to about 17 km, so a lunar navigation system needs its own time scale and an accurate link to time on Earth.
 
 <div style="text-align: center;">
@@ -82,7 +82,7 @@ According to general relativity, clocks tick faster in weaker gravity. Lunar tim
 </div>
 <br>
 
-### How UTC Is Realized on Earth
+### 2.4.1 How UTC Is Realized on Earth {#how-utc-is-realized-on-earth}
 **Coordinated Universal Time (UTC)** is not the reading of one master clock. It is computed as follows:
 
 1. **Many clocks run in parallel.** About 80 laboratories around the world operate roughly 450 atomic clocks.
@@ -93,7 +93,7 @@ This takes time, so UTC is only known afterwards. For real-time use, each labora
 
 GPS connects to this system through UTC(USNO). The satellites broadcast the offset between GPS Time and UTC(USNO), so any receiver can obtain UTC.
 
-### Why the Moon Needs a Different Strategy
+### 2.4.2 Why the Moon Needs a Different Strategy {#why-the-moon-needs-a-different-strategy}
 We cannot simply add a "UTC(Moon)" to this list:
 
 | | Earth | Moon |
@@ -109,7 +109,7 @@ For a laboratory on Earth, this correction is only about one part in $$10^{13}$$
 
 Steering lunar clocks to UTC would be possible in principle, but precise measurements between lunar clocks would then need this large and varying correction. It is more practical to define a time scale within the Moon's own reference system, and to relate it to UTC through a known transformation. With so few clocks, realizing it may also have to rely on the navigation satellites themselves, and on regular comparisons with clocks on Earth.
 
-### Open Question: Tracing Lunar Time to UTC
+### 2.4.3 Open Question: Tracing Lunar Time to UTC {#open-question-tracing-lunar-time-to-utc}
 A time scale is **traceable** to UTC if its offset from UTC is known through an unbroken chain of comparisons, each with a stated uncertainty. For the Moon, the chain could look like this:
 
 **Lunar clock → link to Earth → ground station clock → UTC(k) → UTC**
@@ -124,7 +124,7 @@ In October 2026, an [international resolution](https://www.bipm.org/en/cgpm-2026
 
 Read more: [Lunar Time Scales](/research/lunar_time/)
 
-## Orbit Determination: Using GPS at the Moon
+## 2.5 Orbit Determination: Using GPS at the Moon {#orbit-determination-using-gps-at-the-moon}
 Before satellites can guide users, someone has to know where the satellites are. Tracking them from Earth works, but antenna time is limited. An attractive alternative is to listen to GPS and Galileo from lunar orbit.
 
 These satellites point their antennas at the Earth. Some of the main beam passes the edge of the Earth, and weaker **sidelobe** signals spread wider. Sensitive receivers can track both at the Moon. In 2025, the LuGRE experiment did this in lunar orbit and on the surface for the first time.
@@ -139,7 +139,7 @@ It is harder than using GPS on Earth:
 - Signals that graze the Earth are delayed by the ionosphere and plasmasphere, by more than 100 m in bad cases.
 - Relativity affects the clocks and must be modeled.
 
-### The Plasmasphere: A Cloud of Electrons Around the Earth
+### 2.5.1 The Plasmasphere: A Cloud of Electrons Around the Earth {#the-plasmasphere-a-cloud-of-electrons-around-the-earth}
 The ionosphere is only the dense, lowest layer. Above it, the **plasmasphere** extends for several Earth radii. Its free electrons slow down the ranging code, so the measured distance comes out too long. A user on the ground looks up at a satellite and sees mostly the ionosphere. A receiver at the Moon gets signals that passed by the Earth, so they can cross both layers.
 
 <div class="pnt-demo" data-demo="plasma" data-src="/assets/data/plasmasphere.json" role="group" aria-label="Animation of the electron density around the Earth as geomagnetic activity rises, and the delay it adds to GPS signals">Loading the interactive figure. It needs JavaScript.</div>
@@ -152,12 +152,12 @@ The ionosphere is only the dense, lowest layer. Above it, the **plasmasphere** e
 
 Read more: [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers](https://navi.ion.org/content/73/1/navi.785)
 
-### How Accurate Can It Get?
+### 2.5.2 How Accurate Can It Get? {#how-accurate-can-it-get}
 Combining these signals with precise carrier-phase measurements and an accurate force model overcomes much of this. In the simulations in my dissertation, the orbit and clock contribution to the position error was 4.5 m in real time and below 3 m after smoothing (RMS).
 
 Read more: [Lunar PNT using GNSS Sidelobe Signals](/research/sidelobe/)
 
-## Navigation Messages: Broadcasting the Orbit
+## 2.6 Navigation Messages: Broadcasting the Orbit {#navigation-messages-broadcasting-the-orbit}
 Users need each satellite's position at the moment it transmitted, but the satellite can send only a small amount of data. Two kinds of messages do this job:
 
 - The **ephemeris** is precise and valid for hours. It is used to compute position.
@@ -179,7 +179,7 @@ GPS messages are designed for nearly circular orbits, so they do not fit ELFOs w
 
 Read more: [Almanac and Ephemeris Design for Lunar Satellites](/research/ephemeris/)
 
-## Integrity: Knowing When Not to Trust It
+## 2.7 Integrity: Knowing When Not to Trust It {#integrity-knowing-when-not-to-trust-it}
 Accuracy describes how well a system works on a normal day. **Integrity** is about the bad days: can the system warn users, quickly enough, when it should not be trusted? This matters most when lives depend on it, such as during a crewed landing.
 
 Many things can go wrong. A satellite clock can jump, or a broadcast orbit can be wrong. There are three main ways to catch such faults:
@@ -193,7 +193,7 @@ Many things can go wrong. A satellite clock can jump, or a broadcast orbit can b
 
 These methods complement each other, and the best mix for the Moon is still an open question. It will likely change as satellites and surface stations are added.
 
-### A Research Idea: Finding Faults from Shape Alone
+### 2.7.1 A Research Idea: Finding Faults from Shape Alone {#a-research-idea-finding-faults-from-shape-alone}
 Part of my Ph.D. asked a more theoretical question about the third approach: can satellites find a faulty clock using *only* the distances between them, without knowing their orbits?
 
 The answer comes from geometry. With enough links, the distances lock the constellation into one rigid shape. A clock jump makes all distances to that satellite wrong, so no shape fits them anymore. Leaving out one satellite at a time then reveals the faulty one.

@@ -16,7 +16,7 @@ toc_sticky: true
 
 This part looks at how lunar navigation is being built today, and collects research and resources for readers who want to go further.
 
-## LunaNet and LANS
+## 3.1 LunaNet and LANS {#lunanet-and-lans}
 **[LunaNet](https://www.nasa.gov/humans-in-space/lunanet-empowering-artemis-with-communications-and-navigation-interoperability/)** is a framework of common standards for lunar communication and navigation, developed by NASA, ESA, and JAXA. The standards are published in the [LunaNet Interoperability Specification](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/). Its navigation part is the **Lunar Augmented Navigation Service (LANS)**, the "Lunar GPS". Several systems contribute satellites that work together, and each agency has chosen a company to build the first ones:
 
 | System | Agency | First provider |
@@ -30,12 +30,12 @@ This part looks at how lunar navigation is being built today, and collects resea
 
 All of them broadcast the same signal, the **Augmented Forward Signal (AFS)**, in S-band at 2492.028 MHz. A receiver can then combine satellites from different providers, just as a phone combines GPS and Galileo.
 
-## LuPNT: The Simulator Behind the Figures
+## 3.2 LuPNT: The Simulator Behind the Figures {#lupnt-the-simulator-behind-the-figures}
 Most of the simulations in this primer were made with [LuPNT](/research/lupnt/), an open-source C++/Python library for lunar PNT research that I helped develop at the [Stanford NAV Lab](https://navlab.stanford.edu/). It covers orbits, reference frames, time scales, GNSS signals at the Moon, and orbit determination. The code is [on GitHub](https://github.com/Stanford-NavLab/LuPNT).
 
 I have not been actively maintaining the repository since I left Stanford. For its latest status, please contact the members of the [NAV Lab](https://navlab.stanford.edu/).
 
-## Research Around the World
+## 3.3 Research Around the World {#research-around-the-world}
 Lunar navigation is an international effort. These papers from different countries are good entry points to each topic:
 
 | Topic | Paper | Where |
@@ -53,7 +53,7 @@ Lunar navigation is an international effort. These papers from different countri
 | Orbits and clocks from GNSS sidelobes | [Iiyama (Ph.D. dissertation)](https://purl.stanford.edu/wx922dp2089): the basis of this primer | United States (Stanford) |
 {: style="display: table; width: 100%; white-space: normal;"}
 
-### Slides From the 2026 Cislunar PNT Workshop
+### 3.3.1 Slides From the 2026 Cislunar PNT Workshop {#slides-from-the-2026-cislunar-pnt-workshop}
 These are from the [workshop held in Vienna in February 2026](https://ioag.org/meetings/cislunar2026/), where all presentations are available. The next workshop is planned for February 2027.
 
 | Topic | Slides | From |
@@ -76,9 +76,9 @@ These are from the [workshop held in Vienna in February 2026](https://ioag.org/m
 
 This is a small selection, not a complete survey. The references in these papers and slides lead to many more.
 
-## Resources
+## 3.4 Resources {#resources}
 
-### Conferences and Workshops
+### 3.4.1 Conferences and Workshops {#conferences-and-workshops}
 
 | Event | When | Why it is relevant |
 |---|---|---|
@@ -92,19 +92,19 @@ This is a small selection, not a complete survey. The references in these papers
 | [International Astronautical Congress](https://www.iafastro.org/events/iac/) | Every fall, in a different country | All areas of space, with many agencies and companies |
 {: style="display: table; width: 100%; white-space: normal;"}
 
-### Journals
+### 3.4.2 Journals {#journals}
 - [NAVIGATION](https://navi.ion.org/), the journal of the Institute of Navigation, which is free to read
 - [Journal of Guidance, Control, and Dynamics](https://arc.aiaa.org/journal/jgcd)
 - [IEEE Transactions on Aerospace and Electronic Systems](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7)
 - [GPS Solutions](https://link.springer.com/journal/10291)
 
-### Standards
+### 3.4.3 Standards {#standards}
 - [LunaNet Interoperability Specification](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/): how lunar systems communicate and broadcast navigation signals
 - [ICG working groups](https://www.unoosa.org/oosa/en/ourwork/icg/working-groups.html): the United Nations committee where navigation system providers coordinate, including on lunar PNT
 - [IAU resolutions](https://www.iau.org/Iau/Iau/Publications/List-of-Resolutions.aspx): the formal definitions of reference systems and time scales, including the lunar ones adopted in 2024
 - [CGPM Resolution 6 (2026)](https://www.bipm.org/en/cgpm-2026/resolution-6): the international position on lunar time. It leaves open whether the final time scale will be scaled to match clocks on the surface
 
-### Data, Software, and References
+### 3.4.4 Data, Software, and References {#data-software-and-references}
 - [Navipedia](https://gssc.esa.int/navipedia/index.php/Main_Page): ESA's encyclopedia of satellite navigation
 - [LuGRE data set](https://doi.org/10.5281/zenodo.16411686) and the [paper](https://navi.ion.org/content/73/1/navi.756) with its first results
 - [Lunar Orbital Data Explorer](https://ode.rsl.wustl.edu/moon/): lunar maps and terrain models

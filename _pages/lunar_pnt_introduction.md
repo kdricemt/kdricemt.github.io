@@ -16,12 +16,12 @@ toc_sticky: true
 
 This first part explains why the Moon needs its own navigation system, how GPS works on Earth, and what is different at the Moon.
 
-## Why the Moon Needs a Dedicated Navigation System
+## 1.1 Why the Moon Needs a Dedicated Navigation System {#why-the-moon-needs-a-dedicated-navigation-system}
 More than 50 years after Apollo, space agencies and companies are returning to the Moon, this time to stay. Precise landing, long rover drives, construction, and rescue all depend on Positioning, Navigation, and Timing (PNT).
 
 Today, most lunar missions are tracked one by one with large antennas on Earth. This does not scale to dozens of users, and it does not work on the far side, where the Earth is never in view. A shared navigation service would let every user compute its own position, as we do with GPS.
 
-## How Satellite Navigation Works
+## 1.2 How Satellite Navigation Works {#how-satellite-navigation-works}
 Each navigation satellite broadcasts a signal that says when it was sent and where the satellite was. The receiver measures the travel time and multiplies it by the speed of light to get a distance, called the **pseudorange**:
 
 $$\rho = \|\mathbf{r}_{sat} - \mathbf{r}_{user}\| + c\,(\delta t_{user} - \delta t_{sat}) + \text{errors}$$
@@ -41,7 +41,7 @@ To make this work, a navigation system has to solve four problems, which are the
 
 GPS has solved all four for users on Earth. The next four steps follow its signal from the ground stations to your phone.
 
-### GPS Step 1: Finding the Orbits and Clocks
+### 1.2.1 GPS Step 1: Finding the Orbits and Clocks {#gps-step-1-finding-the-orbits-and-clocks}
 A GPS satellite does not know its own orbit precisely. The ground does this work, in a process called **orbit determination and time synchronization (ODTS)**. The [GPS control segment](https://www.gps.gov/control-segment) has 16 monitoring stations around the world, a master control station with a backup, and 11 antennas for sending commands and data. They work in a loop:
 
 1. **Measure.** The monitoring stations track every satellite in view. They measure pseudoranges and carrier phases on two frequencies, which removes most of the ionospheric delay.
@@ -57,7 +57,7 @@ The satellite clocks also need a common reference. **GPS Time** is computed from
 
 Predictions get worse with time, mostly because clocks drift randomly. Stable atomic clocks and frequent uploads keep the resulting range error small, typically below one meter.
 
-### GPS Step 2: Broadcasting the Signal
+### 1.2.2 GPS Step 2: Broadcasting the Signal {#gps-step-2-broadcasting-the-signal}
 Every satellite transmits continuously towards the Earth. The numbers here are for the oldest civil signal, L1 C/A. Newer signals follow the same idea. The signal has three layers:
 
 | Layer | What it is | What it is for |
@@ -75,7 +75,7 @@ All satellites use the same frequency at the same time. This works because their
 
 The satellite normally switches to a new ephemeris every two hours. [Navigation Messages](/lunar-pnt-primer/components/#navigation-messages-broadcasting-the-orbit) in Part 2 explains what it contains.
 
-### GPS Step 3: Tracking the Signal and Computing the Pseudorange
+### 1.2.3 GPS Step 3: Tracking the Signal and Computing the Pseudorange {#gps-step-3-tracking-the-signal-and-computing-the-pseudorange}
 When the signal reaches the ground, it is far weaker than the receiver's own noise. The receiver finds it by **correlation**: it creates a copy of the satellite's code, shifts it in time, multiplies it with the incoming signal, and adds up the result. When the two line up, the sum shows a sharp peak. This happens in three stages:
 
 1. **Acquisition.** The receiver tries different code shifts and frequencies until it finds a peak. The frequency must be searched because the motion of the satellite causes a Doppler shift of up to about 5 kHz.
@@ -105,7 +105,7 @@ Finally, the receiver:
 
 The carrier can also be used for ranging. Its phase can be measured to a few millimeters, hundreds of times better than the code. However, the receiver cannot tell how many whole wavelengths lie between it and the satellite. High-precision methods solve for this unknown number, or use only the *change* in phase over time.
 
-### GPS Step 4: Detecting Faults
+### 1.2.4 GPS Step 4: Detecting Faults {#gps-step-4-detecting-faults}
 Sometimes a satellite clock jumps, or a bad upload reaches a satellite. If nobody notices, users compute a wrong position without knowing it. GPS and its users have several layers of protection:
 
 - **The satellite** checks itself. When it detects certain problems, it stops sending a usable signal.
@@ -119,7 +119,7 @@ Sometimes a satellite clock jumps, or a bad upload reaches a satellite. If nobod
 
 Notice how much of this depends on the ground: stations with known positions, all around the world, watching every satellite. This is exactly what the Moon does not have yet.
 
-## What Is Different at the Moon
+## 1.3 What Is Different at the Moon {#what-is-different-at-the-moon}
 
 | | GPS at the Earth | Navigation at the Moon |
 |---|---|---|
