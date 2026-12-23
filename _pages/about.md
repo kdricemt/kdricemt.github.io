@@ -9,6 +9,12 @@ header:
   overlay_image: https://dl.dropboxusercontent.com/s/l9wgn17g3ernnqa/longbeach_sunrise.jpg?dl=0
   caption: "Photo by Keidai Iiyama / LongBeach, CA"
 author_profile: true
+# Employment  -----------------------------------------------------
+feature_im:
+  - date: "2026.6 ~"
+    title: 'PNT Research Engineer, <a href="https://www.intuitivemachines.com/">Intuitive Machines</a>'
+    subtitle: "<i> Maryland, USA </i>"
+    excerpt: "Orbit determination and timing algorithms, navigation message design, and time synchronization for the Lunar Data Relay Network satellites"
 # Education  -----------------------------------------------------
 feature_stanford:
   - image_path: https://dl.dropboxusercontent.com/s/ofb0zakwz7k3zto/Stanford2.png?dl=0
@@ -245,6 +251,9 @@ Before and during my Ph.D., I worked with several leading space research groups 
   Worked on constellation design and orbit determination simulations for next-generation Mars navigation and communication relay networks (Paper: [IEEE AeroConf 25](https://ieeexplore.ieee.org/document/11068793)).
 
 </details>
+
+## Employment
+{% include minifeature_row id="feature_im" type="left" %}
 
 ## Education
 {% include minifeature_row id="feature_stanford" type="left" %}
