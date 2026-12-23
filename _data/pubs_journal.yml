@@ -1,3 +1,42 @@
+- id: '[J7]'
+  idnum: 7
+  volume: ''
+  number: ''
+  pages: ''
+  publisher: American Institute of Aeronautics and Astronautics
+  url: https://doi.org/10.2514/1.G010016
+  author: <strong>Iiyama, K.</strong>, Gao, G.
+  title: Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation
+    Satellite Signals
+  journal: Journal of Guidance, Control, and Dynamics
+  year: '2026'
+  year_num: 2026
+  pdf: https://arxiv.org/pdf/2601.16393
+  video: ''
+  code: ''
+  abstract: This paper presents a terrestrial Global Navigation Satellite System (GNSS)–based
+    orbit and clock estimation framework for lunar navigation satellites. To enable
+    high-precision estimation under the low-observability conditions encountered at
+    lunar distances, we develop a stochastic-cloning unit-upper-triangular–diagonal
+    (UD)-factorized filter and delayed-state smoother that provide enhanced numerical
+    stability when processing precise time-differenced carrier phase (TDCP) measurements.
+    A comprehensive dynamics and measurement model is formulated, explicitly accounting
+    for relativistic coupling between orbital and clock states, lunar-time-scale transformations,
+    and signal propagation delays, including ionospheric, plasmaspheric, and Shapiro
+    effects. The proposed approach is evaluated using high-fidelity Monte Carlo simulations
+    incorporating realistic multiconstellation GNSS geometry, broadcast ephemeris
+    errors, lunar satellite dynamics, and ionospheric and plasmaspheric delays computed
+    from empirical electron density models. Simulation results demonstrate that combining
+    ionosphere-free pseudorange and TDCP measurements achieves meter-level orbit accuracy
+    and sub-millimeter-per-second velocity accuracy, satisfying the stringent signal-in-space
+    error requirements of future Lunar Augmented Navigation Services.
+  bibtex: " @article{iiyama2026udutdcp,\n  title = {Numerically Robust Lunar Orbit\
+    \ and Clock Estimation Using Earth Navigation Satellite Signals},\n  year = {2026},\n\
+    \  month = {12},\n  doi = {10.2514/1.G010016},\n  publisher = {American Institute\
+    \ of Aeronautics and Astronautics},\n  journal = {Journal of Guidance, Control,\
+    \ and Dynamics},\n  url = {https://doi.org/10.2514/1.G010016},\n  author = {Iiyama,\
+    \ Keidai and Gao, Grace},\n}"
+  review: (Published online, Dec. 2026)
 - id: '[J6]'
   idnum: 6
   volume: '73'

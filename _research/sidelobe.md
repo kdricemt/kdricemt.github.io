@@ -19,7 +19,7 @@ orbit. However, achieving the meter-level accuracy required for Lunar Augmented 
 remains challenging due to unmodeled ionospheric and plasmaspheric delays, relativistic effects, weak signal power, and poor
 satellite geometry. I have developed a suite of new algorithms to address these challenges.
 
-While I have published several papers in this area, my most recent publication, [GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://arxiv.org/abs/2601.16393) is the culmination of my work in this area.
+While I have published several papers in this area, my most recent publication, [Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016) is the culmination of my work in this area.
 
 ## Ionospheric and Plasmaspheric Delay Characterization and Mitigation:
 I proposed a ray-tracing algorithm to quantify ionospheric and plasmaspheric delays for GNSS signals that reach lunar orbit using the Global Core Plasma Model (GCPM), and evaluated delay mitigation strategies, including altitude masking, frequency combinations, and single-difference techniques between receivers.
@@ -37,7 +37,7 @@ in combination with pseudorange measurements. I extended this framework to lunar
 
 **Related Publications:** 
 
-[J9] Iiyama, K., Gao G.. "[GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://arxiv.org/abs/2601.16393)", Submitted to Journal of Guidance, Control, and Dynamics, Under review
+[J7] Iiyama, K., Gao, G., "[Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)", Journal of Guidance, Control, and Dynamics, 2026 [[arXiv](https://arxiv.org/abs/2601.16393)]
 
 [J2] Iiyama, K., Bhamidipati, S., Gao, G., “[Precise Positioning and Timekeeping in a Lunar Orbit via Terrestrial GPS Time-Differenced Carrier-Phase Measurements](https://navi.ion.org/content/71/1/navi.635)”, NAVIGATION: Journal of the Institute of Navigation, Vol. 71, No. 1, 2024
 
@@ -54,7 +54,7 @@ In addition, we derived recursive equations for fixed-interval smoothers when we
 
 High-fidelity Monte Carlo simulations demonstrate that processing TDCP measurements and dual-frequency pseudorange with this approach improves positioning and timing accuracy by approximately 15% relative to processing pseudorange-only, meeting stringent LunaNet performance requirements.
 
-[J9] Iiyama, K., Gao G.. "[GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://arxiv.org/abs/2601.16393)", Submitted to Journal of Guidance, Control, and Dynamics, Under review
+[J7] Iiyama, K., Gao, G., "[Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)", Journal of Guidance, Control, and Dynamics, 2026 [[arXiv](https://arxiv.org/abs/2601.16393)]
 
 
 ## Improving Geometrical Diversity with Crosslinks and Multi-GNSS: 
@@ -62,7 +62,7 @@ I also proposed algorithms to enhance the geometrical diversity of observations 
 
 **Related Publications:** 
 
-[J9] Iiyama, K., Gao G.. "[GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://arxiv.org/abs/2601.16393)", Submitted to Journal of Guidance, Control, and Dynamics, Under review
+[J7] Iiyama, K., Gao, G., "[Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)", Journal of Guidance, Control, and Dynamics, 2026 [[arXiv](https://arxiv.org/abs/2601.16393)]
 
 [C9] Bhamidipati, S., Iiyama*, K., Mina*, T., Gao, G., “[Time-transfer from terrestrial GPS for distributed lunar surface communication networks](https://drive.google.com/file/d/1W_xPTOMYv0S4eohT65VnOtKAQF2ah9tH/view)”, 2022 ieee aerospace conference (aero), 2022
 

@@ -171,7 +171,7 @@ Designing "Lunar GPS" presents unique technical challenges. Lunar navigation sat
 My dissertation addresses these challenges through four main thrusts:
 1.	**Orbit Determination and Time Synchronization (ODTS)** - 
    I design filtering algorithms to estimate lunar navigation satellite orbits and clock offsets using weak terrestrial GNSS signals that spill into cislunar space. These methods process time-differential carrier-phase (TDCP) measurements to overcome poor geometry and low signal power. The proposed framework also models ionospheric/plasmaspheric delays and relativistic effects on its clocks.
-    - [GNSS-based Lunar Orbit and Clock Estimation With Stochastic Cloning UD Filter](https://drive.google.com/file/d/1zujq7lfmnUkM5yNnHTySWSsYvfUB9ta5/view?usp=sharing), Accepted at Journal of Guidance, Control, and Dynamics (Awaiting Publication)
+    - [Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016), Journal of Guidance, Control, and Dynamics, 2026
     - [Ionospheric and Plasmaspheric Delay Characterization for Lunar Terrestrial GNSS Receivers with Global Core Plasma Model](https://navi.ion.org/content/73/1/navi.785), NAVIGATION, 2026 (Best Presentation of the Session at ION GNSS+ 2025)
     - [Precise Positioning and Timekeeping in a Lunar Orbit via Terrestrial GPS Time-Differenced Carrier-Phase Measurements](https://navi.ion.org/content/71/1/navi.635), NAVIGATION, 2024
 2.	**Ephemeris Design for Lunar Satellites** - 
@@ -246,6 +246,8 @@ Please see [here](/publications/)
 kiiyama{at}intuitivemachines.com
 
 ## Recent News
+- Dec.16 2026  Our paper on lunar orbit and clock estimation is now published in the Journal of Guidance, Control, and Dynamics!
+  - [Numerically Robust Lunar Orbit and Clock Estimation Using Earth Navigation Satellite Signals](https://doi.org/10.2514/1.G010016)
 - Sep, 2026 Attended ION GNSS+ 2026
   - Delivered a tutorial on reference frames for Lunar PNT
   - The paper presented by Matthias: "Optimal Reconfiguration of Lunar Navigation Constellations" received the Best Presentation Award of the session
