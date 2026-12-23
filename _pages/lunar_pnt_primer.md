@@ -80,13 +80,7 @@ Other orbits also have a role. **Halo orbits** around the Earth-Moon L2 point ca
 ## Constellations: From the South Pole to the Whole Moon
 A constellation is judged on how often users see enough satellites, and on the geometry (DOP) those satellites provide. It will likely be built in stages: first the South Pole, then the whole Moon.
 
-<div style="text-align: center;">
-<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude, for 16 satellites. South-favoring ELFOs give full coverage from the South Pole to the equator, then drop to zero in the north. Circular orbits give at least 90 percent at every latitude." style="width:100%; max-width:760px;">
-<br><i>Idealized example with 16 satellites in 24-hour orbits, a 5° elevation mask, and two-body motion. See the <a href="/research/lupnt/#example-3-comparing-lunar-constellations">3D animation</a>.</i>
-</div>
-<br>
-
-Elliptical orbits that favor the south serve the South Pole best, while circular orbits spread the service over the whole Moon. There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
+Elliptical orbits that favor the south serve the South Pole best, while circular orbits spread the service over the whole Moon. This [3D animation](/research/lupnt/#example-3-comparing-lunar-constellations) compares the two. There is no single best design. Higher orbits improve coverage and take less fuel to enter, but they need more transmit power and make orbit determination harder.
 
 Read more: [LunaNet Constellation Design with Staged Development](/research/constellation/)
 

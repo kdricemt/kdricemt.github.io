@@ -122,12 +122,6 @@ A user needs at least four satellites in view. The **geometric dilution of preci
 - **At the South Pole**, the ELFO satellites linger overhead. Always 13 or 14 are in view, and the GDOP stays low and steady. With circular orbits, only five to seven are in view, and the GDOP repeatedly rises above 6.
 - **At the equator**, the result reverses. The circular orbits keep the GDOP below 6 all day, while the ELFO satellites are mostly in the southern sky, so the GDOP is above 6 for almost a third of the day.
 
-The difference is even clearer over all latitudes:
-
-<div style="text-align: center;">
-<img src = "/images/lupnt/coverage.svg" alt="Percentage of time with four or more satellites in view by latitude, for 16 satellites. South-favoring ELFOs give full coverage from the South Pole to the equator, then drop to zero in the north. Circular orbits give at least 90 percent at every latitude." style="width:100%; max-width:760px;">
-</div>
-
 This is why early lunar systems favor ELFOs for the South Pole, while a global service needs a different mix of orbits. The example uses simplified two-body orbits and a 5° elevation mask. My [constellation design](/research/constellation/) work also covers orbit accuracy, transmit power, satellite failures, and fuel.
 
 This code builds the ELFO constellation, computes the GDOP at the South Pole, and opens an interactive 3D plot:
