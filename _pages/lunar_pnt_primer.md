@@ -40,6 +40,70 @@ There are four unknowns: three for position and one for the receiver's clock err
 
 To make this work, a navigation system has to solve four problems, which are the topics of my dissertation: where to put the satellites, how to know their orbits and clocks, how to broadcast that information, and how to detect faults.
 
+GPS has solved all four for users on Earth. The next four sections follow its signal from the ground stations to your phone.
+
+### GPS Step 1: Finding the Orbits and Clocks
+A GPS satellite does not know its own orbit precisely. The ground does this work, in a process called **orbit determination and time synchronization (ODTS)**. The [GPS control segment](https://www.gps.gov/control-segment) has 16 monitoring stations around the world, a master control station with a backup, and 11 antennas for sending commands and data. They work in a loop:
+
+1. **Measure.** The monitoring stations track every satellite in view. They measure pseudoranges and carrier phases on two frequencies, which removes most of the ionospheric delay.
+2. **Estimate.** This is positioning in reverse. The station locations are known precisely, so the unknowns are the satellite orbits and clocks. The master control station estimates them with a Kalman filter. It combines the measurements with a model of the forces on each satellite, such as gravity and sunlight pressure. The filter also estimates the station clocks.
+3. **Predict.** Users need the orbit and clock *now*, not after processing. The filter results are therefore extrapolated into the future.
+4. **Upload.** The predictions are sent to each satellite, normally at least once a day. The satellite stores them and broadcasts them piece by piece.
+
+The satellite clocks also need a common reference. **GPS Time** is computed from the atomic clocks on the satellites and at the ground stations, and is kept close to UTC, apart from leap seconds. The satellite clocks are not constantly reset to match it. Instead, their offsets are estimated and broadcast, and the receiver corrects for them.
+
+Predictions get worse with time, mostly because clocks drift randomly. Stable atomic clocks and frequent uploads keep the resulting range error small, typically below one meter.
+
+### GPS Step 2: Broadcasting the Signal
+Every satellite transmits continuously towards the Earth. The numbers here are for the oldest civil signal, L1 C/A. Newer signals follow the same idea. The signal has three layers:
+
+| Layer | What it is | What it is for |
+|---|---|---|
+| **Carrier** | A radio wave at 1575.42 MHz, with a wavelength of 19 cm | Carries the signal, and allows very precise tracking |
+| **Ranging code** | A known sequence of 1,023 "chips" (+1 or −1) that repeats every millisecond. Each satellite has its own code | Tells the satellites apart, and measures the travel time |
+| **Navigation message** | Data at 50 bits per second | Contains the transmission time, ephemeris, clock corrections, health status, and almanac |
+{: style="display: table; width: 100%; white-space: normal;"}
+
+All satellites use the same frequency at the same time. This works because their codes look like random noise to each other, so a receiver that searches for one code barely sees the others.
+
+The satellite normally switches to a new ephemeris every two hours. The [Navigation Messages](#navigation-messages-broadcasting-the-orbit) section explains what it contains.
+
+### GPS Step 3: Tracking the Signal and Computing the Pseudorange
+When the signal reaches the ground, it is far weaker than the receiver's own noise. The receiver finds it by **correlation**: it creates a copy of the satellite's code, shifts it in time, multiplies it with the incoming signal, and adds up the result. When the two line up, the sum shows a sharp peak. This happens in three stages:
+
+1. **Acquisition.** The receiver tries different code shifts and frequencies until it finds a peak. The frequency must be searched because the motion of the satellite causes a Doppler shift of up to about 5 kHz.
+2. **Tracking.** Two feedback loops follow the peak as the satellite moves. The *delay lock loop* keeps the code aligned, by comparing copies that are slightly early and slightly late. The *phase lock loop* follows the carrier.
+3. **Decoding.** With the signal locked, the receiver reads the navigation message bit by bit.
+
+The aligned code tells the receiver *when the signal it hears right now was sent*. It works like reading a clock with several hands:
+
+$$\begin{aligned} t_{sent} = {} & \underbrace{t_{message}}_{\text{time stamp, every 6 s}} + \underbrace{20\,\text{ms} \times N_{bits}}_{\text{whole bits}} \\ & + \underbrace{1\,\text{ms} \times N_{codes}}_{\text{whole codes}} + \underbrace{\tau}_{\text{code shift}} \end{aligned}$$
+
+The first three terms are found by counting from the last time stamp in the message. The code shift $$\tau$$ is less than 1 ms, and comes from the delay lock loop. The pseudorange is then the difference between the receive and transmit times, multiplied by the speed of light:
+
+$$\rho = c\,(t_{received} - t_{sent})$$
+
+The travel time is about 67 to 86 ms. One chip is 293 m long, but the loop can align the codes to about a hundredth of a chip or better, so the pseudorange is precise to a few meters or less.
+
+It is called a *pseudo*range because $$t_{received}$$ is read from the receiver's cheap clock. An error of one microsecond adds 300 m. Fortunately, this error is the same for all satellites, so it can be solved for as the fourth unknown.
+
+Finally, the receiver:
+- computes the position of each satellite at $$t_{sent}$$ from the ephemeris
+- corrects the satellite clock error, relativistic effects, and the delays in the ionosphere and troposphere
+- solves for its position and clock error, usually with least squares or a Kalman filter
+
+The carrier can also be used for ranging. Its phase can be measured to a few millimeters, hundreds of times better than the code. However, the receiver cannot tell how many whole wavelengths lie between it and the satellite. High-precision methods solve for this unknown number, or use only the *change* in phase over time.
+
+### GPS Step 4: Detecting Faults
+Sometimes a satellite clock jumps, or a bad upload reaches a satellite. If nobody notices, users compute a wrong position without knowing it. GPS and its users have several layers of protection:
+
+- **The satellite** checks itself. When it detects certain problems, it stops sending a usable signal.
+- **The control segment** compares the measurements of the monitoring stations with its predictions. If a satellite misbehaves, operators mark it as *unhealthy* in the navigation message, and receivers stop using it. This can take minutes or longer, which is too slow for a landing aircraft.
+- **Augmentation systems (SBAS)**, such as WAAS in the United States and EGNOS in Europe, have their own dense station networks. They send corrections, error bounds, and warnings through geostationary satellites. The warning must reach the aircraft [within about six seconds](https://web.stanford.edu/group/scpnt/gpslab/pubs/books/Chapter14SBAS.pdf).
+- **The receiver** can check the satellites against each other, which is called **receiver autonomous integrity monitoring (RAIM)**. Four satellites always give a solution, even if one of them is wrong. With five or more, the measurements must agree with each other. If the leftover errors (residuals) are too large, something is wrong.
+
+Notice how much of this depends on the ground: stations with known positions, all around the world, watching every satellite. This is exactly what the Moon does not have yet.
+
 ## What Is Different at the Moon
 
 | | GPS at the Earth | Navigation at the Moon |
@@ -247,6 +311,8 @@ I have not been actively maintaining the repository since I left Stanford. For i
 | ODTS | Orbit determination and time synchronization |
 | PA / ME | Principal Axis and Mean Earth, the two Moon-fixed frames |
 | Perilune / apolune | The lowest and highest points of a lunar orbit |
+| RAIM | Receiver autonomous integrity monitoring, a consistency check between satellites done by the receiver |
+| SBAS | Satellite-based augmentation system, such as WAAS or EGNOS |
 | SISE | Signal-in-space error, the error in the broadcast estimates of a satellite's orbit and clock |
 | TT / TL | Terrestrial Time and Lunar Time |
 {: style="display: table; width: 100%; white-space: normal;"}
