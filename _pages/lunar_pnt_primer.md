@@ -50,11 +50,16 @@ To make this work, a navigation system has to solve four problems, which are the
 {: style="display: table; width: 100%; white-space: normal;"}
 
 ## LunaNet and LANS
-**LunaNet** is a framework of common standards for lunar communication and navigation, developed by NASA, ESA, and JAXA. Its navigation part is the **Lunar Augmented Navigation Service (LANS)**, the "Lunar GPS". Several providers contribute satellites that work together:
+**[LunaNet](https://www.nasa.gov/humans-in-space/lunanet-empowering-artemis-with-communications-and-navigation-interoperability/)** is a framework of common standards for lunar communication and navigation, developed by NASA, ESA, and JAXA. The standards are published in the [LunaNet Interoperability Specification](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/). Its navigation part is the **Lunar Augmented Navigation Service (LANS)**, the "Lunar GPS". Several systems contribute satellites that work together, and each agency has chosen a company to build the first ones:
 
-- **LCRNS** (Lunar Communications Relay and Navigation Systems), led by NASA
-- **LCNS** (Lunar Communication and Navigation Services), led by ESA
-- **LNSS** (Lunar Navigation Satellite System), led by JAXA
+| System | Agency | First provider |
+|---|---|---|
+| **[LCRNS](https://www.nasa.gov/goddard/esc/lcrns/)**: Lunar Communications Relay and Navigation Systems | NASA | [Intuitive Machines](https://www.intuitivemachines.com/connect/orbital-segment), [selected in 2024](https://www.nasa.gov/news-release/nasa-selects-lunar-relay-contractor-for-near-space-network-services/) |
+| **[LCNS](https://www.esa.int/Applications/Connectivity_and_Secure_Communications/ESA_s_Moonlight_programme_Pioneering_the_path_for_lunar_exploration)**: Lunar Communications and Navigation Services, part of the Moonlight program | ESA | A consortium led by [Telespazio](https://www.telespazio.com/en), under contract since 2024 |
+| **[LNSS](https://arkedgespace.com/en/news/2026-07-08_lnss)**: Lunar Navigation Satellite System | JAXA | [ArkEdge Space](https://arkedgespace.com/en), [selected in 2024](https://arkedgespace.com/en/news/2024-11-29_jaxaspacestrategyfund_lnss) to develop a demonstration satellite |
+{: style="display: table; width: 100%; white-space: normal;"}
+
+*Providers as of December 2026.*
 
 All of them broadcast the same signal, the **Augmented Forward Signal (AFS)**, in S-band at 2492.028 MHz. A receiver can then combine satellites from different providers, just as a phone combines GPS and Galileo.
 
