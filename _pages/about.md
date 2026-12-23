@@ -11,7 +11,9 @@ header:
 author_profile: true
 # Employment  -----------------------------------------------------
 feature_im:
-  - date: "2026.6 ~"
+  - image_path: https://dl.dropboxusercontent.com/scl/fi/kpc97u72tcbv7l59iuuit/intuitive_machines_logo.png?rlkey=2t3hd2599rxzhna081n5a9ps2&dl=0
+    alt: "Intuitive Machines"
+    date: "2026.6 ~"
     title: 'PNT Research Engineer, <a href="https://www.intuitivemachines.com/">Intuitive Machines</a>'
     subtitle: "<i> Maryland, USA </i>"
     excerpt: "Orbit determination and timing algorithms, navigation message design, and time synchronization for the Lunar Data Relay Network satellites"
